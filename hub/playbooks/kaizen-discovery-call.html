@@ -1,203 +1,293 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex">
-<title>Discovery call script - Kaizen team</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Unbounded:wght@600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../assets/kz.css">
+<title>Discovery call - Kaizen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-.jump{position:sticky;top:58px;z-index:20;display:flex;gap:6px;overflow-x:auto;background:var(--paper);padding:10px 0 12px;margin:0 0 8px;border-bottom:2px solid var(--line);scrollbar-width:none}
-.jump::-webkit-scrollbar{display:none}
-.jump a{flex:none;font-weight:700;font-size:14px;text-decoration:none;color:var(--ink);background:var(--white);border:2px solid var(--ink);border-radius:999px;padding:5px 12px}
-.jump a:hover{background:var(--lime)}
-.dc-step{background:var(--white);border:2px solid var(--ink);border-radius:var(--r);box-shadow:var(--hard);padding:20px 22px;margin:0 0 22px;scroll-margin-top:120px}
-.dc-h{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:0 0 12px}
-.dc-h .dn{font-family:var(--display);font-weight:700;font-size:28px;color:var(--blue);line-height:1}
-.dc-h h2{font-size:22px;font-weight:750}
-.dc-h .dt{margin-left:auto;font-size:13px;font-weight:700;background:var(--lime-tint);color:var(--lime-ink);border-radius:999px;padding:3px 10px}
-.say{position:relative;background:var(--blue-tint);border-left:5px solid var(--blue);border-radius:10px;padding:12px 16px;margin:10px 0;font-size:17.5px;line-height:1.5}
-.say::before{content:"SAY";display:block;font-family:var(--display);font-size:10.5px;letter-spacing:.08em;color:var(--blue-deep);margin-bottom:4px}
-.why{font-size:14.5px;color:var(--soft);margin:4px 0 10px}
-.qs{list-style:none;padding:0;margin:8px 0}
-.qs li{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px solid var(--line);font-size:17px}
-.qs li:first-child{border-top:0}
-.qs input{width:20px;height:20px;margin-top:3px;flex:none;accent-color:var(--blue)}
-.qs li.done span{color:var(--soft);text-decoration:line-through}
-.qs small{display:block;font-size:13.5px;color:var(--soft);text-decoration:none}
-.tag{display:inline-block;font-size:12px;font-weight:750;padding:1px 8px;border-radius:999px;background:var(--ink);color:var(--lime);margin-right:6px;vertical-align:2px}
-.price{font-weight:750;background:var(--lime);padding:0 5px;border-radius:5px;white-space:nowrap}
-.price.empty{background:var(--warn-tint);color:var(--warn)}
-.cold-only,.warm-only{display:none}
-body.mode-cold .cold-only,body.mode-warm .warm-only{display:block}
-.dc-warn{background:var(--warn-tint);border:2px solid var(--warn);border-radius:10px;padding:10px 14px;font-size:15px;margin:10px 0}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.obj{border:2px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--paper)}
-.obj b{display:block;margin-bottom:4px}
-.obj p{margin:0;font-size:15.5px}
-.score{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
-.score button{font:inherit;font-weight:750;font-size:16px;width:44px;height:40px;border:2px solid var(--ink);border-radius:10px;background:var(--white);cursor:pointer}
-.score button[aria-pressed="true"]{background:var(--blue);color:var(--white)}
-.scorekey{font-size:14px;color:var(--soft);margin:0}
-textarea{width:100%;min-height:150px;font:inherit;font-size:16px;border:2px solid var(--ink);border-radius:10px;padding:10px 12px;background:var(--white);resize:vertical}
-.field{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:700}
-.field input{font:inherit;font-size:15px;font-weight:500;border:2px solid var(--ink);border-radius:9px;padding:6px 10px;width:150px}
-.rowbtns{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
-.cut li{font-size:15.5px}
-@media (max-width:760px){.grid2{grid-template-columns:1fr}.dc-step{padding:16px}.say{font-size:16.5px}.jump{top:0;position:relative}}
+:root{--bg:#F4F6FA;--card:#fff;--line:#E4E7EE;--ink:#101828;--soft:#667085;--mute:#98A2B3;--blue:#1D4AF5;--blue-d:#1239C9;--blue-t:#EEF2FF;--lime:#BFDF32;--lime-t:#F4F9DC;--green:#12B76A;--green-t:#ECFDF3;--amber:#F79009;--amber-t:#FFFAEB;--red:#F04438;--red-t:#FEF3F2;--side:#0B1324;--side2:#131D33;--r:12px;--sh:0 1px 2px rgba(16,24,40,.05),0 1px 3px rgba(16,24,40,.08)}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);font-size:14.5px;line-height:1.5;-webkit-font-smoothing:antialiased}
+button,input,textarea{font:inherit;color:inherit}
+.app{display:grid;grid-template-columns:248px 1fr;min-height:100vh}
+.side{background:var(--side);color:#CBD5E1;display:flex;flex-direction:column;position:sticky;top:0;height:100vh;overflow-y:auto}
+.brand{display:flex;align-items:center;gap:10px;padding:18px 18px 14px;border-bottom:1px solid #1E293B}
+.logo{width:34px;height:34px;border-radius:9px;background:var(--lime);color:var(--side);display:grid;place-items:center;font-weight:800;font-size:16px}
+.brand b{color:#fff;font-size:15px;display:block;line-height:1.2}.brand small{color:#64748B;font-size:12px}
+.side h6{margin:18px 18px 6px;font-size:11px;letter-spacing:.08em;color:#64748B;text-transform:uppercase;font-weight:700}
+.nav{list-style:none;margin:0;padding:0 10px}
+.nav button{width:100%;display:flex;align-items:center;gap:10px;background:none;border:0;color:#CBD5E1;padding:9px 10px;border-radius:8px;cursor:pointer;text-align:left;font-weight:500}
+.nav button:hover{background:var(--side2);color:#fff}
+.nav button.on{background:var(--blue);color:#fff}
+.nav .ic{width:24px;height:24px;border-radius:6px;background:#1E293B;display:grid;place-items:center;font-size:12px;font-weight:700;flex:none}
+.nav button.on .ic{background:rgba(255,255,255,.2)}
+.nav .ic.ok{background:var(--green);color:#fff}
+.nav .cnt{margin-left:auto;font-size:11.5px;color:#64748B;font-weight:600}
+.nav button.on .cnt{color:#DBE4FF}
+.side-foot{margin-top:auto;padding:14px 18px;border-top:1px solid #1E293B;font-size:12px;color:#64748B}
+.main{min-width:0}
+.top{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px;padding:10px 24px;flex-wrap:wrap}
+.crumb{font-size:13px;color:var(--soft)}.crumb b{color:var(--ink)}
+.top .grow{flex:1}
+.lead-in{border:1px solid var(--line);border-radius:8px;padding:7px 11px;width:220px;background:#F9FAFB}
+.lead-in:focus,.field input:focus,textarea:focus{outline:2px solid var(--blue-t);border-color:var(--blue)}
+.seg{display:inline-flex;background:#F2F4F7;border-radius:8px;padding:3px}
+.seg button{border:0;background:none;padding:5px 12px;border-radius:6px;font-weight:600;font-size:13px;cursor:pointer;color:var(--soft)}
+.seg button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:var(--sh)}
+.btn{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 13px;font-weight:600;font-size:13.5px;cursor:pointer;box-shadow:var(--sh);white-space:nowrap}
+.btn:hover{background:#F9FAFB}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.pri{background:var(--blue);border-color:var(--blue);color:#fff}.btn.pri:hover{background:var(--blue-d)}
+.btn.go{background:var(--green);border-color:var(--green);color:#fff}
+.btn.danger{color:var(--red)}
+.timer{font-variant-numeric:tabular-nums;font-weight:700;font-size:15px;min-width:54px;text-align:right}
+.content{padding:22px 24px 60px;max-width:1360px}
+.pipe{display:flex;gap:4px;margin:0 0 18px;overflow-x:auto}
+.pipe button{flex:1;min-width:104px;border:0;background:#E4E7EE;color:var(--soft);font-weight:600;font-size:12.5px;padding:10px 14px 10px 22px;cursor:pointer;clip-path:polygon(0 0,calc(100% - 12px) 0,100% 50%,calc(100% - 12px) 100%,0 100%,12px 50%);white-space:nowrap}
+.pipe button:first-child{clip-path:polygon(0 0,calc(100% - 12px) 0,100% 50%,calc(100% - 12px) 100%,0 100%);border-radius:8px 0 0 8px;padding-left:14px}
+.pipe button.done{background:var(--green-t);color:#067647}
+.pipe button.on{background:var(--blue);color:#fff}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:0 0 18px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);padding:14px 16px}
+.kpi .l{font-size:12.5px;color:var(--soft);font-weight:500;display:flex;align-items:center;gap:6px}
+.kpi .v{font-size:24px;font-weight:700;margin-top:4px;letter-spacing:-.02em}
+.kpi .s{font-size:12px;color:var(--mute)}
+.bar{height:6px;background:#EEF0F4;border-radius:9px;overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;background:var(--blue);width:0;transition:width .3s}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:18px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh)}
+.card-h{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--line)}
+.card-h{flex-wrap:wrap}.card-h h2,.card-h h3{margin:0;min-width:0;font-size:15.5px;font-weight:700}
+.card-h .badge{margin-left:auto}
+.card-b{padding:16px 18px}
+.badge{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px;background:var(--blue-t);color:var(--blue-d);white-space:nowrap}
+.badge.g{background:var(--green-t);color:#067647}.badge.a{background:var(--amber-t);color:#B54708}
+.stepnum{width:30px;height:30px;border-radius:8px;background:var(--blue-t);color:var(--blue);display:grid;place-items:center;font-weight:800;flex:none}
+.goal{font-size:13.5px;color:var(--soft);margin:0 0 12px}
+.say{background:var(--blue-t);border:1px solid #D6DEFF;border-left:4px solid var(--blue);border-radius:10px;padding:12px 14px;margin:12px 0;font-size:16px;line-height:1.55}
+.say .k{display:flex;align-items:center;justify-content:space-between;font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--blue-d);margin-bottom:4px}
+.say .k button{border:0;background:none;color:var(--blue);font-size:12px;font-weight:600;cursor:pointer;letter-spacing:0}
+.tip{display:flex;gap:8px;font-size:13px;color:var(--soft);background:#F9FAFB;border:1px solid var(--line);border-radius:8px;padding:9px 12px;margin:10px 0}
+.tip.warn{background:var(--amber-t);border-color:#FEDF89;color:#93370D}
+.sub{font-size:12px;font-weight:700;letter-spacing:.05em;color:var(--mute);text-transform:uppercase;margin:16px 0 6px}
+.checks{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.checks li{display:flex;gap:11px;align-items:flex-start;padding:11px 14px;border-top:1px solid var(--line);cursor:pointer;font-size:15px}
+.checks li:first-child{border-top:0}
+.checks li:hover{background:#F9FAFB}
+.checks .bx{width:19px;height:19px;border:1.5px solid #D0D5DD;border-radius:5px;flex:none;margin-top:2px;display:grid;place-items:center;font-size:12px;color:#fff;transition:.15s}
+.checks li.done .bx{background:var(--green);border-color:var(--green)}
+.checks li.done .tx{color:var(--mute);text-decoration:line-through}
+.checks small{display:block;color:var(--soft);font-size:12.5px;margin-top:2px}
+.tag{display:inline-block;font-size:10.5px;font-weight:700;padding:1px 7px;border-radius:5px;background:#101828;color:var(--lime);margin-right:6px;vertical-align:1px;letter-spacing:.03em}
+.price{font-weight:700;background:var(--lime-t);color:#3F4C05;padding:0 5px;border-radius:5px;white-space:nowrap}
+.price.empty{background:var(--red-t);color:var(--red)}
+.foot{display:flex;justify-content:space-between;gap:10px;padding:12px 18px;border-top:1px solid var(--line);background:#FCFCFD;border-radius:0 0 var(--r) var(--r)}
+ol.form{margin:4px 0 0;padding-left:20px}ol.form li{margin:3px 0}
+.cold-only,.warm-only{display:none}.mode-cold .cold-only,.mode-warm .warm-only{display:block}
+.rcol{display:flex;flex-direction:column;gap:18px;position:sticky;top:76px}
+.field{display:flex;flex-direction:column;gap:5px;font-size:12.5px;font-weight:600;color:var(--soft);margin-bottom:10px}
+.field input{border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:14px;font-weight:500;color:var(--ink);background:#fff;min-width:0;width:100%}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.score{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.score button{border:1px solid var(--line);background:#fff;border-radius:8px;height:36px;font-weight:700;cursor:pointer}
+.score button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.hint{font-size:12px;color:var(--mute);margin:6px 0 0}
+textarea{width:100%;min-height:130px;border:1px solid var(--line);border-radius:8px;padding:9px 11px;font-size:14px;resize:vertical}
+.acc details{border-top:1px solid var(--line)}
+.acc summary{list-style:none;cursor:pointer;padding:11px 18px;font-weight:600;font-size:14px;display:flex;justify-content:space-between;align-items:center}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary::after{content:"+";color:var(--mute);font-size:18px;font-weight:400}
+.acc details[open] summary::after{content:"–"}
+.acc details p{margin:0;padding:0 18px 13px;font-size:13.5px;color:#344054}
+.privacy{font-size:11.5px;color:var(--mute);margin:10px 0 0}
+.mnav{display:none}
+@media (max-width:1100px){.grid{grid-template-columns:minmax(0,1fr)}.rcol{position:static}}
+@media (max-width:860px){
+ .app{grid-template-columns:1fr}.side{display:none}
+ .mnav{display:flex;gap:6px;overflow-x:auto;padding:10px 16px;background:var(--side);position:sticky;top:0;z-index:25}
+ .mnav button{flex:none;border:0;border-radius:999px;padding:6px 12px;background:var(--side2);color:#CBD5E1;font-weight:600;font-size:13px}
+ .mnav button.on{background:var(--blue);color:#fff}
+ .top{position:static;padding:10px 16px}.lead-in{width:100%;order:5}.crumb{display:none}
+ .content{padding:16px}.kpis{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.kpi .v{font-size:20px}
+ .pipe{display:none}.say{font-size:15px}.foot .btn{white-space:normal}
+}
 </style></head>
-<body data-base="../../" class="mode-cold">
-<header class="bar"><div class="bar-in"><a class="mark" href="../../index.html"><span class="key">KAIZEN</span><span>Team</span></a><nav class="nav" aria-label="Main"><a href="../../index.html">Home</a><a href="../../hub/index.html">Guide</a><a href="../../hub/clients.html">Clients</a><a href="../../hub/playbooks/index.html" aria-current="page">Playbooks</a><a href="../../hub/prompts.html">Prompts</a><a href="https://workspace.kaizenagency.org/" target="_blank" rel="noopener">Workspace</a></nav></div></header>
-<main class="wrap narrow">
-<h1 class="page-title">Discovery call</h1>
-<p class="lede">First call is for qualifying and diagnosing, not scoping. Find out if they're serious, able to pay and a fit. Logins, page counts and redirects come after they say yes.</p>
-
-<div class="settings">
-  <div><span class="lbl">This lead is</span><span class="seg" role="group" aria-label="Lead type"><button type="button" data-mode="cold" aria-pressed="true">Cold</button><button type="button" data-mode="warm" aria-pressed="false">Warm referral</button></span></div>
-  <label class="field">Website range<input id="pWeb" placeholder="e.g. $X - $Y"></label>
-  <label class="field">SEO starts at<input id="pSeo" placeholder="e.g. $X/mo"></label>
-  <span class="muted" style="font-size:13px;flex-basis:100%">Prices and notes save in this browser only. They never go on the public page.</span>
+<body class="mode-cold">
+<div class="app">
+ <aside class="side">
+  <div class="brand"><div class="logo">K</div><div><b>Kaizen Agency</b><small>Sales</small></div></div>
+  <h6>Discovery call</h6>
+  <ul class="nav" id="nav"></ul>
+  <h6>Links</h6>
+  <ul class="nav">
+   <li><button onclick="location.href='index.html'"><span class="ic">≡</span>All playbooks</button></li>
+   <li><button onclick="window.open('https://workspace.kaizenagency.org/','_blank')"><span class="ic">↗</span>Workspace</button></li>
+  </ul>
+  <div class="side-foot">Public page. Prices and notes you type stay in this browser only.</div>
+ </aside>
+ <div class="main">
+  <div class="mnav" id="mnav"></div>
+  <header class="top">
+   <span class="crumb">Sales › <b>Discovery call</b></span>
+   <input class="lead-in" id="leadName" placeholder="Business name…" aria-label="Business name">
+   <span class="grow"></span>
+   <span class="seg" role="group" aria-label="Lead type"><button data-mode="cold" aria-pressed="true">Cold</button><button data-mode="warm" aria-pressed="false">Warm referral</button></span>
+   <span class="timer" id="timer">0:00</span>
+   <button class="btn go" id="tBtn">▶ Start call</button>
+   <button class="btn danger" id="reset">New call</button>
+  </header>
+  <div class="content">
+   <div class="pipe" id="pipe"></div>
+   <div class="kpis">
+    <div class="kpi"><div class="l">⏱ Call time</div><div class="v" id="kTime">0:00</div><div class="s">Aim for 25-30 min</div></div>
+    <div class="kpi"><div class="l">✓ Progress</div><div class="v" id="kProg">0 / 0</div><div class="bar"><i id="kBar"></i></div></div>
+    <div class="kpi"><div class="l">★ Lead score</div><div class="v" id="kScore">–</div><div class="s" id="kScoreS">Not scored yet</div></div>
+    <div class="kpi"><div class="l"><span class="dot" id="kDot" style="background:var(--blue)"></span> Lead type</div><div class="v" id="kType">Cold</div><div class="s" id="kTypeS">Form + range upfront</div></div>
+   </div>
+   <div class="grid">
+    <section class="card" id="stepCard"></section>
+    <div class="rcol">
+     <section class="card">
+      <div class="card-h"><h3>Lead card</h3><span class="badge" id="leadBadge">New</span></div>
+      <div class="card-b">
+       <div class="two"><label class="field">Website range<input id="pWeb" placeholder="$X - $Y"></label><label class="field">SEO starts at<input id="pSeo" placeholder="$X/mo"></label></div>
+       <div class="field" style="margin-bottom:4px">Lead score</div>
+       <div class="score" id="score"><button>1</button><button>2</button><button>3</button><button>4</button><button>5</button></div>
+       <p class="hint">5 = clear problem, budget fits, decision maker on the call, wants it soon.</p>
+       <div class="field" style="margin:14px 0 5px">Notes</div>
+       <textarea id="notes" placeholder="Problem in their words, budget, who decides, timing, who holds access, next meeting…"></textarea>
+       <div style="display:flex;gap:8px;margin-top:10px"><button class="btn pri" id="copyNotes">Copy notes</button></div>
+       <p class="privacy">Saved in this browser only, never on the public page.</p>
+      </div>
+     </section>
+     <section class="card acc">
+      <div class="card-h"><h3>Pushback</h3><span class="badge a">Quick answers</span></div>
+      <details><summary>"Just give me a ballpark"</summary><p>Totally fair. Most projects land between <span class="price" data-p="web"></span>. Where you fall depends on a few things I want to ask about, so I don't guess low and surprise you later.</p></details>
+      <details><summary>"I need to think about it"</summary><p>Of course. What part are you weighing, the price, the timing, or whether it'll work? Then book the walkthrough anyway.</p></details>
+      <details><summary>"Talk to my partner"</summary><p>Makes sense. Should we do the walkthrough with them on the call too, so you're not playing telephone?</p></details>
+      <details><summary>"Just send me info"</summary><p>Happy to. So it's actually useful, let's do 20 minutes after I send it. What day works?</p></details>
+      <details><summary>"More than I expected"</summary><p>Totally hear you. Compared to what? Then go back to what this problem is costing them, or offer the monthly split.</p></details>
+      <details><summary>"Most work comes from referrals"</summary><p>Love that. When a referral Googles you before calling, what do they find? That's usually where those leads get lost.</p></details>
+     </section>
+    </div>
+   </div>
+  </div>
+ </div>
 </div>
-
-<nav class="jump" aria-label="Steps"><a href="#before">Before</a><a href="#s1">1 Frame</a><a href="#s2">2 Diagnose</a><a href="#s3">3 Qualify</a><a href="#s4">4 Next step</a><a href="#s5">5 Book it</a><a href="#obj">Pushback</a><a href="#notes">Notes</a><a href="#after">After</a></nav>
-
-<section class="dc-step" id="before">
-  <div class="dc-h"><span class="dn">0</span><h2>Before the call</h2><span class="dt">5 min</span></div>
-  <ul class="qs">
-    <li><input type="checkbox"><span>What do they sell, and which service probably makes them the most money?</span></li>
-    <li><input type="checkbox"><span>Who do they serve, and in which city or area?</span></li>
-    <li><input type="checkbox"><span>Is the site weak, outdated or hard to find on Google? Check the map pack too.</span></li>
-    <li><input type="checkbox"><span>Write down <b>one specific thing</b> you noticed to bring up on the call.<small>"Your reviews are great, but you don't show up when I search 'garage door repair Campbell.'"</small></span></li>
-    <li><input type="checkbox"><span>Is their email on their domain? Check it yourself with an MX lookup, don't ask them.</span></li>
-  </ul>
-  <div class="cold-only">
-    <p style="margin:14px 0 6px"><span class="tag">COLD</span><b>Booking form (keep it to 4):</b></p>
-    <ol style="margin:0 0 8px;padding-left:22px">
-      <li>What are you hoping to improve?</li>
-      <li>Which service do you want more of?</li>
-      <li>A new website, ongoing SEO, or both?</li>
-      <li>Who else is part of the decision?</li>
-    </ol>
-    <div class="say">Most website projects land between <span class="price" data-p="web"></span>, and ongoing SEO usually starts around <span class="price" data-p="seo"></span>. If that's outside the range, totally fine. I'd rather know now than waste your time.</div>
-    <p class="why">Put this line on the booking page or in the confirmation email. Its job is to filter out people who are just curious before they take up a slot on your calendar.</p>
-  </div>
-  <div class="warm-only">
-    <p style="margin:14px 0 6px"><span class="tag">WARM</span>No form. Referrals already trust you, so ask the form questions on the call. Bring up the range in step 3.</p>
-  </div>
-</section>
-
-<section class="dc-step" id="s1">
-  <div class="dc-h"><span class="dn">1</span><h2>Set the frame</h2><span class="dt">30 sec</span></div>
-  <div class="say">The goal today is to understand what you're trying to accomplish, see if we can help, and decide whether it makes sense for me to put a proposal together. If it does, we'll pick the next step before we hang up. Sound fair?</div>
-  <p class="why">This tells them a no is a fine answer, which makes them more honest. It also sets up the booking at the end.</p>
-</section>
-
-<section class="dc-step" id="s2">
-  <div class="dc-h"><span class="dn">2</span><h2>Diagnose the problem</h2><span class="dt">15-20 min</span></div>
-  <p class="why">Ask fewer, deeper questions, and let them do most of the talking. Follow up with "tell me more about that."</p>
-  <ul class="qs">
-    <li><input type="checkbox"><span>Why are you looking at this <b>now</b>?</span></li>
-    <li><input type="checkbox"><span>What type of customer or service do you want more of?</span></li>
-    <li><input type="checkbox"><span>How are people finding you today?<small>Referrals, Google, Yelp, BNI, agents, word of mouth</small></span></li>
-    <li><input type="checkbox"><span>What have you tried already? How did it go?</span></li>
-    <li><input type="checkbox"><span>What's that costing you? Missed calls, jobs going to competitors?</span></li>
-    <li><input type="checkbox"><span>If this worked perfectly, what would be different 6-12 months from now?</span></li>
-  </ul>
-  <p style="margin:14px 0 4px"><b>Then play it back to them:</b></p>
-  <div class="say">So it sounds like the real issue isn't that you need a prettier website. You need more <i>[their service]</i> calls without having to manage the marketing yourself. Is that right?</div>
-  <p class="why">Wait for their "yes, exactly." If they correct you, that's even better, because now you know the real problem.</p>
-</section>
-
-<section class="dc-step" id="s3">
-  <div class="dc-h"><span class="dn">3</span><h2>Qualify</h2><span class="dt">5 min</span></div>
-  <ul class="qs">
-    <li><input type="checkbox"><span><span class="tag">BUDGET</span>What have you invested in marketing before? What did you think of what you got for it?</span></li>
-    <li><input type="checkbox"><span><span class="tag">WHO</span>Who else needs to be part of this decision? Who handles the invoices?</span></li>
-    <li><input type="checkbox"><span><span class="tag">NEED</span>On a scale of 1-10, how important is fixing this?<small>Below 8? Ask "What would make it a 10?"</small></span></li>
-    <li><input type="checkbox"><span><span class="tag">TIMING</span>When would you ideally want this live? Any launch, season or event coming up?</span></li>
-    <li><input type="checkbox"><span>Would you rather pay once, or split it monthly?</span></li>
-  </ul>
-  <div class="warm-only">
-    <div class="say">Just so you have a feel for it, most website projects land between <span class="price" data-p="web"></span>, and ongoing SEO usually starts around <span class="price" data-p="seo"></span>. Does that feel like it's in the right neighborhood?</div>
-  </div>
-</section>
-
-<section class="dc-step" id="s4">
-  <div class="dc-h"><span class="dn">4</span><h2>Trial close: the access question</h2><span class="dt">1 min</span></div>
-  <p class="why">Ask this only once they've agreed there's a problem worth fixing. Talking as if the work has started gets them picturing you on their team, and their answer tells you how complex the job is.</p>
-  <div class="say">When we kick this off, I'll need to get into your domain and hosting. Do you know who holds those, or is that with whoever built your site?</div>
-  <ul class="qs">
-    <li><input type="checkbox"><span>They know right away → probably a simple job</span></li>
-    <li><input type="checkbox"><span>"My nephew / old web guy" → a relationship to work around. Get a name.</span></li>
-    <li><input type="checkbox"><span>"I'd have to ask my partner" → someone else approves the decision. Get them on the next call.</span></li>
-    <li><input type="checkbox"><span>No idea → recovering access adds work, so price it in.</span></li>
-  </ul>
-  <p class="why">Don't collect the actual logins yet. Just ask who holds them.</p>
-</section>
-
-<section class="dc-step" id="s5">
-  <div class="dc-h"><span class="dn">5</span><h2>Book the next meeting before you hang up</h2><span class="dt">1 min</span></div>
-  <div class="say">Here's what I'll do. I'll review everything and send my recommendation within 24 hours. Let's grab 20 minutes now to walk through it together. Does tomorrow or Thursday work better?</div>
-  <div class="dc-warn">Never end on "I'll follow up." Every call should end with the next meeting on the calendar. If they won't book one, that tells you something about how serious they are.</div>
-  <p class="why">With cold leads, expect two or three conversations. Following up isn't a sign it's failing. That's just how it goes.</p>
-</section>
-
-<section class="dc-step" id="obj">
-  <div class="dc-h"><span class="dn">?</span><h2>When they push back</h2></div>
-  <div class="grid2">
-    <div class="obj"><b>"Just give me a ballpark"</b><p>Totally fair. Most projects land between <span class="price" data-p="web"></span>. Where you fall depends on a few things I want to ask about, so I don't guess low and surprise you later.</p></div>
-    <div class="obj"><b>"I need to think about it"</b><p>Of course. What part are you weighing, the price, the timing, or whether it'll work? Then book the walkthrough anyway.</p></div>
-    <div class="obj"><b>"I need to talk to my partner"</b><p>Makes sense. Should we do the walkthrough with them on the call too, so you're not playing telephone?</p></div>
-    <div class="obj"><b>"Can you just send me info?"</b><p>Happy to. So it's actually useful, let's do 20 minutes after I send it. What day works?</p></div>
-    <div class="obj"><b>"That's more than I expected"</b><p>Totally hear you. Compared to what? Then go back to what this problem is costing them, or offer the monthly split.</p></div>
-    <div class="obj"><b>"We get most work from referrals"</b><p>Love that. When a referral Googles you before calling, what do they find? That's usually where those leads get lost.</p></div>
-  </div>
-</section>
-
-<section class="dc-step" id="notes">
-  <div class="dc-h"><span class="dn">✎</span><h2>Call notes + lead score</h2></div>
-  <div class="score" role="group" aria-label="Lead score"><button type="button">1</button><button type="button">2</button><button type="button">3</button><button type="button">4</button><button type="button">5</button></div>
-  <p class="scorekey">5 = clear problem, budget fits, decision maker on the call, wants it soon. 1 = just curious.</p>
-  <textarea id="notes-box" placeholder="Business, the problem in their words, budget, who decides, timing, who holds access, next meeting date..."></textarea>
-  <div class="rowbtns"><button class="btn lime" type="button" id="copyNotes">Copy notes</button><button class="btn ghost" type="button" id="resetCall">New call (clear)</button></div>
-</section>
-
-<section class="dc-step" id="after">
-  <div class="dc-h"><span class="dn">✓</span><h2>After they say yes</h2></div>
-  <p class="why">Only now: these are fulfillment details, not part of selling.</p>
-  <ul class="qs cut">
-    <li><input type="checkbox"><span>Price it: core pages, blog migration, redirects, stock photos, SEO setup. Check it against market rates for their industry.</span></li>
-    <li><input type="checkbox"><span>Send the recommendation email (in Daisy's voice) and a plan page if there are options</span></li>
-    <li><input type="checkbox"><span>Access checklist: domain, hosting, previous developer, GBP manager access to daisy@kaizenagency.org, Yelp, analytics</span></li>
-    <li><input type="checkbox"><span>Page count, content inventory, redirects and migration map</span></li>
-    <li><input type="checkbox"><span>Book the content interview: services, photos, logo, reviews, industry copy rules</span></li>
-  </ul>
-</section>
-</main>
-<footer class="foot">Public page. No passwords, keys, client contact details or prices here; prices and notes you type stay in your own browser.</footer>
 <script>
+var STEPS=[
+ {id:"before",nav:"Before the call",short:"Prep",time:"5 min",goal:"Research quickly so you walk in with one sharp observation.",html:
+  '<ul class="checks">'+
+  '<li><span class="bx"></span><span class="tx">What do they sell, and which service probably makes them the most money?</span></li>'+
+  '<li><span class="bx"></span><span class="tx">Who do they serve, and in which city or area?</span></li>'+
+  '<li><span class="bx"></span><span class="tx">Is the site weak, outdated or hard to find? Check the map pack, GBP and Yelp.</span></li>'+
+  '<li><span class="bx"></span><span class="tx">Write down <b>one specific thing</b> you noticed to bring up.<small>"Your reviews are great, but you don\'t show up when I search \'garage door repair Campbell.\'"</small></span></li>'+
+  '<li><span class="bx"></span><span class="tx">Email on their domain? Check it yourself with an MX lookup, don\'t ask.</span></li></ul>'+
+  '<div class="cold-only"><div class="sub"><span class="tag">COLD</span>Booking form (4 max)</div><ol class="form"><li>What are you hoping to improve?</li><li>Which service do you want more of?</li><li>A new website, ongoing SEO, or both?</li><li>Who else is part of the decision?</li></ol>'+
+  '<div class="say"><div class="k">SAY / PUT ON BOOKING PAGE <button class="cp">Copy</button></div><span class="line">Most website projects land between <span class="price" data-p="web"></span>, and ongoing SEO usually starts around <span class="price" data-p="seo"></span>. If that\'s outside the range, totally fine. I\'d rather know now than waste your time.</span></div>'+
+  '<div class="tip">💡 Filters out people who are just curious before they take up a slot on your calendar.</div></div>'+
+  '<div class="warm-only"><div class="tip">🤝 <span><b>Warm referral:</b> no form. They already trust you, so ask these on the call and bring up the range in Qualify.</span></div></div>'},
+ {id:"frame",nav:"Set the frame",short:"Frame",time:"30 sec",goal:"Tell them a no is a fine answer. It makes them more honest and sets up the booking at the end.",html:
+  '<div class="say"><div class="k">SAY <button class="cp">Copy</button></div><span class="line">The goal today is to understand what you\'re trying to accomplish, see if we can help, and decide whether it makes sense for me to put a proposal together. If it does, we\'ll pick the next step before we hang up. Sound fair?</span></div>'+
+  '<ul class="checks"><li><span class="bx"></span><span class="tx">Frame set and they agreed</span></li></ul>'},
+ {id:"diagnose",nav:"Diagnose",short:"Diagnose",time:"15-20 min",goal:"Ask fewer, deeper questions and let them talk. Follow up with \"tell me more about that.\"",html:
+  '<ul class="checks">'+
+  '<li><span class="bx"></span><span class="tx">Why are you looking at this <b>now</b>?</span></li>'+
+  '<li><span class="bx"></span><span class="tx">What type of customer or service do you want more of?</span></li>'+
+  '<li><span class="bx"></span><span class="tx">How are people finding you today?<small>Referrals, Google, Yelp, BNI, agents, word of mouth</small></span></li>'+
+  '<li><span class="bx"></span><span class="tx">What have you tried already? How did it go?</span></li>'+
+  '<li><span class="bx"></span><span class="tx">What\'s that costing you? Missed calls, jobs going to competitors?</span></li>'+
+  '<li><span class="bx"></span><span class="tx">If this worked perfectly, what would be different 6-12 months from now?</span></li></ul>'+
+  '<div class="sub">Then play it back</div>'+
+  '<div class="say"><div class="k">SAY <button class="cp">Copy</button></div><span class="line">So it sounds like the real issue isn\'t that you need a prettier website. You need more [their service] calls without having to manage the marketing yourself. Is that right?</span></div>'+
+  '<div class="tip">💡 Wait for "yes, exactly." If they correct you, even better. Now you know the real problem.</div>'},
+ {id:"qualify",nav:"Qualify",short:"Qualify",time:"5 min",goal:"Confirm budget, who decides, how badly they need it, and when.",html:
+  '<ul class="checks">'+
+  '<li><span class="bx"></span><span class="tx"><span class="tag">BUDGET</span>What have you invested in marketing before? What did you think of what you got for it?</span></li>'+
+  '<li><span class="bx"></span><span class="tx"><span class="tag">WHO</span>Who else needs to be part of this decision? Who handles the invoices?</span></li>'+
+  '<li><span class="bx"></span><span class="tx"><span class="tag">NEED</span>On a scale of 1-10, how important is fixing this?<small>Below 8? Ask "What would make it a 10?"</small></span></li>'+
+  '<li><span class="bx"></span><span class="tx"><span class="tag">TIMING</span>When would you ideally want this live? Any launch, season or event coming up?</span></li>'+
+  '<li><span class="bx"></span><span class="tx">Would you rather pay once, or split it monthly?</span></li></ul>'+
+  '<div class="warm-only"><div class="say"><div class="k">SAY (WARM) <button class="cp">Copy</button></div><span class="line">Just so you have a feel for it, most website projects land between <span class="price" data-p="web"></span>, and ongoing SEO usually starts around <span class="price" data-p="seo"></span>. Does that feel like it\'s in the right neighborhood?</span></div></div>'},
+ {id:"access",nav:"Access question",short:"Trial close",time:"1 min",goal:"Ask only once they've agreed there's a problem worth fixing. Talking as if the work has started puts you on their team, and their answer tells you how complex the job is.",html:
+  '<div class="say"><div class="k">SAY <button class="cp">Copy</button></div><span class="line">When we kick this off, I\'ll need to get into your domain and hosting. Do you know who holds those, or is that with whoever built your site?</span></div>'+
+  '<div class="sub">What their answer tells you</div><ul class="checks">'+
+  '<li><span class="bx"></span><span class="tx">They know right away → probably a simple job</span></li>'+
+  '<li><span class="bx"></span><span class="tx">"My nephew / old web guy" → a relationship to work around. Get a name.</span></li>'+
+  '<li><span class="bx"></span><span class="tx">"I\'d have to ask my partner" → someone else approves the decision. Get them on the next call.</span></li>'+
+  '<li><span class="bx"></span><span class="tx">No idea → recovering access adds work, so price it in.</span></li></ul>'+
+  '<div class="tip">🔒 Don\'t collect the actual logins yet. Just ask who holds them.</div>'},
+ {id:"book",nav:"Book next step",short:"Book it",time:"1 min",goal:"Every call should end with the next meeting on the calendar.",html:
+  '<div class="say"><div class="k">SAY <button class="cp">Copy</button></div><span class="line">Here\'s what I\'ll do. I\'ll review everything and send my recommendation within 24 hours. Let\'s grab 20 minutes now to walk through it together. Does tomorrow or Thursday work better?</span></div>'+
+  '<ul class="checks"><li><span class="bx"></span><span class="tx">Walkthrough booked on the calendar</span></li><li><span class="bx"></span><span class="tx">Lead score set (in the lead card)</span></li></ul>'+
+  '<div class="tip warn">⚠️ Never end on "I\'ll follow up." If they won\'t book, that tells you something about how serious they are.</div>'+
+  '<div class="tip">💡 With cold leads, expect two or three conversations. Following up isn\'t a sign it\'s failing.</div>'},
+ {id:"after",nav:"After they say yes",short:"After",time:"Same day",goal:"Fulfillment details, not part of selling. Only after they're in.",html:
+  '<ul class="checks">'+
+  '<li><span class="bx"></span><span class="tx">Price it: core pages, blog migration, redirects, stock photos, SEO setup. Check it against market rates for their industry.</span></li>'+
+  '<li><span class="bx"></span><span class="tx">Send the recommendation email (in Daisy\'s voice) and a plan page if there are options</span></li>'+
+  '<li><span class="bx"></span><span class="tx">Access checklist: domain, hosting, previous developer, GBP manager access to daisy@kaizenagency.org, Yelp, analytics</span></li>'+
+  '<li><span class="bx"></span><span class="tx">Page count, content inventory, redirects and migration map</span></li>'+
+  '<li><span class="bx"></span><span class="tx">Book the content interview: services, photos, logo, reviews, industry copy rules</span></li></ul>'}
+];
 (function(){
-  var ls={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}},del:function(k){try{localStorage.removeItem(k)}catch(e){}}};
-  var K="kz-dc-";
-  // mode
-  var btns=document.querySelectorAll("[data-mode]");
-  function setMode(m){document.body.className="mode-"+m;btns.forEach(function(b){b.setAttribute("aria-pressed",b.dataset.mode===m)});ls.set(K+"mode",m)}
-  btns.forEach(function(b){b.addEventListener("click",function(){setMode(b.dataset.mode)})});
-  setMode(ls.get(K+"mode")||"cold");
-  // prices
-  var pw=document.getElementById("pWeb"),ps=document.getElementById("pSeo");
-  function fill(){var v={web:pw.value.trim(),seo:ps.value.trim()};document.querySelectorAll("[data-p]").forEach(function(s){var x=v[s.dataset.p];s.textContent=x||(s.dataset.p==="web"?"[set website range above]":"[set SEO price above]");s.classList.toggle("empty",!x)})}
-  pw.value=ls.get(K+"web")||"";ps.value=ls.get(K+"seo")||"";
-  pw.addEventListener("input",function(){ls.set(K+"web",pw.value);fill()});ps.addEventListener("input",function(){ls.set(K+"seo",ps.value);fill()});fill();
-  // checkboxes
-  var boxes=document.querySelectorAll(".qs input");
-  var saved=JSON.parse(ls.get(K+"checks")||"[]");
-  boxes.forEach(function(c,i){c.checked=saved.indexOf(i)>-1;c.closest("li").classList.toggle("done",c.checked);c.addEventListener("change",function(){c.closest("li").classList.toggle("done",c.checked);var a=[];boxes.forEach(function(x,j){if(x.checked)a.push(j)});ls.set(K+"checks",JSON.stringify(a))})});
-  // score
-  var sb=document.querySelectorAll(".score button");
-  function setScore(n){sb.forEach(function(b){b.setAttribute("aria-pressed",b.textContent===String(n))});if(n)ls.set(K+"score",n);else ls.del(K+"score")}
-  sb.forEach(function(b){b.addEventListener("click",function(){setScore(b.textContent)})});setScore(ls.get(K+"score")||"");
-  // notes
-  var nb=document.getElementById("notes-box");nb.value=ls.get(K+"notes")||"";nb.addEventListener("input",function(){ls.set(K+"notes",nb.value)});
-  document.getElementById("copyNotes").addEventListener("click",function(e){var s=ls.get(K+"score");var t=(s?"Lead score: "+s+"/5\n":"")+nb.value;if(navigator.clipboard){navigator.clipboard.writeText(t);e.target.textContent="Copied";setTimeout(function(){e.target.textContent="Copy notes"},1300)}});
-  document.getElementById("resetCall").addEventListener("click",function(){ls.del(K+"checks");ls.del(K+"notes");ls.del(K+"score");boxes.forEach(function(c){c.checked=false;c.closest("li").classList.remove("done")});nb.value="";setScore("")});
+ var ls={g:function(k){try{return localStorage.getItem("kz-dc-"+k)}catch(e){return null}},s:function(k,v){try{localStorage.setItem("kz-dc-"+k,v)}catch(e){}},d:function(k){try{localStorage.removeItem("kz-dc-"+k)}catch(e){}}};
+ var checks={};try{checks=JSON.parse(ls.g("checks2")||"{}")}catch(e){}
+ var cur=+(ls.g("step")||0);if(!(cur>=0&&cur<STEPS.length))cur=0;
+ var $=function(id){return document.getElementById(id)};
+ function counts(i){var t=(STEPS[i].html.match(/class="bx"/g)||[]).length,d=(checks[STEPS[i].id]||[]).length;return[d,t]}
+ function renderNav(){
+  var h="",m="",p="";
+  STEPS.forEach(function(s,i){var c=counts(i),ok=c[1]&&c[0]===c[1];
+   h+='<li><button data-i="'+i+'" class="'+(i===cur?"on":"")+'"><span class="ic'+(ok?" ok":"")+'">'+(ok?"✓":i)+'</span>'+s.nav+'<span class="cnt">'+c[0]+'/'+c[1]+'</span></button></li>';
+   m+='<button data-i="'+i+'" class="'+(i===cur?"on":"")+'">'+(ok?"✓ ":"")+s.short+'</button>';
+   p+='<button data-i="'+i+'" class="'+(i===cur?"on":ok?"done":"")+'">'+(ok&&i!==cur?"✓ ":"")+s.short+'</button>';});
+  $("nav").innerHTML=h;$("mnav").innerHTML=m;$("pipe").innerHTML=p;
+  document.querySelectorAll("#nav button,#mnav button,#pipe button").forEach(function(b){b.onclick=function(){go(+b.dataset.i)}});
+  var D=0,T=0;STEPS.forEach(function(s,i){var c=counts(i);D+=c[0];T+=c[1]});
+  $("kProg").textContent=D+" / "+T;$("kBar").style.width=(T?D/T*100:0)+"%";
+ }
+ function renderStep(){
+  var s=STEPS[cur];
+  $("stepCard").innerHTML='<div class="card-h"><span class="stepnum">'+cur+'</span><h2>'+s.nav+'</h2><span class="badge">⏱ '+s.time+'</span></div>'+
+   '<div class="card-b"><p class="goal">'+s.goal+'</p>'+s.html+'</div>'+
+   '<div class="foot"><button class="btn" id="prev"'+(cur?"":" disabled")+'>← Back</button><button class="btn pri" id="next"'+(cur<STEPS.length-1?"":" disabled")+'>'+(cur<STEPS.length-1?"Next: "+STEPS[cur+1].nav+" →":"Last step")+'</button></div>';
+  var done=checks[s.id]||[];
+  $("stepCard").querySelectorAll(".checks li").forEach(function(li,j){
+   if(done.indexOf(j)>-1){li.classList.add("done");li.querySelector(".bx").textContent="✓"}
+   li.onclick=function(){var a=checks[s.id]||[],k=a.indexOf(j);if(k>-1)a.splice(k,1);else a.push(j);checks[s.id]=a;ls.s("checks2",JSON.stringify(checks));li.classList.toggle("done");li.querySelector(".bx").textContent=li.classList.contains("done")?"✓":"";renderNav()}});
+  $("stepCard").querySelectorAll(".cp").forEach(function(b){b.onclick=function(){var t=b.closest(".say").querySelector(".line").textContent;if(navigator.clipboard)navigator.clipboard.writeText(t);b.textContent="Copied";setTimeout(function(){b.textContent="Copy"},1200)}});
+  $("prev").onclick=function(){go(cur-1)};$("next").onclick=function(){go(cur+1)};
+  fillPrices();
+ }
+ function go(i){if(i<0||i>=STEPS.length)return;cur=i;ls.s("step",i);renderNav();renderStep();if(window.innerWidth<1100)$("stepCard").scrollIntoView({behavior:"smooth",block:"start"})}
+ var pw=$("pWeb"),ps=$("pSeo");pw.value=ls.g("web")||"";ps.value=ls.g("seo")||"";
+ function fillPrices(){var v={web:pw.value.trim(),seo:ps.value.trim()};document.querySelectorAll("[data-p]").forEach(function(e){var x=v[e.dataset.p];e.textContent=x||(e.dataset.p==="web"?"[set range in lead card]":"[set SEO price in lead card]");e.classList.toggle("empty",!x)})}
+ pw.oninput=function(){ls.s("web",pw.value);fillPrices()};ps.oninput=function(){ls.s("seo",ps.value);fillPrices()};
+ var mb=document.querySelectorAll("[data-mode]");
+ function setMode(m){document.body.className="mode-"+m;mb.forEach(function(b){b.setAttribute("aria-pressed",b.dataset.mode===m)});ls.s("mode",m);
+  $("kType").textContent=m==="cold"?"Cold":"Warm";$("kTypeS").textContent=m==="cold"?"Form + range upfront":"No form, range in Qualify";$("kDot").style.background=m==="cold"?"var(--blue)":"var(--green)"}
+ mb.forEach(function(b){b.onclick=function(){setMode(b.dataset.mode)}});setMode(ls.g("mode")||"cold");
+ var sb=$("score").querySelectorAll("button"),lab={1:"Just curious",2:"Weak fit",3:"Maybe",4:"Good lead",5:"Hot lead"};
+ function setScore(n){sb.forEach(function(b){b.setAttribute("aria-pressed",b.textContent===String(n))});
+  $("kScore").textContent=n?n+" / 5":"–";$("kScoreS").textContent=n?lab[n]:"Not scored yet";
+  var bd=$("leadBadge");bd.textContent=n?lab[n]:"New";bd.className="badge"+(n>=4?" g":n&&n<=2?" a":"");
+  if(n)ls.s("score",n);else ls.d("score")}
+ sb.forEach(function(b){b.onclick=function(){setScore(b.textContent)}});setScore(ls.g("score")||"");
+ var ln=$("leadName"),nt=$("notes");ln.value=ls.g("lead")||"";nt.value=ls.g("notes")||"";
+ ln.oninput=function(){ls.s("lead",ln.value)};nt.oninput=function(){ls.s("notes",nt.value)};
+ var start=+(ls.g("tStart")||0),acc=+(ls.g("tAcc")||0),run=!!start,tb=$("tBtn");
+ function el(){return acc+(run?Date.now()-start:0)}
+ function fmt(ms){var s=Math.floor(ms/1000);return Math.floor(s/60)+":"+("0"+s%60).slice(-2)}
+ function tick(){var f=fmt(el());$("timer").textContent=f;$("kTime").textContent=f}
+ function tbl(){tb.textContent=run?"❚❚ Pause":(acc?"▶ Resume":"▶ Start call");tb.className="btn "+(run?"":"go")}
+ tb.onclick=function(){if(run){acc+=Date.now()-start;start=0;run=false}else{start=Date.now();run=true}ls.s("tStart",start);ls.s("tAcc",acc);tbl();tick()};
+ setInterval(tick,1000);tbl();tick();
+ $("copyNotes").onclick=function(e){var s=ls.g("score"),t=(ln.value?ln.value+"\n":"")+(s?"Lead score: "+s+"/5\n":"")+"Call time: "+fmt(el())+"\n\n"+nt.value;if(navigator.clipboard)navigator.clipboard.writeText(t);e.target.textContent="Copied";setTimeout(function(){e.target.textContent="Copy notes"},1200)};
+ var rb=$("reset");
+ rb.onclick=function(){if(!rb.dataset.arm){rb.dataset.arm=1;rb.textContent="Click again to clear";setTimeout(function(){delete rb.dataset.arm;rb.textContent="New call"},2500);return}
+  delete rb.dataset.arm;rb.textContent="New call";checks={};["checks2","notes","score","lead","tStart","tAcc","step"].forEach(ls.d);ln.value="";nt.value="";acc=0;start=0;run=false;tbl();tick();setScore("");go(0)};
+ renderNav();renderStep();
 })();
 </script>
 </body></html>
