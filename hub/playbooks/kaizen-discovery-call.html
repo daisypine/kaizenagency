@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Discovery call script - Kaizen team</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Unbounded:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/kz.css">
+<style>
+.jump{position:sticky;top:58px;z-index:20;display:flex;gap:6px;overflow-x:auto;background:var(--paper);padding:10px 0 12px;margin:0 0 8px;border-bottom:2px solid var(--line);scrollbar-width:none}
+.jump::-webkit-scrollbar{display:none}
+.jump a{flex:none;font-weight:700;font-size:14px;text-decoration:none;color:var(--ink);background:var(--white);border:2px solid var(--ink);border-radius:999px;padding:5px 12px}
+.jump a:hover{background:var(--lime)}
+.dc-step{background:var(--white);border:2px solid var(--ink);border-radius:var(--r);box-shadow:var(--hard);padding:20px 22px;margin:0 0 22px;scroll-margin-top:120px}
+.dc-h{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:0 0 12px}
+.dc-h .dn{font-family:var(--display);font-weight:700;font-size:28px;color:var(--blue);line-height:1}
+.dc-h h2{font-size:22px;font-weight:750}
+.dc-h .dt{margin-left:auto;font-size:13px;font-weight:700;background:var(--lime-tint);color:var(--lime-ink);border-radius:999px;padding:3px 10px}
+.say{position:relative;background:var(--blue-tint);border-left:5px solid var(--blue);border-radius:10px;padding:12px 16px;margin:10px 0;font-size:17.5px;line-height:1.5}
+.say::before{content:"SAY";display:block;font-family:var(--display);font-size:10.5px;letter-spacing:.08em;color:var(--blue-deep);margin-bottom:4px}
+.why{font-size:14.5px;color:var(--soft);margin:4px 0 10px}
+.qs{list-style:none;padding:0;margin:8px 0}
+.qs li{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px solid var(--line);font-size:17px}
+.qs li:first-child{border-top:0}
+.qs input{width:20px;height:20px;margin-top:3px;flex:none;accent-color:var(--blue)}
+.qs li.done span{color:var(--soft);text-decoration:line-through}
+.qs small{display:block;font-size:13.5px;color:var(--soft);text-decoration:none}
+.tag{display:inline-block;font-size:12px;font-weight:750;padding:1px 8px;border-radius:999px;background:var(--ink);color:var(--lime);margin-right:6px;vertical-align:2px}
+.price{font-weight:750;background:var(--lime);padding:0 5px;border-radius:5px;white-space:nowrap}
+.price.empty{background:var(--warn-tint);color:var(--warn)}
+.cold-only,.warm-only{display:none}
+body.mode-cold .cold-only,body.mode-warm .warm-only{display:block}
+.dc-warn{background:var(--warn-tint);border:2px solid var(--warn);border-radius:10px;padding:10px 14px;font-size:15px;margin:10px 0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.obj{border:2px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--paper)}
+.obj b{display:block;margin-bottom:4px}
+.obj p{margin:0;font-size:15.5px}
+.score{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.score button{font:inherit;font-weight:750;font-size:16px;width:44px;height:40px;border:2px solid var(--ink);border-radius:10px;background:var(--white);cursor:pointer}
+.score button[aria-pressed="true"]{background:var(--blue);color:var(--white)}
+.scorekey{font-size:14px;color:var(--soft);margin:0}
+textarea{width:100%;min-height:150px;font:inherit;font-size:16px;border:2px solid var(--ink);border-radius:10px;padding:10px 12px;background:var(--white);resize:vertical}
+.field{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:700}
+.field input{font:inherit;font-size:15px;font-weight:500;border:2px solid var(--ink);border-radius:9px;padding:6px 10px;width:150px}
+.rowbtns{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.cut li{font-size:15.5px}
+@media (max-width:760px){.grid2{grid-template-columns:1fr}.dc-step{padding:16px}.say{font-size:16.5px}.jump{top:0;position:relative}}
+</style></head>
+<body data-base="../../" class="mode-cold">
+<header class="bar"><div class="bar-in"><a class="mark" href="../../index.html"><span class="key">KAIZEN</span><span>Team</span></a><nav class="nav" aria-label="Main"><a href="../../index.html">Home</a><a href="../../hub/index.html">Guide</a><a href="../../hub/clients.html">Clients</a><a href="../../hub/playbooks/index.html" aria-current="page">Playbooks</a><a href="../../hub/prompts.html">Prompts</a><a href="https://workspace.kaizenagency.org/" target="_blank" rel="noopener">Workspace</a></nav></div></header>
+<main class="wrap narrow">
+<h1 class="page-title">Discovery call</h1>
+<p class="lede">First call is for qualifying and diagnosing, not scoping. Find out if they're serious, able to pay and a fit. Logins, page counts and redirects come after they say yes.</p>
+
+<div class="settings">
+  <div><span class="lbl">This lead is</span><span class="seg" role="group" aria-label="Lead type"><button type="button" data-mode="cold" aria-pressed="true">Cold</button><button type="button" data-mode="warm" aria-pressed="false">Warm referral</button></span></div>
+  <label class="field">Website range<input id="pWeb" placeholder="e.g. $X - $Y"></label>
+  <label class="field">SEO starts at<input id="pSeo" placeholder="e.g. $X/mo"></label>
+  <span class="muted" style="font-size:13px;flex-basis:100%">Prices and notes save in this browser only. They never go on the public page.</span>
+</div>
+
+<nav class="jump" aria-label="Steps"><a href="#before">Before</a><a href="#s1">1 Frame</a><a href="#s2">2 Diagnose</a><a href="#s3">3 Qualify</a><a href="#s4">4 Next step</a><a href="#s5">5 Book it</a><a href="#obj">Pushback</a><a href="#notes">Notes</a><a href="#after">After</a></nav>
+
+<section class="dc-step" id="before">
+  <div class="dc-h"><span class="dn">0</span><h2>Before the call</h2><span class="dt">5 min</span></div>
+  <ul class="qs">
+    <li><input type="checkbox"><span>What do they sell, and which service probably makes them the most money?</span></li>
+    <li><input type="checkbox"><span>Who do they serve, and in which city or area?</span></li>
+    <li><input type="checkbox"><span>Is the site weak, outdated or hard to find on Google? Check the map pack too.</span></li>
+    <li><input type="checkbox"><span>Write down <b>one specific thing</b> you noticed to bring up on the call.<small>"Your reviews are great, but you don't show up when I search 'garage door repair Campbell.'"</small></span></li>
+    <li><input type="checkbox"><span>Is their email on their domain? Check it yourself with an MX lookup, don't ask them.</span></li>
+  </ul>
+  <div class="cold-only">
+    <p style="margin:14px 0 6px"><span class="tag">COLD</span><b>Booking form (keep it to 4):</b></p>
+    <ol style="margin:0 0 8px;padding-left:22px">
+      <li>What are you hoping to improve?</li>
+      <li>Which service do you want more of?</li>
+      <li>A new website, ongoing SEO, or both?</li>
+      <li>Who else is part of the decision?</li>
+    </ol>
+    <div class="say">Most website projects land between <span class="price" data-p="web"></span>, and ongoing SEO usually starts around <span class="price" data-p="seo"></span>. If that's outside the range, totally fine. I'd rather know now than waste your time.</div>
+    <p class="why">Put this line on the booking page or in the confirmation email. Its job is to filter out people who are just curious before they take up a slot on your calendar.</p>
+  </div>
+  <div class="warm-only">
+    <p style="margin:14px 0 6px"><span class="tag">WARM</span>No form. Referrals already trust you, so ask the form questions on the call. Bring up the range in step 3.</p>
+  </div>
+</section>
+
+<section class="dc-step" id="s1">
+  <div class="dc-h"><span class="dn">1</span><h2>Set the frame</h2><span class="dt">30 sec</span></div>
+  <div class="say">The goal today is to understand what you're trying to accomplish, see if we can help, and decide whether it makes sense for me to put a proposal together. If it does, we'll pick the next step before we hang up. Sound fair?</div>
+  <p class="why">This tells them a no is a fine answer, which makes them more honest. It also sets up the booking at the end.</p>
+</section>
+
+<section class="dc-step" id="s2">
+  <div class="dc-h"><span class="dn">2</span><h2>Diagnose the problem</h2><span class="dt">15-20 min</span></div>
+  <p class="why">Ask fewer, deeper questions, and let them do most of the talking. Follow up with "tell me more about that."</p>
+  <ul class="qs">
+    <li><input type="checkbox"><span>Why are you looking at this <b>now</b>?</span></li>
+    <li><input type="checkbox"><span>What type of customer or service do you want more of?</span></li>
+    <li><input type="checkbox"><span>How are people finding you today?<small>Referrals, Google, Yelp, BNI, agents, word of mouth</small></span></li>
+    <li><input type="checkbox"><span>What have you tried already? How did it go?</span></li>
+    <li><input type="checkbox"><span>What's that costing you? Missed calls, jobs going to competitors?</span></li>
+    <li><input type="checkbox"><span>If this worked perfectly, what would be different 6-12 months from now?</span></li>
+  </ul>
+  <p style="margin:14px 0 4px"><b>Then play it back to them:</b></p>
+  <div class="say">So it sounds like the real issue isn't that you need a prettier website. You need more <i>[their service]</i> calls without having to manage the marketing yourself. Is that right?</div>
+  <p class="why">Wait for their "yes, exactly." If they correct you, that's even better, because now you know the real problem.</p>
+</section>
+
+<section class="dc-step" id="s3">
+  <div class="dc-h"><span class="dn">3</span><h2>Qualify</h2><span class="dt">5 min</span></div>
+  <ul class="qs">
+    <li><input type="checkbox"><span><span class="tag">BUDGET</span>What have you invested in marketing before? What did you think of what you got for it?</span></li>
+    <li><input type="checkbox"><span><span class="tag">WHO</span>Who else needs to be part of this decision? Who handles the invoices?</span></li>
+    <li><input type="checkbox"><span><span class="tag">NEED</span>On a scale of 1-10, how important is fixing this?<small>Below 8? Ask "What would make it a 10?"</small></span></li>
+    <li><input type="checkbox"><span><span class="tag">TIMING</span>When would you ideally want this live? Any launch, season or event coming up?</span></li>
+    <li><input type="checkbox"><span>Would you rather pay once, or split it monthly?</span></li>
+  </ul>
+  <div class="warm-only">
+    <div class="say">Just so you have a feel for it, most website projects land between <span class="price" data-p="web"></span>, and ongoing SEO usually starts around <span class="price" data-p="seo"></span>. Does that feel like it's in the right neighborhood?</div>
+  </div>
+</section>
+
+<section class="dc-step" id="s4">
+  <div class="dc-h"><span class="dn">4</span><h2>Trial close: the access question</h2><span class="dt">1 min</span></div>
+  <p class="why">Ask this only once they've agreed there's a problem worth fixing. Talking as if the work has started gets them picturing you on their team, and their answer tells you how complex the job is.</p>
+  <div class="say">When we kick this off, I'll need to get into your domain and hosting. Do you know who holds those, or is that with whoever built your site?</div>
+  <ul class="qs">
+    <li><input type="checkbox"><span>They know right away → probably a simple job</span></li>
+    <li><input type="checkbox"><span>"My nephew / old web guy" → a relationship to work around. Get a name.</span></li>
+    <li><input type="checkbox"><span>"I'd have to ask my partner" → someone else approves the decision. Get them on the next call.</span></li>
+    <li><input type="checkbox"><span>No idea → recovering access adds work, so price it in.</span></li>
+  </ul>
+  <p class="why">Don't collect the actual logins yet. Just ask who holds them.</p>
+</section>
+
+<section class="dc-step" id="s5">
+  <div class="dc-h"><span class="dn">5</span><h2>Book the next meeting before you hang up</h2><span class="dt">1 min</span></div>
+  <div class="say">Here's what I'll do. I'll review everything and send my recommendation within 24 hours. Let's grab 20 minutes now to walk through it together. Does tomorrow or Thursday work better?</div>
+  <div class="dc-warn">Never end on "I'll follow up." Every call should end with the next meeting on the calendar. If they won't book one, that tells you something about how serious they are.</div>
+  <p class="why">With cold leads, expect two or three conversations. Following up isn't a sign it's failing. That's just how it goes.</p>
+</section>
+
+<section class="dc-step" id="obj">
+  <div class="dc-h"><span class="dn">?</span><h2>When they push back</h2></div>
+  <div class="grid2">
+    <div class="obj"><b>"Just give me a ballpark"</b><p>Totally fair. Most projects land between <span class="price" data-p="web"></span>. Where you fall depends on a few things I want to ask about, so I don't guess low and surprise you later.</p></div>
+    <div class="obj"><b>"I need to think about it"</b><p>Of course. What part are you weighing, the price, the timing, or whether it'll work? Then book the walkthrough anyway.</p></div>
+    <div class="obj"><b>"I need to talk to my partner"</b><p>Makes sense. Should we do the walkthrough with them on the call too, so you're not playing telephone?</p></div>
+    <div class="obj"><b>"Can you just send me info?"</b><p>Happy to. So it's actually useful, let's do 20 minutes after I send it. What day works?</p></div>
+    <div class="obj"><b>"That's more than I expected"</b><p>Totally hear you. Compared to what? Then go back to what this problem is costing them, or offer the monthly split.</p></div>
+    <div class="obj"><b>"We get most work from referrals"</b><p>Love that. When a referral Googles you before calling, what do they find? That's usually where those leads get lost.</p></div>
+  </div>
+</section>
+
+<section class="dc-step" id="notes">
+  <div class="dc-h"><span class="dn">✎</span><h2>Call notes + lead score</h2></div>
+  <div class="score" role="group" aria-label="Lead score"><button type="button">1</button><button type="button">2</button><button type="button">3</button><button type="button">4</button><button type="button">5</button></div>
+  <p class="scorekey">5 = clear problem, budget fits, decision maker on the call, wants it soon. 1 = just curious.</p>
+  <textarea id="notes-box" placeholder="Business, the problem in their words, budget, who decides, timing, who holds access, next meeting date..."></textarea>
+  <div class="rowbtns"><button class="btn lime" type="button" id="copyNotes">Copy notes</button><button class="btn ghost" type="button" id="resetCall">New call (clear)</button></div>
+</section>
+
+<section class="dc-step" id="after">
+  <div class="dc-h"><span class="dn">✓</span><h2>After they say yes</h2></div>
+  <p class="why">Only now: these are fulfillment details, not part of selling.</p>
+  <ul class="qs cut">
+    <li><input type="checkbox"><span>Price it: core pages, blog migration, redirects, stock photos, SEO setup. Check it against market rates for their industry.</span></li>
+    <li><input type="checkbox"><span>Send the recommendation email (in Daisy's voice) and a plan page if there are options</span></li>
+    <li><input type="checkbox"><span>Access checklist: domain, hosting, previous developer, GBP manager access to daisy@kaizenagency.org, Yelp, analytics</span></li>
+    <li><input type="checkbox"><span>Page count, content inventory, redirects and migration map</span></li>
+    <li><input type="checkbox"><span>Book the content interview: services, photos, logo, reviews, industry copy rules</span></li>
+  </ul>
+</section>
+</main>
+<footer class="foot">Public page. No passwords, keys, client contact details or prices here; prices and notes you type stay in your own browser.</footer>
+<script>
+(function(){
+  var ls={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}},del:function(k){try{localStorage.removeItem(k)}catch(e){}}};
+  var K="kz-dc-";
+  // mode
+  var btns=document.querySelectorAll("[data-mode]");
+  function setMode(m){document.body.className="mode-"+m;btns.forEach(function(b){b.setAttribute("aria-pressed",b.dataset.mode===m)});ls.set(K+"mode",m)}
+  btns.forEach(function(b){b.addEventListener("click",function(){setMode(b.dataset.mode)})});
+  setMode(ls.get(K+"mode")||"cold");
+  // prices
+  var pw=document.getElementById("pWeb"),ps=document.getElementById("pSeo");
+  function fill(){var v={web:pw.value.trim(),seo:ps.value.trim()};document.querySelectorAll("[data-p]").forEach(function(s){var x=v[s.dataset.p];s.textContent=x||(s.dataset.p==="web"?"[set website range above]":"[set SEO price above]");s.classList.toggle("empty",!x)})}
+  pw.value=ls.get(K+"web")||"";ps.value=ls.get(K+"seo")||"";
+  pw.addEventListener("input",function(){ls.set(K+"web",pw.value);fill()});ps.addEventListener("input",function(){ls.set(K+"seo",ps.value);fill()});fill();
+  // checkboxes
+  var boxes=document.querySelectorAll(".qs input");
+  var saved=JSON.parse(ls.get(K+"checks")||"[]");
+  boxes.forEach(function(c,i){c.checked=saved.indexOf(i)>-1;c.closest("li").classList.toggle("done",c.checked);c.addEventListener("change",function(){c.closest("li").classList.toggle("done",c.checked);var a=[];boxes.forEach(function(x,j){if(x.checked)a.push(j)});ls.set(K+"checks",JSON.stringify(a))})});
+  // score
+  var sb=document.querySelectorAll(".score button");
+  function setScore(n){sb.forEach(function(b){b.setAttribute("aria-pressed",b.textContent===String(n))});if(n)ls.set(K+"score",n);else ls.del(K+"score")}
+  sb.forEach(function(b){b.addEventListener("click",function(){setScore(b.textContent)})});setScore(ls.get(K+"score")||"");
+  // notes
+  var nb=document.getElementById("notes-box");nb.value=ls.get(K+"notes")||"";nb.addEventListener("input",function(){ls.set(K+"notes",nb.value)});
+  document.getElementById("copyNotes").addEventListener("click",function(e){var s=ls.get(K+"score");var t=(s?"Lead score: "+s+"/5\n":"")+nb.value;if(navigator.clipboard){navigator.clipboard.writeText(t);e.target.textContent="Copied";setTimeout(function(){e.target.textContent="Copy notes"},1300)}});
+  document.getElementById("resetCall").addEventListener("click",function(){ls.del(K+"checks");ls.del(K+"notes");ls.del(K+"score");boxes.forEach(function(c){c.checked=false;c.closest("li").classList.remove("done")});nb.value="";setScore("")});
+})();
+</script>
+</body></html>
