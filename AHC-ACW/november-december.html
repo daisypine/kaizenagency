@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Adapt December Update</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Poppins:wght@400;500;600&display=swap">
+<style>
+/* VOICE work, client-facing monthly update
+   IDEA the clinic's own monthly letter from Daisy
+   PICTURE the four stat tiles + the opportunity callout
+   COLOUR white card on pale green-grey, Adapt green #008067
+   TYPE Outfit + Poppins (Kaizen house)
+   LAYOUT one 780px column, rows stack under 520px */
+/* Layout: white logo bar, then one light column of quiet sections; Adapt green is the one accent */
+:root{
+  --bg:#F5F7F6; --surface:#FFFFFF; --fg:#1B231B; --muted:#5B6B62; --line:#E2E7E4;
+  --accent:#008067; --accent-dark:#006B56; --accent-soft:#E6F4F0; --accent-fg:#FFFFFF;
+  --display:"Outfit",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --body:"Poppins",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.65}
+.wrap{max-width:780px;margin:0 auto}
+.top{background:var(--surface);border-bottom:1px solid var(--line);padding-inline:16px;padding-block:18px}
+.logo{width:230px;max-width:70vw;aspect-ratio:5.8/1;overflow:hidden;position:relative}
+.logo img{position:absolute;width:123.2%;max-width:none;left:-11.6%;top:-305%}
+.wordmark{font-family:var(--display);font-weight:600;font-size:20px;color:var(--fg)}
+.page{padding-inline:16px;padding-block:28px 64px}
+.card{background:var(--surface);border-radius:14px;padding:6px 28px 10px;box-shadow:0 1px 2px rgba(27,35,27,.05)}
+@media (max-width:520px){.card{padding:4px 18px 8px}}
+a{color:var(--accent);text-underline-offset:3px}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:3px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;line-height:1.15;margin:0;color:var(--fg)}
+.hero{padding-block:26px 26px;display:grid;gap:10px}
+.eyebrow{font-family:var(--display);font-weight:600;letter-spacing:.1em;text-transform:uppercase;font-size:12.5px;color:var(--accent)}
+h1{font-size:clamp(30px,5.5vw,44px);font-weight:600}
+.lede{color:var(--muted);max-width:60ch;margin:0}
+section{padding-block:30px;border-top:1px solid var(--line);display:grid;gap:14px}
+h2{font-size:24px;font-weight:600}
+h3{font-size:17px;font-weight:600}
+p{margin:0;max-width:65ch}
+ul,ol{margin:0;padding-left:1.2em;display:grid;gap:6px}
+.muted{color:var(--muted)}
+.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px}
+.link{display:grid;gap:4px;padding:16px 18px;background:var(--accent-soft);border:1px solid transparent;border-radius:10px;text-decoration:none;color:var(--fg);min-width:0}
+.link:hover{border-color:var(--accent)}
+.link strong{font-family:var(--display);font-weight:600;font-size:17px;color:var(--accent)}
+.link span{font-size:14px;color:var(--muted)}
+.shot{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}
+.shot img{display:block;width:100%;height:auto}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;align-items:start}
+.stat{padding:14px 16px;border:1px solid var(--line);border-radius:10px}
+.stat b{display:block;font-family:var(--display);font-size:28px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--accent)}
+.stat span{font-size:13.5px;color:var(--muted)}
+.rows{display:grid;gap:16px}
+.row{display:grid;grid-template-columns:120px 1fr;gap:4px 16px}
+.row .k{font-family:var(--display);font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;font-size:12.5px;padding-top:3px}
+.row > div{min-width:0;display:grid;gap:6px}
+@media (max-width:520px){.row{grid-template-columns:1fr}}
+.tag{display:inline-block;font-family:var(--display);font-weight:600;font-size:12px;letter-spacing:.05em;text-transform:uppercase;background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:2px 10px;margin-left:6px;vertical-align:middle}
+.posts{display:grid;gap:12px}
+.post{display:grid;grid-template-columns:74px 1fr;gap:12px;align-items:start}
+.day{font-family:var(--display);font-weight:600;background:var(--accent-soft);color:var(--accent);border-radius:8px;text-align:center;padding:6px 0;font-size:14px}
+.post > div{min-width:0}
+.done{display:inline-flex;align-items:center;gap:6px;font-family:var(--display);font-weight:600;font-size:13px;color:var(--accent);letter-spacing:.06em;text-transform:uppercase}
+.done::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--accent)}
+.steps{counter-reset:s;list-style:none;padding:0;gap:10px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:30px 1fr;gap:10px}
+.steps li::before{content:counter(s);font-family:var(--display);font-weight:600;width:28px;height:28px;border-radius:50%;background:var(--accent);color:var(--accent-fg);display:grid;place-items:center;font-size:14px}
+.cta{display:inline-block;background:var(--accent);color:var(--accent-fg);text-decoration:none;font-family:var(--display);font-weight:600;padding:10px 18px;border-radius:999px;justify-self:start}
+.cta:hover{background:var(--accent-dark)}
+.note{background:var(--accent-soft);border-radius:10px;padding:14px 16px}
+.pkg{display:grid;gap:8px}
+.pkg div{display:grid;grid-template-columns:62px 1fr;gap:10px;align-items:baseline}
+.pkg .n{font-family:var(--display);font-weight:600;font-size:20px;color:var(--accent);font-variant-numeric:tabular-nums}
+.contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.contact div{border:1px solid var(--line);border-radius:10px;padding:12px 16px}
+.contact b{display:block;font-family:var(--display);font-weight:600;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.contact span{font-family:var(--display);font-size:18px;font-weight:500;user-select:all}
+.need{counter-reset:n;list-style:none;padding:0;gap:14px}
+.need li{counter-increment:n;display:grid;grid-template-columns:30px 1fr;gap:10px}
+.need li::before{content:counter(n);font-family:var(--display);font-weight:600;width:28px;height:28px;border-radius:8px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-size:14px}
+.flag{border-left:4px solid var(--accent);background:var(--accent-soft);border-radius:0 10px 10px 0;padding:14px 16px;display:grid;gap:6px}
+.flag b{font-family:var(--display);font-weight:600}
+footer{padding-block:28px 0;color:var(--muted);font-size:14px;text-align:center}
+code{font-family:ui-monospace,Menlo,monospace;font-size:.9em;background:var(--accent-soft);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap">
+  <div class="logo"><img src="https://adaptchiropracticwellness.com/wp-content/uploads/2026/07/daisypineda55_FO8309B091F46_LOGO-REV10-1024x1024.png" alt="Adapt Chiropractic &amp; Wellness" onerror="this.parentNode.hidden=true;document.getElementById('wm').hidden=false"></div>
+  <div class="wordmark" id="wm" hidden>Adapt Chiropractic &amp; Wellness</div>
+</div></div>
+
+<div class="page"><div class="wrap"><div class="card">
+
+<div class="hero">
+  <div class="eyebrow">December 2026 update</div>
+  <h1>Your November report + the plan for December</h1>
+  <p class="lede">Hi Dr. Mike! Here's how November went, what we got done, what we're working on this month to close out 2026, and a few quick things I need from you. Bookmark this one (:</p>
+</div>
+
+<section id="links">
+  <h2>Quick links</h2>
+  <div class="links">
+    <a class="link" href="https://lookerstudio.google.com/reporting/b65fe0bd-8dd9-4a8c-af7e-4241afee171e" target="_blank" rel="noopener"><strong>Live reporting</strong><span>Your Google Analytics + Search Console numbers, updated on their own. Check it anytime.</span></a>
+    <a class="link" href="january-2027-approvals.html" target="_blank" rel="noopener"><strong>January posts for your OK</strong><span>Tick what's good to post in January so it's all set before the holidays.</span></a>
+    <a class="link" href="marketing-plan-2027.html" target="_blank" rel="noopener"><strong>2027 marketing plan</strong><span>The one-topic-a-month plan for email, website, blogs and social starting in January.</span></a>
+    <a class="link" href="november-2026-plan.html" target="_blank" rel="noopener"><strong>November plan</strong><span>Last month's plan, so you can see what we set out to do.</span></a>
+  </div>
+</section>
+
+<section id="report">
+  <h2>November report</h2>
+  <p>Good month! Clicks from Google went up a little (107, from 103 in October) and more of the people who saw you on Google clicked through. The two new pages we built in November, tennis elbow and Achilles, were already showing up on Google within a few weeks.</p>
+  <p>One number looks worse but isn't: your average Google position went from 9 to 16. That's because Google started testing your new and refreshed pages on a lot more searches (about 1,200 different ones in November), and new pages start lower and climb. Your homepage held steady around spot 4 the whole month.</p>
+  <div class="stats">
+    <div class="stat"><b>107</b><span>clicks from Google search, up from 103</span></div>
+    <div class="stat"><b>175</b><span>website visits, 70 of them from Google search</span></div>
+    <div class="stat"><b>44</b><span>clicks on "Book" from the website</span></div>
+    <div class="stat"><b>245</b><span>Google reviews, still 5.0, every one replied to</span></div>
+  </div>
+  <p class="muted">Search numbers are Nov 1-30 (Search Console). Visits and booking clicks are Nov 2-30 (Google Analytics).</p>
+  <div class="flag">
+    <b>The biggest opportunity right now: sciatica</b>
+    <p>When people search "sciatica treatment Campbell," you're showing up around 14th, which is the top of page 2. It came up 55 times in November and nobody clicked, because almost no one goes to page 2. Hip pain is right behind it (around 12th). Those are the two pages we're pushing up first in December.</p>
+  </div>
+  <p>I also took a starting snapshot of where you show up on Google Maps around Campbell (Nov 24), so from here on we can see month to month how far out you reach on the map.</p>
+</section>
+
+<section id="november">
+  <h2>What we did in November</h2>
+  <ul>
+    <li>Two new pages: <b>Tennis + golfer's elbow</b> and <b>Achilles tendonitis</b>, both built around shockwave</li>
+    <li>Refreshed the shockwave, plantar fasciitis, shoulder pain, prenatal chiropractic and conditions pages</li>
+    <li>A tune-up on 15+ other pages and older blog posts so Google reads them better</li>
+    <li>A personal reply on every Google review</li>
+    <li>Two content shoots with you and Dr. Kyndra. Dr. Paris's intro reel hit 3.1K views, one of the best of the year!</li>
+    <li>Built the holiday email (thank you for the quick OK)</li>
+    <li>Found about 290 past patients who haven't been in for 90+ days, and fixed the automatic "we miss you" follow-up that was dropping them</li>
+    <li>Your new website: the homepage and 9 main pages are built on our test site</li>
+    <li>Set up the 2027 plan and lined up January's posts for your OK</li>
+  </ul>
+</section>
+
+<section id="december">
+  <h2>What we're working on in December</h2>
+  <div class="rows">
+    <div class="row"><div class="k">New website</div><div>
+      <p>Building the rest of the pages (services, conditions, team bios and the blog) and connecting booking and the contact form. Nothing changes on your live site until every page is built and checked. I'll give you a date before we switch anything over.</p>
+    </div></div>
+    <div class="row"><div class="k">Pages</div><div>
+      <p><b>Sciatica + hip pain refresh</b>. Both are sitting at the top of page 2 for Campbell searches, so a stronger page and a few links from your other pages should move them up.</p>
+      <p><b>San Jose on shockwave + laser</b>. People in San Jose are already finding these pages (around 7th to 10th), so we'll add San Jose wording to help them climb.</p>
+    </div></div>
+    <div class="row"><div class="k">Blogs</div><div>
+      <p><b>Shockwave vs. a cortisone shot</b>, <b>Why your elbow still hurts after 6 weeks of rest</b> and <b>Achilles pain after running</b>. These slid from November. Each one links back to a new page so it climbs faster.</p>
+    </div></div>
+    <div class="row"><div class="k">Email + text</div><div>
+      <p>The December email: Christmas and New Year's closures, plus a last call on HSA/FSA dollars and gift cards. A short HSA/FSA reminder text to past patients goes out too, once you OK it.</p>
+    </div></div>
+    <div class="row"><div class="k">Social</div><div>
+      <p>Content day this Thursday! Posting the winter carousel, Dr. Kyndra's shoe tier list, the right way to lift the Christmas tree box, the "use your benefits before Jan 1" clip, and Adapt Wrapped 2026.</p>
+    </div></div>
+    <div class="row"><div class="k">Reviews</div><div>
+      <p>Keep replying to every new review within a few days.</p>
+    </div></div>
+    <div class="row"><div class="k">Google profile</div><div>
+      <p>Weekly posts, holiday hours, and double-checking your categories so you show up more on the map when people search "chiropractor."</p>
+    </div></div>
+  </div>
+</section>
+
+<section id="coming">
+  <h2>Coming up</h2>
+  <div class="rows">
+    <div class="row"><div class="k">January</div><div><p>One topic a month starts: <b>back to work, desk posture and headaches</b>. The new shorter, more personal emails. A New Year welcome-back offer for past patients. Filming day Tue Jan 12 and a new-year giveaway.</p></div></div>
+    <div class="row"><div class="k">February</div><div><p>Stubborn tendon pain + shockwave (tennis elbow, Achilles, heel pain).</p></div></div>
+  </div>
+</section>
+
+<section id="package">
+  <h2>What's in your monthly package</h2>
+  <div class="pkg">
+    <div><span class="n">2</span><span>new SEO pages (up to)</span></div>
+    <div><span class="n">2</span><span>refreshed pages, updating copy on pages that already rank</span></div>
+    <div><span class="n">2-4</span><span>blog posts, each linked to a page on your site</span></div>
+    <div><span class="n">1</span><span>email campaign and/or 1 text campaign</span></div>
+    <div><span class="n">2</span><span>social posts</span></div>
+    <div><span class="n">2</span><span>graphics (if needed)</span></div>
+    <div><span class="n">1</span><span>monthly report</span></div>
+  </div>
+  <p>I also manage your CRM, website hosting and management, indexing, and cleaning up the site every month as changes and updates are made.</p>
+  <h3>Direct access to me</h3>
+  <div class="contact">
+    <div><b>Call or text</b><span>(408) 710-6718</span></div>
+    <div><b>Email</b><span>daisy@kaizenagency.org</span></div>
+  </div>
+</section>
+
+<section id="need">
+  <h2>What I need from you</h2>
+  <ol class="need">
+    <li><div><b>HSA/FSA text:</b> OK to send the short reminder text to past patients next week? It's written and ready in Trust Driven Care.</div></li>
+    <li><div><b>Adapt Wrapped numbers:</b> if you haven't sent them yet, roughly how many patients you helped this year, adjustments given, and the top 3 reasons people came in. Estimates are fine!</div></li>
+    <li><div><b>January posts:</b> tick what's OK on the <a href="january-2027-approvals.html" target="_blank" rel="noopener">January approvals page</a> and text me your picks.</div></li>
+    <li><div><b>New Year offer:</b> OK to offer past patients a free laser or shockwave add-on with their visit in January?</div></li>
+    <li><div><b>Meta Business Suite:</b> can you add me so I can schedule posts directly?</div></li>
+    <li><div><b>Thursday:</b> still good for content day? Bring anything cozy or holiday-ish (:</div></li>
+  </ol>
+</section>
+
+</div>
+<footer>
+  If there's something you want moved up the list, just say the word!<br>
+  Daisy · Kaizen Agency
+</footer>
+</div></div>
+</body>
+</html>
