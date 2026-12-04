@@ -104,10 +104,10 @@
   <h3 style="margin-top:8px">Where you show up on Google Maps around the clinic</h3>
   <p>On Nov 24 I checked 49 spots in a 3-mile square around the clinic and saw where you come up when someone there searches Google Maps. Each circle is one spot, and the number is your place in the results. Green means near the top, yellow and orange are the middle, and red is lower down ("20+" means not in the top 20). The middle circle is the clinic.</p>
   <div class="maps">
-    <div class="map"><h3>"shockwave therapy"</h3><img class="hm" src="https://lf-static-v2.localfalcon.com/image/5fd182c1fd3d012" width="1000" height="1000" decoding="async" alt="Google Maps heatmap of Adapt's ranking for shockwave therapy around the clinic, Nov 24 2026" onerror="this.hidden=true;document.getElementById('g-shock').hidden=false"><div class="g7" id="g-shock" hidden role="img" aria-label="Rank grid for shockwave therapy"></div><p class="cap muted" style="font-size:13.5px">Found at all 49 spots, about 4th on average. You're top 3 across most of the area east of the clinic.</p></div>
-    <div class="map"><h3>"chiropractor"</h3><img class="hm" src="https://lf-static-v2.localfalcon.com/image/c7ab95dd757f81f" width="1000" height="1000" decoding="async" alt="Google Maps heatmap of Adapt's ranking for chiropractor around the clinic, Nov 24 2026" onerror="this.hidden=true;document.getElementById('g-chiro').hidden=false"><div class="g7" id="g-chiro" hidden role="img" aria-label="Rank grid for chiropractor"></div><p class="cap muted" style="font-size:13.5px">1st right at the clinic, but it fades fast and you're not in the top 20 at 25 of the 49 spots. This is the one to grow.</p></div>
+    <div class="map"><h3>"shockwave therapy"</h3><img class="hm" src="img/heatmap-shockwave-2026-11-24.webp" width="800" height="800" alt="Google Maps heatmap of Adapt's ranking for shockwave therapy around the clinic, Nov 24 2026"><p class="cap muted" style="font-size:13.5px">Found at all 49 spots, about 4th on average. You're top 3 across most of the area east of the clinic.</p></div>
+    <div class="map"><h3>"chiropractor"</h3><img class="hm" src="img/heatmap-chiropractor-2026-11-24.webp" width="800" height="800" alt="Google Maps heatmap of Adapt's ranking for chiropractor around the clinic, Nov 24 2026"><p class="cap muted" style="font-size:13.5px">1st right at the clinic, but it fades fast and you're not in the top 20 at 25 of the 49 spots. This is the one to grow.</p></div>
   </div>
-  <p class="src">Google listing numbers: Google Business Profile, full months. Searches: Business Profile "Search trends," Jul–Nov 2026. Map check: Local Falcon, Nov 24, 2026, 7 × 7 grid, 1.5-mile radius. We'll repeat it each month to compare.</p>
+  <p class="src">Google listing numbers: Google Business Profile, full months. Searches: Business Profile "Search trends," Jul–Nov 2026. Map check: Local Falcon (map data © Google), Nov 24, 2026, 7 × 7 grid, 1.5-mile radius. We'll repeat it each month to compare.</p>
 </div></section>
 
 <section id="did" class="band sage"><div class="wrap in">
@@ -171,9 +171,6 @@ const WEB=[['Jun',61],['Jul',73],['Aug',51],['Sep',43],['Oct',52],['Nov',52]];
 const TERMS=[['shockwave therapy',106,1],['chiropractor san jose',42],['chiropractor',39],['chiropractor near me',18]];
 const tmax=TERMS[0][1];
 document.getElementById('terms').innerHTML=TERMS.map(t=>`<li${t[2]?' class="hl"':''}><span>${t[0]}</span><b>${t[1].toLocaleString()}</b><i style="width:${Math.max(1.5,t[1]/tmax*100)}%"></i></li>`).join('');
-const GRID={'g-shock':[[14,12,6,6,3,3,3],[14,11,5,4,3,2,1],[12,8,1,3,1,4,1],[7,3,2,1,1,2,3],[3,7,2,1,1,1,2],[3,5,3,1,1,1,2],[9,5,4,2,1,3,3]],
-'g-chiro':[[0,0,0,0,0,0,0],[0,0,18,8,10,18,0],[0,0,10,10,5,0,0],[0,0,8,1,2,15,13],[0,0,18,7,4,9,16],[0,0,0,16,11,8,20],[0,0,0,20,20,16,0]]};
-for(const id in GRID){document.getElementById(id).innerHTML=GRID[id].flatMap((row,r)=>row.map((v,c)=>{const k=v===0?'r0':v<=3?'r1':v<=10?'r2':'r3';return `<span class="${k}${r===3&&c===3?' ctr':''}">${v===0?'20+':v}</span>`})).join('');}
 function stack(el,data){
   const W=el.clientWidth,H=el.clientHeight,top=26,bot=26,pad=8;
   const max=Math.max(...data.map(d=>d[1]+d[2]))*1.1,bw=(W-pad*2)/data.length;
