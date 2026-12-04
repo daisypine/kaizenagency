@@ -13,8 +13,7 @@
    PICTURE: six map grids of where Sunwest shows up on Google Maps, plus profile views by month
    COLOUR and TYPE: black #000, Sun West Gold #ECAC41, gradient #FBE44C to #E2813B; Outfit headings, Poppins body
    LAYOUT: one 820px column of white cards with a gold stripe, stats grid, rows stack under 560px */
-:root{color-scheme:light dark;--bg:light-dark(#f6f3ec,#0f0e0c);--card:light-dark(#ffffff,#1a1815);--ink:light-dark(#111111,#f3efe6);--mut:light-dark(#5c5850,#aaa497);--line:light-dark(#e4ddcf,#302c26);--gold:#ECAC41;--amber:#E89940;--orange:#E2813B;--soft:light-dark(#fdf3dd,#2a2214);--up:light-dark(#1d6b3a,#8fdca9);--upbg:light-dark(#e3f4e8,#1b3323);--dn:light-dark(#9c2a1f,#ffb3a8);--dnbg:light-dark(#fbe6e2,#3a1d19);--nbg:light-dark(#efece4,#2b2823)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--bg:#faf8f3;--card:#ffffff;--ink:#111111;--mut:#5c5850;--line:#e8e1d2;--gold:#ECAC41;--amber:#C9781F;--orange:#E2813B;--soft:#fdf5e2;--up:#1d6b3a;--upbg:#e3f4e8;--dn:#9c2a1f;--dnbg:#fbe6e2;--nbg:#f1eee6}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Poppins,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Outfit,system-ui,sans-serif;font-weight:700;line-height:1.08;text-wrap:balance;margin:0}
@@ -31,15 +30,15 @@ a{color:inherit;text-decoration-color:var(--gold);text-underline-offset:3px}p{ma
 <body>
 
 <style>
-.top{background:#000;color:#fff}
+.top{background:#fff;color:var(--ink);border-bottom:1px solid var(--line)}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0}
 .mark{font:800 24px/1 Outfit,sans-serif;letter-spacing:.02em}
-.logo{background:#fff;border-radius:12px;padding:8px 14px;display:flex;align-items:center}.logo img{height:40px;width:auto;display:block}.logo .mark{display:none}.logo.nologo{background:none;padding:0}.logo.nologo img{display:none}.logo.nologo .mark{display:block}.mark b{color:var(--gold);font-weight:800}.mark span{color:#fff}
-.bar small{color:#bdb6a8;font-size:13px}
+.logo{background:transparent;border-radius:0;padding:0;display:flex;align-items:center}.logo img{height:40px;width:auto;display:block}.logo .mark{display:none}.logo.nologo{background:none;padding:0}.logo.nologo img{display:none}.logo.nologo .mark{display:block}.mark b{color:var(--gold);font-weight:800}.mark span{color:#111}
+.bar small{color:var(--mut);font-size:13px}
 .hero{padding:26px 0 44px}
-.hero .lab{color:var(--gold)}
-.hero h1{font-size:clamp(34px,5.6vw,52px);max-width:16ch;margin:10px 0 16px;color:#fff}
-.hero p{max-width:60ch;font-size:17.5px;color:#e6e0d4;margin:0}
+.hero .lab{color:var(--amber)}
+.hero h1{font-size:clamp(34px,5.6vw,52px);max-width:16ch;margin:10px 0 16px;color:var(--ink)}
+.hero p{max-width:60ch;font-size:17.5px;color:#3d3a34;margin:0}
 .stripe{height:12px;background:linear-gradient(90deg,#FBE44C,#F2C245,#ECAC41,#E89940,#E2813B);margin-bottom:30px}
 </style>
 <header class="top"><div class="wrap">
@@ -105,9 +104,9 @@ a{color:inherit;text-decoration-color:var(--gold);text-underline-offset:3px}p{ma
 @media(max-width:640px){.maps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .map{border:1px solid var(--line);border-radius:14px;padding:12px;background:var(--card)}
 .map h3{font-size:17px;margin-bottom:2px}.map .s{font-size:13px;color:var(--mut);margin-bottom:8px}
-.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;aspect-ratio:1;background:light-dark(#f3efe6,#141210);border-radius:10px;padding:5px}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;aspect-ratio:1;background:#f5f1e8;border-radius:10px;padding:5px}
 .dot{border-radius:50%;display:grid;place-items:center;font:600 clamp(8px,1.4vw,11px)/1 Poppins,sans-serif;aspect-ratio:1}
-.r1{background:#ECAC41;color:#111}.r2{background:#E2813B;color:#fff}.r3{background:#b8b1a3;color:#111}.r4{background:light-dark(#e4dfd4,#3a362f);color:var(--mut)}
+.r1{background:#ECAC41;color:#111}.r2{background:#E2813B;color:#fff}.r3{background:#b8b1a3;color:#111}.r4{background:#e7e2d8;color:var(--mut)}
 .ctr{outline:2px solid var(--ink);outline-offset:1px}
 .key{display:flex;flex-wrap:wrap;gap:10px 18px;font-size:13px;color:var(--mut);margin:14px 0 4px}
 .key i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
@@ -116,7 +115,7 @@ a{color:inherit;text-decoration-color:var(--gold);text-underline-offset:3px}p{ma
   <section class="card" id="maps">
     <h2>Where you show up on Google Maps</h2>
     <p>We checked Google Maps from 49 spots in a 3-mile grid around your office on Nov 24. Each dot is one spot, and the number is where Sunwest showed up when someone there searched. Gold means you're in the top 3, which is where most people stop scrolling.</p>
-    <div class="key"><span><i style="background:#ECAC41"></i>Top 3</span><span><i style="background:#E2813B"></i>4 to 10</span><span><i style="background:#b8b1a3"></i>11 to 20</span><span><i style="background:light-dark(#e4dfd4,#3a362f)"></i>Not in the top 20</span><span>Outlined dot = your office</span></div>
+    <div class="key"><span><i style="background:#ECAC41"></i>Top 3</span><span><i style="background:#E2813B"></i>4 to 10</span><span><i style="background:#b8b1a3"></i>11 to 20</span><span><i style="background:#e7e2d8"></i>Not in the top 20</span><span>Outlined dot = your office</span></div>
     <div class="maps" id="mapgrid"></div>
     <p class="src">Local Falcon map scan, Nov 24, 2026. 7x7 grid, 3-mile radius, north at the top. This is a picture of where you show up today, not a promise; results move around. The next scan runs Dec 29, so next month you'll see before and after side by side.</p>
   </section>
