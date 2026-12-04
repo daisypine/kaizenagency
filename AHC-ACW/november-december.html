@@ -9,8 +9,9 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Poppins:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="hub.css?v=4">
 <style>
-.maps{display:grid;gap:22px;grid-template-columns:minmax(0,1fr)}
-.map{max-width:620px}
+.maps{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:700px){.maps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.maps-h{font-size:clamp(26px,5vw,34px)}
 .map{display:grid;gap:8px;align-content:start}
 .hm{width:100%;height:auto;display:block;border-radius:14px;border:1.5px solid rgba(0,128,102,.35)}
 .g7[hidden]{display:none}
@@ -25,7 +26,7 @@
 <section class="band hero"><div class="wrap in">
   <div class="eyebrow">November 2026 report</div>
   <h1>Your November report + the plan for December</h1>
-  <p class="lede">Hi Dr. Mike! Here's the short version of November, what's next, and the few things I need from you.</p>
+  <p class="lede">Hi Dr. Mike! Here's how November went, what's next, and a few quick things I need from you.</p>
 </div></section>
 
 <section id="numbers" class="band"><div class="wrap in">
@@ -34,9 +35,28 @@
   <p class="src" id="srcline"></p>
 </div></section>
 
+<section id="trend" class="band sage"><div class="wrap in">
+  <h2>August to November</h2>
+  <p>Website visits grew every month. Google search held steady. Your Google listing is the one thing to fix.</p>
+  <div class="tw"><table class="trend" id="trendtable"></table></div>
+</div></section>
+
+<section id="search" class="band"><div class="wrap in">
+  <h2>Google search</h2>
+  <p>Clicks ticked back up in November (107), the first rise since August.</p>
+  <div class="chart">
+    <h3>Clicks from Google search, by month</h3>
+    <div class="fig" id="f1"></div>
+  </div>
+  <div class="note">
+    <h3>Biggest opportunity: sciatica</h3>
+    <p>"Sciatica treatment Campbell" puts you at the top of page 2. Moving that page (and hip pain) onto page 1 is first up in December.</p>
+  </div>
+</div></section>
+
 <section id="site" class="band mint"><div class="wrap in">
   <h2>Your website</h2>
-  <p>Your best month yet: 179 visits, and 44 people clicked "Book." Google search clicks ticked back up too (107).</p>
+  <p>Best month yet: 179 visits, and 44 "Book" clicks from 28 people.</p>
   <div class="chart">
     <h3>Website visits, by month</h3>
     <div class="fig" id="f3"></div>
@@ -44,20 +64,46 @@
 </div></section>
 
 <section id="profile" class="band"><div class="wrap in">
-  <h2>Your Google listing</h2>
-  <p>This is the one thing that slipped. Calls from your listing went from 20 in August to 6 in November, and fewer people asked for directions. It started with the name change in the summer, because Google hasn't fully linked the new name to the clinic yet. Fixing that is December's main job.</p>
+  <h2>Your Google profile</h2>
+  <p>Calls and direction requests from your listing slipped (6 calls in November, down from 20 in August). We already trimmed your categories, and your holiday hours are set (closed Dec 24, 25, 31 and Jan 1).</p>
+  <div class="minis">
+    <div><b>1,613</b><span>times your listing was seen in November</span></div>
+    <div><b>4,737</b><span>searches showed your listing, Jul to Nov</span></div>
+    <div><b>245</b><span>Google reviews, still 5.0 stars</span></div>
+  </div>
+  <div class="chart">
+    <h3>How people found your listing, by month</h3>
+    <div class="legend"><span><i style="background:var(--green)"></i>Google Search</span><span><i style="background:var(--mint-3)"></i>Google Maps</span></div>
+    <div class="fig" id="f4"></div>
+  </div>
   <div class="chart">
     <h3>Calls and direction requests, by month</h3>
     <div class="legend"><span><i style="background:var(--accent)"></i>Calls</span><span><i style="background:var(--muted)"></i>Direction requests</span></div>
     <div class="fig" id="f2"></div>
   </div>
+  <div class="chart">
+    <h3>Website clicks from your listing, by month</h3>
+    <div class="fig" id="f5"></div>
+  </div>
+  <div class="chart">
+    <h3>What people typed when they found you</h3>
+    <ul class="hbars" id="terms"></ul>
+    <p class="cap">Jul to Nov 2026. Most people search your name; "chiropractor" is the one to grow.</p>
+  </div>
+  <h2 class="maps-h" style="margin-top:12px">Where you show up on Google Maps</h2>
+  <p>Each circle is a spot around the clinic and your rank there. Green is near the top, red is lower.</p>
+  <div class="maps">
+    <div class="map"><h3>"shockwave therapy"</h3><img class="hm" src="img/heatmap-shockwave-2026-11-24.webp" width="800" height="800" alt="Google Maps heatmap of Adapt's ranking for shockwave therapy around the clinic, Nov 24 2026"><p class="cap muted" style="font-size:13.5px">About 4th everywhere. Strong.</p></div>
+    <div class="map"><h3>"chiropractor"</h3><img class="hm" src="img/heatmap-chiropractor-2026-11-24.webp" width="800" height="800" alt="Google Maps heatmap of Adapt's ranking for chiropractor around the clinic, Nov 24 2026"><p class="cap muted" style="font-size:13.5px">1st at the clinic, fades farther out. The one to grow.</p></div>
+  </div>
+  <p class="src">Google Business Profile, full months. Map check: Local Falcon, Nov 24, 2026.</p>
 </div></section>
 
 <section id="did" class="band sage"><div class="wrap in">
   <h2>What we did in November</h2>
   <ul class="did">
-    <li><span>Two new shockwave pages (elbow and Achilles) and a refresh of 5 others</span></li>
-    <li><span>Replied to every Google review. 245 reviews, still 5.0!</span></li>
+    <li><span>Two new shockwave pages (elbow and Achilles) and 5 refreshed pages</span></li>
+    <li><span>Replied to every Google review (245, still 5.0!)</span></li>
     <li><span>Two content shoots. Dr. Paris's intro reel hit 3.1K views</span></li>
     <li><span>Fixed the "we miss you" follow-up for past patients</span></li>
     <li><span>Built the homepage and 9 main pages of your new website</span></li>
@@ -67,11 +113,12 @@
 <section id="december" class="band"><div class="wrap in">
   <h2>What's planned for December</h2>
   <div class="rows">
-    <div class="row"><b>Google listing</b><p>Fix the old name and address on outside sites, and post once a week on real topics like sciatica and shockwave.</p></div>
-    <div class="row"><b>Website</b><p>Get the sciatica and hip pain pages onto page 1, plus three new blog posts.</p></div>
+    <div class="row"><b>Google profile</b><p>Holiday hours are set. Fix the old name and address on outside directories.</p></div>
+    <div class="row"><b>Pages</b><p>Refresh the sciatica and hip pain pages. Update the shockwave and laser pages.</p></div>
+    <div class="row"><b>Blogs</b><p>Three new posts on shockwave, elbow pain and Achilles pain.</p></div>
     <div class="row"><b>Email</b><p>The December patient email, once you OK it.</p></div>
-    <div class="row"><b>Social</b><p>11 posts through Dec 30. See the <a href="social-plan.html">social page</a>.</p></div>
-    <div class="row"><b>New website</b><p>Finish the rest of the pages. Nothing changes on your live site until I give you a date.</p></div>
+    <div class="row"><b>Social</b><p>11 posts through Dec 30, including a few favorites from last year.</p></div>
+    <div class="row"><b>New website</b><p>Finish the rest of the pages. Your live site stays as is until I give you a date.</p></div>
   </div>
 </div></section>
 
@@ -79,11 +126,10 @@
   <h2>What I need from you</h2>
   <ol class="need">
     <li><div><b>December email:</b> OK to send Tue, Dec 15? <a href="email/december-2026/">Preview</a></div></li>
-    <li><div><b>"We miss you" email:</b> pick a welcome-back offer, and are you open to a January text? <a href="email/lapsed-2026/">Preview</a></div></li>
-    <li><div><b>Social:</b> look over the plan and the reels we'd like to repost, and leave notes on the <a href="social-plan.html">social page</a>.</div></li>
+    <li><div><b>"We miss you" email:</b> what welcome-back offer would you like, and are you open to a January text? <a href="email/lapsed-2026/">Preview</a></div></li>
+    <li><div><b>December posts:</b> OK to post this month's new content and repurpose a few older reels?</div></li>
     <li><div><b>Patient consent:</b> a signed photo/video form from each patient we filmed on Dec 3 and Dec 5.</div></li>
-    <li><div><b>Automatic Google posting tool:</b> OK to turn it off? I'll post on your listing myself each week.</div></li>
-    <li><div><b>Local link ideas:</b> a budget for the Valentine Fun Run (Feb 6), and the brands of your shockwave and HBOT machines.</div></li>
+    <li><div><b>Local events:</b> sponsoring local events could help. I'll bring a few ideas next time we talk.</div></li>
   </ol>
   <h3>Direct access to me</h3>
   <div class="contact"><span>(408) 710-6718</span><span>daisy@kaizenagency.org</span></div>
@@ -95,19 +141,23 @@
 <script>
 {
 const S=[
- {n:'179',l:'visits to your website',c:'up',t:'▲ 22% vs October'},
+ {n:'107',l:'clicks from Google search',c:'up',t:'▲ 4% vs October (103)'},
+ {n:'179',l:'visits to your website',c:'up',t:'▲ 22% vs October (147)'},
  {n:'44',l:'"Book" clicks on your website',c:'eq',t:''},
- {n:'6',l:'calls from your Google listing',c:'dn',t:'▼ from 8 in October'}
+ {n:'6',l:'calls from your Google listing',c:'dn',t:'▼ from 8 in October'},
+ {n:'71',l:'direction requests on Google',c:'dn',t:'▼ 39% vs October (116)'},
+ {n:'52',l:'website clicks from your listing',c:'eq',t:'● same as October (52)'}
 ];
 document.getElementById('stats').innerHTML=S.map(s=>`<div class="stat"><div class="n">${s.n}</div><div class="l">${s.l}</div>${s.t?`<div class="chg ${s.c}">${s.t}</div>`:''}</div>`).join('');
-document.getElementById('srcline').textContent='November 1 to 30. Google Analytics and Google Business Profile.';
+document.getElementById('srcline').textContent='Arrows compare November with October.';
 
 const GSC=[['Aug',120],['Sep',106],['Oct',103],['Nov',107]];
 const GBP=[['Jun',20,124],['Jul',16,109],['Aug',20,111],['Sep',16,79],['Oct',8,116],['Nov',6,71]];
 const VIEWS=[['Aug',1549,363],['Sep',1297,371],['Oct',1468,326],['Nov',1329,284]];
 const WEB=[['Jun',61],['Jul',73],['Aug',51],['Sep',43],['Oct',52],['Nov',52]];
-const TERMS=[['shockwave therapy',106,1],['chiropractor san jose',42],['chiropractor',39],['chiropractor near me',18]];
+const TERMS=[['Adapt, Adapt Health and other name searches',4465,1],['shockwave therapy',106],['chiropractor san jose',42],['chiropractor',39],['chiropractor near me',18]];
 const tmax=TERMS[0][1];
+document.getElementById('terms').innerHTML=TERMS.map(t=>`<li${t[2]?' class="hl"':''}><span>${t[0]}</span><b>${t[1].toLocaleString()}</b><i style="width:${Math.max(1.5,t[1]/tmax*100)}%"></i></li>`).join('');
 function stack(el,data){
   const W=el.clientWidth,H=el.clientHeight,top=26,bot=26,pad=8;
   const max=Math.max(...data.map(d=>d[1]+d[2]))*1.1,bw=(W-pad*2)/data.length;
@@ -126,6 +176,7 @@ function stack(el,data){
 }
 const VIS=[['Aug',67],['Sep',109],['Oct',147],['Nov',179]];
 const T=[['Clicks from Google search',120,106,103,107],['Times you showed up on Google','9.7K','8.0K','12K','10.6K'],['Website visits',67,109,147,179],['Calls from your Google listing',20,16,8,6],['Direction requests',111,79,116,71],['Website clicks from your listing',51,43,52,52]];
+document.getElementById('trendtable').innerHTML='<thead><tr><th></th><th>Aug</th><th>Sep</th><th>Oct</th><th>Nov</th></tr></thead><tbody>'+T.map(r=>'<tr><td>'+r[0]+'</td>'+r.slice(1).map((v,i)=>'<td'+(i===3?' class="now"':'')+'>'+v+'</td>').join('')+'</tr>').join('')+'</tbody>';
 
 function bars(el,data){
   const W=el.clientWidth,H=el.clientHeight,top=26,bot=26,pad=8;
@@ -154,9 +205,9 @@ function lines(el,data){
   data.forEach((d,i)=>{s+=`<text x="${X(i)}" y="${H-6}" text-anchor="middle">${d[0]}</text>`;});
   el.innerHTML=`<svg>${s}</svg>`;
 }
-const f2=document.getElementById('f2'),f3=document.getElementById('f3');
-const draw=()=>{lines(f2,GBP);bars(f3,VIS);};
-const ro=new ResizeObserver(draw);[f2,f3].forEach(f=>ro.observe(f));
+const f1=document.getElementById('f1'),f2=document.getElementById('f2'),f3=document.getElementById('f3'),f4=document.getElementById('f4'),f5=document.getElementById('f5');
+const draw=()=>{bars(f1,GSC);lines(f2,GBP);bars(f3,VIS);stack(f4,VIEWS);bars(f5,WEB);};
+const ro=new ResizeObserver(draw);[f1,f2,f3,f4,f5].forEach(f=>ro.observe(f));
 }
 </script>
 </body>
