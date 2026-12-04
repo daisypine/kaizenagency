@@ -79,12 +79,14 @@ a{color:var(--coral)}p{margin:0 0 12px}
 .legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;border:0}
 .tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font:500 13px Poppins,system-ui,sans-serif;padding:5px 9px;border-radius:8px;white-space:nowrap;opacity:0;transition:opacity .15s}
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:22px 0}
-.stat{border:1px solid var(--line);border-radius:16px;padding:14px 16px;background:var(--bg)}
-.stat:nth-child(1){background:var(--peach)}.stat:nth-child(2){background:var(--blush)}.stat:nth-child(3){background:var(--green)}
-.stat .c{font-size:15px}@media(max-width:640px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.stat .n{font:400 clamp(34px,5vw,44px)/1 Ovo,Georgia,serif}
-.stat .c{font-size:15px;margin-top:6px}
-.stat .d{font:600 13px Poppins,system-ui,sans-serif;color:var(--coral);margin-top:4px}
+.stat{border:1px solid var(--line);border-radius:16px;padding:16px;background:var(--card);display:flex;flex-direction:column;gap:6px}
+.stat .t{font:600 13px/1.3 Poppins,system-ui,sans-serif;color:var(--mut)}
+.stat .n{font:400 clamp(40px,6vw,52px)/1 Ovo,Georgia,serif;color:var(--ink);margin:2px 0 4px}
+.pill{align-self:flex-start;white-space:nowrap;font:600 12.5px/1.2 Poppins,system-ui,sans-serif;padding:5px 10px;border-radius:999px}
+.pill.up{background:#E3F6DC;color:#2f6b2a}
+.pill.new{background:var(--peach);color:#8a4a1c}
+.stat .was{font-size:14px;color:var(--mut)}
+@media(max-width:640px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .big{background:var(--blush);border:1px dashed var(--coral);border-radius:16px;padding:16px 18px;margin-top:8px}
 .src{font-size:13px;color:var(--mut);margin-top:12px}
 </style>
@@ -96,10 +98,10 @@ a{color:var(--coral)}p{margin:0 0 12px}
     <div class="legend"><span><i style="background:var(--peach)"></i>October</span><span><i style="background:var(--coral)"></i>November</span><span>Google profile views per day</span></div>
     <div class="fig" id="viewsFig"><svg id="views" role="img" aria-label="Daily Google profile views, October vs November 2026"></svg><div class="tip" id="tip"></div></div>
     <div class="stats">
-      <div class="stat"><div class="n">161</div><div class="c">people viewed your Google profile</div><div class="d">Oct: 93 · +73%</div></div>
-      <div class="stat"><div class="n">61</div><div class="c">asked Google for directions to you</div><div class="d">Oct: 30 · doubled</div></div>
-      <div class="stat"><div class="n">9</div><div class="c">new five-star Google reviews</div><div class="d">14 total · 5.0 stars</div></div>
-      <div class="stat"><div class="n">48</div><div class="c">visits to your website</div><div class="d">Oct: 14 (tracking was brand new)</div></div>
+      <div class="stat"><div class="t">Google profile views</div><div class="n">161</div><div class="pill up">&#9650; Up 73%</div><div class="was">October: 93</div></div>
+      <div class="stat"><div class="t">Direction requests</div><div class="n">61</div><div class="pill up">&#9650; Up 2x</div><div class="was">October: 30</div></div>
+      <div class="stat"><div class="t">New 5-star reviews</div><div class="n">9</div><div class="pill up">&#9650; Up from 0</div><div class="was">October: 0 · 14 total</div></div>
+      <div class="stat"><div class="t">Website visits</div><div class="n">48</div><div class="pill new">New tracking</div><div class="was">October: 14</div></div>
     </div>
     <p>On Google search, your site showed up <b>372 times</b> and got <b>17 clicks</b> (from Nov 11, when we started tracking). It mostly shows up when people search your name, like "glow fx." That's great, it means people are looking you up after hearing about you!</p>
     <div class="big"><h3>The single biggest opportunity</h3><p style="margin:8px 0 0">People are starting to find you for searches like "korean lash lift near me," "lash extensions near me" and "eyebrow tint and lamination near me," but only a handful of times so far. Getting your Lash Extensions and Korean Lash Lift pages showing up for those searches is next. Those are people who don't know you yet.</p></div>
@@ -131,8 +133,9 @@ ul.done li{padding:10px 0 10px 34px;border-bottom:1px solid var(--line);position
 ul.done li:last-child{border:0}
 ul.done li::before{content:"";position:absolute;left:0;top:14px;width:20px;height:20px;border-radius:50%;background:var(--green);border:1px solid #cfe9c4}
 .rows{display:grid;gap:0}
-.row{display:grid;grid-template-columns:150px 1fr;gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
+.row{display:grid;grid-template-columns:170px 1fr;gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
 .row:last-child{border:0}
+.where{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:6px 0 18px}.where div{background:var(--blush);border-radius:14px;padding:12px 14px}.where b{display:block;font:600 14px Poppins,system-ui,sans-serif}.where span{font-size:15px;color:var(--mut)}@media(max-width:560px){.where{grid-template-columns:1fr}}
 .row .k{font:600 14px/1.5 Poppins,system-ui,sans-serif;color:var(--coral)}
 @media(max-width:560px){.row{grid-template-columns:1fr;gap:2px}}
 </style>
@@ -148,12 +151,20 @@ ul.done li::before{content:"";position:absolute;left:0;top:14px;width:20px;heigh
   </section>
 
   <section class="card" id="plan">
-    <h2>What we're working on in December</h2>
+    <h2>December: more lash extension + Korean lash lift clients</h2>
+    <p>You told me these are the two services you want more of, so everything this month points at them. Here's where you stand and the plan:</p>
+    <div class="where">
+      <div><b>"korean lash lift sunnyvale"</b><span>You already show up on page one, in the top 5. Close! Sugar &amp; Blade sits above you with a full Korean lash lift info page.</span></div>
+      <div><b>"lash extensions sunnyvale"</b><span>Not on page one yet. Yelp lists and lash studios with big review counts fill it.</span></div>
+    </div>
     <div class="rows">
-      <div class="row"><div class="k">Google profile</div><div>Fixed the website link on your Google profile (it had the address in it twice). Now we can count exactly who comes to your site from Google.</div></div>
-      <div class="row"><div class="k">Bookings</div><div>As of Dec 3 your site counts every tap on Book, Call and Email, so next month I can show you how many people actually tried to book from the website, not just visits.</div></div>
-      <div class="row"><div class="k">Service pages</div><div>Helping your Lash Extensions and Korean Lash Lift pages show up for "near me" searches, so new people find you, not just people who already know you.</div></div>
-      <div class="row"><div class="k">Reviews</div><div>Replying to every new review within a few days and keeping the momentum going.</div></div>
+      <div class="row"><div class="k">Korean lash lift page</div><div>Make it the best answer in town: what makes it Korean (the shields and curl shapes), how it's different from a regular lift, how long it lasts, before + after photos, and price. That's what the top result has and we don't yet.</div></div>
+      <div class="row"><div class="k">Lash extensions page</div><div>Lean into what's unique to you: LED-cured glue (gentler, better retention), plus a simple "classic vs hybrid vs volume" guide with your prices, so people can pick their set.</div></div>
+      <div class="row"><div class="k">2 blog posts</div><div>"Korean lash lift vs. lash extensions: which one is right for you?" and "Holiday lashes: when to book so they look perfect for your party." Both link to your booking page.</div></div>
+      <div class="row"><div class="k">Google profile</div><div>One post a week (alternating the two services), new before + after photos, a price on the Korean lash lift listing, and making sure the Book button goes to Fresha.</div></div>
+      <div class="row"><div class="k">Reviews</div><div>Ask happy clients to mention the service in their review ("my Korean lash lift..."). Google reads those words, and it helps you show up for that search.</div></div>
+      <div class="row"><div class="k">Other listings</div><div>Check your Yelp, Apple Maps and Bing listings match Google. Yelp fills the top of "lash extensions sunnyvale," and AI search tools pull business info from listings like these too.</div></div>
+      <div class="row"><div class="k">Bookings</div><div>Your site now counts every tap on Book, Call and Email, so next month I can show how many people tried to book, not just visits.</div></div>
     </div>
   </section>
 </div>
@@ -168,14 +179,14 @@ footer{text-align:center;padding:10px 0 50px;color:var(--mut)}
     <h2>What I need from you</h2>
     <ol class="need">
       <li><b>Keep asking happy clients for a review.</b> November proved it works! A quick "would you mind leaving me a Google review?" after an appointment is perfect.</li>
-      <li><b>Which service do you want more of?</b> Lash extensions, Korean lash lifts or brows? I'll focus on that page first.</li>
+      <li><b>Send me 5-10 before + after photos</b> of lash extension sets and Korean lash lifts (no faces needed, just eyes). They go on your pages, Google profile and posts.</li>
     </ol>
   </section>
   <section class="card" id="contact">
     <h2>Direct access to me</h2>
     <div class="contact"><span>Call or text: <a href="tel:+14087106718">(408) 710-6718</a></span><span>Email: <a href="mailto:daisy@kaizenagency.org">daisy@kaizenagency.org</a></span></div>
   </section>
-  <footer>If there's something you want moved up the list, just say the word!<br>Daisy · Kaizen Agency</footer>
+  <footer>Daisy · Kaizen Agency</footer>
 </div>
 
 <script>
