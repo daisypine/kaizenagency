@@ -7,7 +7,13 @@
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Poppins:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="hub.css?v=2">
+<link rel="stylesheet" href="hub.css?v=3">
+<style>
+.maps{display:grid;gap:18px}@media(min-width:600px){.maps{grid-template-columns:1fr 1fr}}
+.map{display:grid;gap:8px;align-content:start}
+.hm{width:100%;height:auto;display:block;border-radius:14px;border:1.5px solid rgba(0,128,102,.35)}
+.g7[hidden]{display:none}
+</style>
 </head>
 <body>
 
@@ -94,12 +100,11 @@
   </div>
 
   <h3 style="margin-top:8px">Where you show up on Google Maps around the clinic</h3>
-  <p>On Nov 24 I checked 49 spots in a 3-mile square around the clinic and saw where you come up when someone nearby searches Google Maps. Each circle is one spot, and the number is your place in the results there. The outlined circle in the middle is the clinic.</p>
+  <p>On Nov 24 I checked 49 spots in a 3-mile square around the clinic and saw where you come up when someone there searches Google Maps. Each circle is one spot, and the number is your place in the results. Green means near the top, yellow and orange are the middle, and red is lower down ("20+" means not in the top 20). The middle circle is the clinic.</p>
   <div class="maps">
-    <div class="map"><h3>"shockwave therapy"</h3><div class="g7" id="g-shock" role="img" aria-label="Map grid of rankings for shockwave therapy"></div><p class="cap muted" style="font-size:13.5px">Found at all 49 spots, about 4th on average. You're top 3 across most of the area east of the clinic.</p></div>
-    <div class="map"><h3>"chiropractor"</h3><div class="g7" id="g-chiro" role="img" aria-label="Map grid of rankings for chiropractor"></div><p class="cap muted" style="font-size:13.5px">1st right at the clinic, but it fades fast and you're not in the top 20 at 25 of the 49 spots. This is the one to grow.</p></div>
+    <div class="map"><h3>"shockwave therapy"</h3><img class="hm" src="https://lf-static-v2.localfalcon.com/image/5fd182c1fd3d012" width="1000" height="1000" loading="lazy" alt="Google Maps heatmap of Adapt's ranking for shockwave therapy around the clinic, Nov 24 2026" onerror="this.hidden=true;document.getElementById('g-shock').hidden=false"><div class="g7" id="g-shock" hidden role="img" aria-label="Rank grid for shockwave therapy"></div><p class="cap muted" style="font-size:13.5px">Found at all 49 spots, about 4th on average. You're top 3 across most of the area east of the clinic.</p></div>
+    <div class="map"><h3>"chiropractor"</h3><img class="hm" src="https://lf-static-v2.localfalcon.com/image/c7ab95dd757f81f" width="1000" height="1000" loading="lazy" alt="Google Maps heatmap of Adapt's ranking for chiropractor around the clinic, Nov 24 2026" onerror="this.hidden=true;document.getElementById('g-chiro').hidden=false"><div class="g7" id="g-chiro" hidden role="img" aria-label="Rank grid for chiropractor"></div><p class="cap muted" style="font-size:13.5px">1st right at the clinic, but it fades fast and you're not in the top 20 at 25 of the 49 spots. This is the one to grow.</p></div>
   </div>
-  <div class="key"><span><i style="background:var(--green)"></i>Top 3</span><span><i style="background:var(--mint-3)"></i>4 to 10</span><span><i style="background:#fff;border:1.5px solid var(--mint-3)"></i>11 to 20</span><span><i style="background:rgba(18,51,43,.12)"></i>Not in top 20</span></div>
   <p class="src">Google listing numbers: Google Business Profile, full months. Searches: Business Profile "Search trends," Jul–Nov 2026. Map check: Local Falcon, Nov 24, 2026, 7 × 7 grid, 1.5-mile radius. We'll repeat it each month to compare.</p>
 </div></section>
 
