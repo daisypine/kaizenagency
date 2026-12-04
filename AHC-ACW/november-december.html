@@ -6,101 +6,35 @@
 <title>Adapt November Report</title>
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&family=Poppins:wght@400;500;600&display=swap">
-<style>
-/* VOICE work, a short monthly letter to a clinic owner, read on a phone
-   IDEA a plain one-page clinic report card: numbers first, then the to-do list
-   PICTURE two small honest charts: search clicks by month, Google profile calls/directions by month
-   COLOUR white ground, near-black ink, Adapt green #008067 as the only accent, grey for "down"
-   TYPE Outfit (display) + Poppins (body), Kaizen house
-   LAYOUT one 680px column; stat tiles 2-up on phones, 3-up from 560px */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1513);--surface:light-dark(#ffffff,#15201c);--fg:light-dark(#16201c,#e8efec);--muted:light-dark(#5d6b65,#9fb0a9);--line:light-dark(#e4e9e7,#26332e);--accent:light-dark(#008067,#3fbf9f);--accent-soft:light-dark(#e8f5f1,#17302a);--down:light-dark(#8a5a12,#e0b36a)}
-:root[data-theme=light]{color-scheme:light}
-:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 "Poppins",system-ui,sans-serif;overflow-x:clip}
-.wrap{max-width:680px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-header{border-bottom:1px solid var(--line);padding-block:18px}
-.mark{font-family:"Outfit",sans-serif;font-weight:600;font-size:18px;color:var(--accent);letter-spacing:-.01em}
-.mark span{color:var(--muted);font-weight:500}
-h1,h2,h3{font-family:"Outfit",sans-serif;font-weight:600;line-height:1.1;letter-spacing:-.02em;margin:0;text-wrap:balance}
-h1{font-size:clamp(30px,7vw,42px)}
-h2{font-size:24px}
-h3{font-size:17px;letter-spacing:0}
-p{margin:0}
-a{color:var(--accent);text-underline-offset:3px}
-.hero{padding-block:36px 8px;display:grid;gap:12px}
-.when{color:var(--accent);font-weight:500;font-size:15px}
-.lede{color:var(--muted)}
-section{padding-block:36px;display:grid;gap:16px;border-bottom:1px solid var(--line)}
-section:last-of-type{border-bottom:0}
-.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-@media(min-width:560px){.stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.stat{border:1px solid var(--line);border-radius:12px;padding:14px 14px 12px;display:grid;gap:2px;align-content:start}
-.stat .n{font-family:"Outfit",sans-serif;font-size:32px;font-weight:600;line-height:1.1;font-variant-numeric:tabular-nums}
-.stat .l{font-size:14px;line-height:1.35}
-.chg{font-size:13px;font-weight:500;white-space:nowrap;margin-top:6px}
-.up{color:var(--accent)}
-.dn{color:var(--down)}
-.eq{color:var(--muted)}
-.src{font-size:13px;color:var(--muted)}
-.chart{display:grid;gap:10px}
-.chart .cap{font-size:14px;color:var(--muted)}
-.fig{position:relative;height:220px}
-.fig svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.fig text{font:13px "Poppins",sans-serif;fill:var(--muted)}
-.fig text.v{fill:var(--fg);font-weight:600}
-.fig text.va{fill:var(--accent);font-weight:600}
-.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--muted)}
-.legend i{display:inline-block;width:12px;height:3px;border-radius:2px;vertical-align:middle;margin-right:6px}
-.note{background:var(--accent-soft);border-radius:12px;padding:16px 18px;display:grid;gap:6px}
-ul.did{margin:0;padding:0;list-style:none;display:grid;gap:10px}
-ul.did li{display:grid;grid-template-columns:22px 1fr;gap:8px}
-ul.did li::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--accent);margin-top:9px}
-.rows{display:grid;gap:18px}
-.row{display:grid;gap:2px}
-.row b{font-family:"Outfit",sans-serif;font-weight:600;font-size:16px}
-.row p{color:var(--fg)}
-ol.need{margin:0;padding:0;list-style:none;counter-reset:n;display:grid;gap:14px}
-ol.need li{counter-increment:n;display:grid;grid-template-columns:30px 1fr;gap:10px}
-ol.need li::before{content:counter(n);width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;font:600 14px "Outfit",sans-serif;display:grid;place-items:center}
-.tw{overflow-x:auto}
-table.trend{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
-table.trend th,table.trend td{padding:9px 6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
-table.trend th:first-child,table.trend td:first-child{text-align:left;white-space:normal}
-table.trend thead th{font-weight:500;color:var(--muted);font-size:13px}
-table.trend td.now{font-weight:600;color:var(--accent)}
-.contact{display:flex;flex-wrap:wrap;gap:8px 24px}
-.contact span{font-family:"Outfit",sans-serif;font-size:18px;font-weight:500;white-space:nowrap}
-footer{padding-block:28px 48px;color:var(--muted);font-size:14px}
-</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Poppins:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="hub.css">
 </head>
 <body>
 
-<header><div class="wrap" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><div class="mark">Adapt <span>Chiropractic &amp; Wellness</span></div><a href="./" style="font-size:14px;font-weight:500;white-space:nowrap">All reports →</a></div></header>
+<header class="top"><div class="wrap"><img src="img/adapt-logo-white.webp" alt="Adapt Chiropractic &amp; Wellness" width="490" height="86"><a class="back" href="./">All reports →</a></div></header>
 
-<main class="wrap">
+<main>
 
-<div class="hero">
-  <div class="when">November 2026 report</div>
+<section class="band hero"><div class="wrap in">
+  <div class="eyebrow">November 2026 report</div>
   <h1>Your November report + the plan for December</h1>
   <p class="lede">Hi Dr. Mike! Here's how November went, what we got done, what's next for December, and a few quick things I need from you. Bookmark this one (:</p>
-</div>
+</div></section>
 
-<section id="numbers">
+<section id="numbers" class="band"><div class="wrap in">
   <h2>November at a glance</h2>
   <div class="stats" id="stats"></div>
   <p class="src" id="srcline"></p>
-</section>
+</div></section>
 
-<section id="trend">
+<section id="trend" class="band sage"><div class="wrap in">
   <h2>August to November</h2>
   <p>Here's every month side by side since your new web address went live. Website visits have grown every month, Google search has held steady around 100 to 120 clicks, and your Google listing is the one thing heading the wrong way.</p>
   <div class="tw"><table class="trend" id="trendtable"></table></div>
   <p class="src">Full calendar months. "Book" clicks on the website were first tracked in November.</p>
-</section>
+</div></section>
 
-<section id="search">
+<section id="search" class="band"><div class="wrap in">
   <h2>Google search</h2>
   <p id="searchtext"></p>
   <div class="chart">
@@ -112,9 +46,9 @@ footer{padding-block:28px 48px;color:var(--muted);font-size:14px}
     <h3>The biggest opportunity: sciatica</h3>
     <p>When people search "sciatica treatment Campbell," you show up around 14th, the top of page 2. It came up 55 times in November and nobody clicked, because almost nobody goes to page 2. Hip pain is right behind it (around 12th). Those two pages are first up in December.</p>
   </div>
-</section>
+</div></section>
 
-<section id="site">
+<section id="site" class="band mint"><div class="wrap in">
   <h2>Your website</h2>
   <p>Visits have climbed every month since August, and November was the best yet at 179. This is also the first month we could count "Book" clicks on the site: 44 of them, from 28 different people.</p>
   <div class="chart">
@@ -122,9 +56,9 @@ footer{padding-block:28px 48px;color:var(--muted);font-size:14px}
     <div class="fig" id="f3"></div>
     <p class="cap">Google Analytics. August looks low next to its 120 search clicks, so tracking may not have caught every visit that month.</p>
   </div>
-</section>
+</div></section>
 
-<section id="profile">
+<section id="profile" class="band"><div class="wrap in">
   <h2>Your Google profile</h2>
   <p>This is the one area that slipped. Calls straight from your Google listing went from 20 in August to 8 in October and 6 in November, and direction requests fell too, even though website clicks from the listing held steady. Fewer people are seeing the listing on the map, so this is where December's attention goes.</p>
   <div class="chart">
@@ -134,9 +68,9 @@ footer{padding-block:28px 48px;color:var(--muted);font-size:14px}
     <p class="cap">Google doesn't count bookings from the listing, because your "Book" button sends people to Jane. Those show up as the 44 "Book" clicks on your website above.</p>
   </div>
   <p>I also took a starting snapshot of where you show up on Google Maps around the clinic (Nov 24). You already own "shockwave therapy" nearby (about 4th on average across the map). For plain "chiropractor," you average around 12th, so that's the one to grow. We'll compare to this snapshot every month.</p>
-</section>
+</div></section>
 
-<section id="did">
+<section id="did" class="band sage"><div class="wrap in">
   <h2>What we did in November</h2>
   <ul class="did">
     <li><span>Two new pages: <b>Tennis + golfer's elbow</b> and <b>Achilles tendonitis</b>, both built around shockwave. Google started showing them within a few weeks.</span></li>
@@ -148,9 +82,9 @@ footer{padding-block:28px 48px;color:var(--muted);font-size:14px}
     <li><span>Found about 290 past patients who haven't been in for 90+ days, and fixed the automatic "we miss you" follow-up that was dropping them</span></li>
     <li><span>Your new website: the homepage and 9 main pages are built on our test site</span></li>
   </ul>
-</section>
+</div></section>
 
-<section id="december">
+<section id="december" class="band"><div class="wrap in">
   <h2>What's planned for December</h2>
   <div class="rows">
     <div class="row"><b>Google profile</b><p>Double-check your main category is "Chiropractor," keep posting weekly and add holiday hours, so you show up on the map for more people again.</p></div>
@@ -160,9 +94,9 @@ footer{padding-block:28px 48px;color:var(--muted);font-size:14px}
     <div class="row"><b>Social</b><p>Content day Thursday, then the winter carousel, Dr. Kyndra's shoe tier list, the Christmas-tree-box lift, the "use your benefits before Jan 1" clip and Adapt Wrapped 2026.</p></div>
     <div class="row"><b>New website</b><p>Building the rest of the pages and hooking up booking and the contact form. Nothing changes on your live site until every page is built and checked, and I'll give you a date first.</p></div>
   </div>
-</section>
+</div></section>
 
-<section id="need">
+<section id="need" class="band mint"><div class="wrap in">
   <h2>What I need from you</h2>
   <ol class="need">
     <li><div><b>HSA/FSA text:</b> OK to send the short reminder text to past patients next week? It's written and ready.</div></li>
@@ -172,10 +106,10 @@ footer{padding-block:28px 48px;color:var(--muted);font-size:14px}
   </ol>
   <h3>Direct access to me</h3>
   <div class="contact"><span>(408) 710-6718</span><span>daisy@kaizenagency.org</span></div>
-</section>
+</div></section>
 
 </main>
-<footer><div class="wrap">If there's something you want moved up the list, just say the word!<br>Daisy · Kaizen Agency</div></footer>
+<footer class="foot"><div class="wrap"><img src="img/adapt-logo-white.webp" alt="" width="490" height="86">If there's something you want moved up the list, just say the word!<br>Daisy · Kaizen Agency</div></footer>
 
 <script>
 {
@@ -205,7 +139,7 @@ function bars(el,data){
   data.forEach((d,i)=>{
     const v=d[1],last=i===data.length-1,x=pad+i*bw+bw*.2,w=bw*.6;
     if(v!=null){const h=(H-top-bot)*v/max,y=H-bot-h;
-      s+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" fill="${last?'var(--accent)':'color-mix(in srgb,var(--accent) 35%,var(--bg))'}"/>`;
+      s+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" fill="${last?'var(--green)':'var(--mint-3)'}"/>`;
       s+=`<text class="${last?'va':'v'}" x="${x+w/2}" y="${y-8}" text-anchor="middle">${v}</text>`;}
     s+=`<text x="${x+w/2}" y="${H-6}" text-anchor="middle">${d[0]}</text>`;
   });

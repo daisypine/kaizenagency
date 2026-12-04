@@ -6,109 +6,82 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Adapt Client Hub</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&family=Poppins:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Poppins:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="hub.css">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1513);--fg:light-dark(#16201c,#e8efec);--muted:light-dark(#5d6b65,#9fb0a9);--line:light-dark(#e4e9e7,#26332e);--accent:light-dark(#008067,#3fbf9f);--accent-soft:light-dark(#e8f5f1,#17302a);--on-accent:light-dark(#ffffff,#0f1513)}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 "Poppins",system-ui,sans-serif;overflow-x:clip}
-.wrap{max-width:680px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-header{border-bottom:1px solid var(--line);padding-block:18px}
-.mark{font-family:"Outfit",sans-serif;font-weight:600;font-size:18px;color:var(--accent);letter-spacing:-.01em}
-.mark span{color:var(--muted);font-weight:500}
-h1,h2,h3{font-family:"Outfit",sans-serif;font-weight:600;line-height:1.1;letter-spacing:-.02em;margin:0}
-h1{font-size:clamp(30px,7vw,40px)}
-h2{font-size:20px}
-p{margin:0}
-a{color:var(--accent)}
-.hero{padding-block:36px 28px;display:grid;gap:10px}
-.lede{color:var(--muted)}
-.latest{display:grid;gap:14px;background:var(--accent);color:var(--on-accent);border-radius:16px;padding:22px 20px;text-decoration:none}
-.latest .tag{font-size:13px;font-weight:500;opacity:.85}
-.latest h2{font-size:24px;color:var(--on-accent)}
+.latest{display:grid;gap:14px;border:2px solid #1d1d1b;border-radius:22px;background:#fff;padding:22px 20px;text-decoration:none;color:var(--ink);transition:transform .25s,box-shadow .25s}
+.latest:hover{transform:translateY(-4px);box-shadow:0 16px 34px rgba(1,51,43,.16)}
+.latest h2{font-size:clamp(24px,5vw,30px)}
 .mini{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.mini div{background:color-mix(in srgb,var(--on-accent) 14%,transparent);border-radius:10px;padding:10px}
-.mini b{display:block;font-family:"Outfit",sans-serif;font-size:24px;line-height:1.1}
-.mini span{font-size:12.5px;line-height:1.3;display:block}
-.go{font-weight:600;font-size:15px}
-section{padding-block:28px;display:grid;gap:12px;border-bottom:1px solid var(--line)}
-section:last-of-type{border-bottom:0}
-.list{display:grid;gap:8px}
-.item{display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:14px 16px;text-decoration:none;color:var(--fg)}
-.item:hover{border-color:var(--accent)}
-.item b{font-family:"Outfit",sans-serif;font-weight:600;font-size:16px}
-.item span{grid-column:1;font-size:14px;color:var(--muted);line-height:1.4}
-.item i{grid-row:1/3;grid-column:2;font-style:normal;color:var(--accent);font-size:20px}
-.badge{display:inline-block;font-size:12px;font-weight:600;background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:1px 9px;margin-left:6px;vertical-align:2px}
-ol{margin:0;padding-left:1.2em;display:grid;gap:8px}
-.contact{display:flex;flex-wrap:wrap;gap:8px 24px}
-.contact span{font-family:"Outfit",sans-serif;font-size:18px;font-weight:500;white-space:nowrap}
-.btn{justify-self:start;display:inline-block;background:var(--accent);color:var(--on-accent);text-decoration:none;font-weight:600;padding:10px 18px;border-radius:999px}
-footer{padding-block:24px 48px;color:var(--muted);font-size:14px}
+.mini div{background:var(--mint);border-radius:14px;padding:10px 12px}
+.mini b{display:block;font-family:"Outfit",sans-serif;font-weight:700;font-size:26px;line-height:1.1;color:var(--dark)}
+.mini span{font-size:12.5px;line-height:1.3;display:block;color:var(--grey)}
+.hero .latest{margin-top:14px}
 </style>
 </head>
 <body>
 
-<header><div class="wrap"><div class="mark">Adapt <span>Chiropractic &amp; Wellness</span></div></div></header>
+<header class="top"><div class="wrap"><img src="img/adapt-logo-white.webp" alt="Adapt Chiropractic &amp; Wellness" width="490" height="86"></div></header>
 
-<main class="wrap">
+<main>
 
-<div class="hero">
-  <h1>Your Adapt hub</h1>
+<section class="band hero"><div class="wrap in">
+  <div class="eyebrow">Your client hub</div>
+  <h1>Everything we're working on, in one place</h1>
   <p class="lede">Hi Dr. Mike! Every report, plan and thing I need from you lives here, newest first. Bookmark this page and it'll always have the latest (:</p>
-</div>
+  <a class="latest" href="november-december.html">
+    <div class="eyebrow" style="letter-spacing:.14em">Latest report · December 2026</div>
+    <h2>November report + the plan for December</h2>
+    <div class="mini">
+      <div><b>179</b><span>website visits, up 22%</span></div>
+      <div><b>107</b><span>clicks from Google search</span></div>
+      <div><b>44</b><span>"Book" clicks on your site</span></div>
+    </div>
+    <span class="link">Read the report →</span>
+  </a>
+</div></section>
 
-<a class="latest" href="november-december.html">
-  <div class="tag">Latest report · posted December 2026</div>
-  <h2>November report + the plan for December</h2>
-  <div class="mini">
-    <div><b>179</b><span>website visits, up 22%</span></div>
-    <div><b>107</b><span>clicks from Google search</span></div>
-    <div><b>44</b><span>"Book" clicks on your site</span></div>
-  </div>
-  <div class="go">Read the report →</div>
-</a>
-
-<section>
+<section class="band"><div class="wrap in">
   <h2>Needs your OK</h2>
-  <ol>
-    <li><b>HSA/FSA text:</b> OK to send the short reminder text to past patients?</li>
-    <li><b>Adapt Wrapped numbers:</b> patients helped this year, adjustments, top 3 reasons people came in.</li>
-    <li><b>January posts:</b> tick what's good on the <a href="january-2027-approvals.html">January approvals page</a>.</li>
+  <ol class="need">
+    <li><div><b>HSA/FSA text:</b> OK to send the short reminder text to past patients?</div></li>
+    <li><div><b>Adapt Wrapped numbers:</b> patients helped this year, adjustments, top 3 reasons people came in.</div></li>
+    <li><div><b>January posts:</b> tick what's good on the <a href="january-2027-approvals.html">January approvals page</a>.</div></li>
   </ol>
-  <p><a href="november-december.html#need">See everything I need from you →</a></p>
-</section>
+  <a class="link" href="november-december.html#need">See everything I need from you →</a>
+</div></section>
 
-<section>
+<section class="band sage"><div class="wrap in">
   <h2>Monthly reports</h2>
   <div class="list">
-    <a class="item" href="november-december.html"><b>November 2026 <span class="badge">New</span></b><span>Numbers since August, what we did, December's plan</span><i>→</i></a>
+    <a class="item" href="november-december.html"><b>November 2026<span class="badge">New</span></b><span>Numbers since August, what we did, December's plan</span><i>→</i></a>
     <a class="item" href="september-october.html"><b>September + October 2026</b><span>Last update, with October's plan</span><i>→</i></a>
   </div>
-</section>
+</div></section>
 
-<section>
+<section class="band"><div class="wrap in">
   <h2>Plans</h2>
   <div class="list">
     <a class="item" href="marketing-plan-2027.html"><b>Marketing plan, Nov 2026 to Mar 2027</b><span>One topic a month for email, website, blogs and social</span><i>→</i></a>
     <a class="item" href="january-2027-approvals.html"><b>January posts for your OK</b><span>Tick what's good to post so it's set before the holidays</span><i>→</i></a>
     <a class="item" href="november-2026-plan.html"><b>November plan</b><span>What we set out to do last month</span><i>→</i></a>
   </div>
-</section>
+</div></section>
 
-<section>
+<section class="band mint"><div class="wrap in">
   <h2>Live numbers</h2>
   <div class="list">
     <a class="item" href="https://lookerstudio.google.com/reporting/b65fe0bd-8dd9-4a8c-af7e-4241afee171e" target="_blank" rel="noopener"><b>Live reporting</b><span>Your Google Analytics and Search Console numbers, updated on their own</span><i>↗</i></a>
   </div>
-</section>
+</div></section>
 
-<section>
+<section class="band"><div class="wrap in">
   <h2>Talk to me</h2>
   <div class="contact"><span>(408) 710-6718</span><span>daisy@kaizenagency.org</span></div>
-  <a class="btn" href="https://cal.com/kaizenagency" target="_blank" rel="noopener">Book a call</a>
-</section>
+  <a class="btn" href="https://cal.com/kaizenagency" target="_blank" rel="noopener">Book a call →</a>
+</div></section>
 
 </main>
-<footer><div class="wrap">If there's something you want moved up the list, just say the word!<br>Daisy · Kaizen Agency</div></footer>
+<footer class="foot"><div class="wrap"><img src="img/adapt-logo-white.webp" alt="" width="490" height="86">If there's something you want moved up the list, just say the word!<br>Daisy · Kaizen Agency</div></footer>
 </body>
 </html>

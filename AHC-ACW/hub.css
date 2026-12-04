@@ -1,0 +1,106 @@
+/* Adapt client hub + monthly reports. Matches the new adaptchiropracticwellness.com build:
+   black header with the white logo, light mint/sage bands, Outfit 700 headings, Poppins body, green #008066. */
+:root{
+  --dark:#01332b;--green:#008066;--mint:#eefff9;--mint-2:#d8fff1;--mint-3:#8fd6bd;
+  --ink:#12332b;--grey:#4b5b56;--sage:#eaf1ea;--black:#0d0d0d;--line:rgba(18,51,43,.14);
+  --accent:var(--green);--fg:var(--ink);--muted:var(--grey);--bg:#fff;--down:#a35a0b;
+  color-scheme:light;
+}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.6 "Poppins",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Outfit",system-ui,sans-serif;font-weight:700;line-height:1.1;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,7vw,48px)}
+h2{font-size:clamp(26px,5vw,34px)}
+h3{font-size:18px;line-height:1.25}
+p{margin:0}
+a{color:var(--green);text-underline-offset:3px}
+.wrap{max-width:760px;margin:0 auto;padding-left:max(5vw,18px,env(safe-area-inset-left,0px));padding-right:max(5vw,18px,env(safe-area-inset-right,0px))}
+
+/* Header + footer: black bar with the white logo, like the site */
+.top{background:var(--black);color:#fff;padding-top:env(safe-area-inset-top,0px)}
+.top .wrap{height:68px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.top img{width:170px;height:auto;display:block}
+.top a.back{color:#fff;font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;white-space:nowrap}
+.top a.back:hover{color:var(--mint-3)}
+.foot{background:var(--black);color:rgba(255,255,255,.85);font-size:15px;padding-block:32px calc(36px + env(safe-area-inset-bottom,0px))}
+.foot img{width:130px;height:auto;display:block;margin-bottom:14px;opacity:.9}
+
+/* Bands */
+.band{padding-block:clamp(40px,7vw,64px)}
+.band .in{display:grid;gap:18px}
+.mint{background:var(--mint)}
+.sage{background:var(--sage)}
+.hero{background:linear-gradient(180deg,var(--mint-2) 0%,var(--mint) 100%)}
+.hero .in{gap:12px}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--green)}
+.lede{color:var(--grey);max-width:60ch}
+.muted,.src{color:var(--grey)}
+.src{font-size:13.5px}
+
+/* Buttons + links */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:12px 24px;border-radius:8px;font-weight:600;font-size:14px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;background:var(--green);color:#fff;justify-self:start;transition:background .2s,transform .2s}
+.btn:hover{background:#00997a;transform:translateY(-2px)}
+.link{font-weight:600;color:var(--green);text-decoration:none}
+.link:hover{text-decoration:underline}
+
+/* Tiles: the site's mint-fade card with a dark outline */
+.tile{border:2px solid #1d1d1b;border-radius:20px;background:linear-gradient(90deg,var(--mint-2) 0%,#fff 78%);padding:16px 18px}
+.card{background:#fff;border:1.5px solid rgba(0,128,102,.35);border-radius:18px;padding:18px 20px}
+
+/* Stat tiles */
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(min-width:600px){.stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.stat{display:grid;gap:2px;align-content:start;border:2px solid #1d1d1b;border-radius:20px;background:linear-gradient(135deg,var(--mint-2) 0%,#fff 70%);padding:14px 14px 12px}
+.stat .n{font-family:"Outfit",sans-serif;font-size:34px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums;color:var(--dark)}
+.stat .l{font-size:14px;line-height:1.35}
+.chg{font-size:13px;font-weight:600;line-height:1.35;margin-top:6px}
+.up{color:var(--green)}
+.dn{color:var(--down)}
+.eq{color:var(--grey)}
+
+/* Trend table */
+.tw{overflow-x:auto;background:#fff;border-radius:18px;border:1.5px solid rgba(0,128,102,.35);padding:4px 12px}
+table.trend{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+table.trend th,table.trend td{padding:10px 6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+table.trend tr:last-child td{border-bottom:0}
+table.trend th:first-child,table.trend td:first-child{text-align:left;white-space:normal}
+table.trend thead th{font-weight:600;color:var(--grey);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase}
+table.trend td.now{font-weight:700;color:var(--green)}
+
+/* Charts */
+.chart{display:grid;gap:10px;background:#fff;border-radius:18px;border:1.5px solid rgba(0,128,102,.35);padding:18px 16px 14px}
+.chart .cap{font-size:13.5px;color:var(--grey)}
+.fig{position:relative;height:220px}
+.fig svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.fig text{font:13px "Poppins",sans-serif;fill:var(--grey)}
+.fig text.v{fill:var(--ink);font-weight:600}
+.fig text.va{fill:var(--green);font-weight:700}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--grey)}
+.legend i{display:inline-block;width:12px;height:3px;border-radius:2px;vertical-align:middle;margin-right:6px}
+
+/* Callout */
+.note{border:2px solid #1d1d1b;border-radius:20px;background:linear-gradient(90deg,var(--mint-2) 0%,#fff 85%);padding:18px 20px;display:grid;gap:6px}
+
+/* Lists */
+ul.did{margin:0;padding:0;list-style:none;display:grid;gap:12px}
+ul.did li{display:grid;grid-template-columns:26px 1fr;gap:8px}
+ul.did li::before{content:"✓";width:22px;height:22px;border-radius:50%;background:var(--green);color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center;margin-top:3px}
+.rows{display:grid;gap:12px}
+.row{display:grid;gap:4px;background:#fff;border-radius:16px;padding:14px 18px;border:1.5px solid rgba(0,128,102,.25)}
+.row b{font-family:"Outfit",sans-serif;font-weight:700;font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:var(--green)}
+ol.need{margin:0;padding:0;list-style:none;counter-reset:n;display:grid;gap:14px}
+ol.need li{counter-increment:n;display:grid;grid-template-columns:32px 1fr;gap:12px}
+ol.need li::before{content:counter(n);width:30px;height:30px;border-radius:50%;background:var(--dark);color:var(--mint-2);font:700 14px "Outfit",sans-serif;display:grid;place-items:center}
+.contact{display:flex;flex-wrap:wrap;gap:8px 24px}
+.contact span{font-family:"Outfit",sans-serif;font-size:19px;font-weight:600;white-space:nowrap}
+
+/* Hub list items */
+.list{display:grid;gap:12px}
+.item{display:grid;grid-template-columns:1fr auto;gap:2px 14px;align-items:center;border:2px solid #1d1d1b;border-radius:20px;background:linear-gradient(90deg,var(--mint-2) 0%,#fff 78%);padding:16px 18px;text-decoration:none;color:var(--ink);transition:transform .25s,box-shadow .25s}
+.item:hover{transform:translateX(6px);box-shadow:0 12px 26px rgba(1,51,43,.14)}
+.item b{font-family:"Outfit",sans-serif;font-weight:700;font-size:17px}
+.item span{grid-column:1;font-size:14.5px;color:var(--grey);line-height:1.4}
+.item i{grid-row:1/3;grid-column:2;font-style:normal;color:var(--green);font-size:20px;font-weight:700}
+.badge{display:inline-block;font-family:"Poppins",sans-serif;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;background:var(--green);color:#fff;border-radius:999px;padding:2px 9px;margin-left:8px;vertical-align:3px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
