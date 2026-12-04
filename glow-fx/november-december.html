@@ -100,12 +100,66 @@ a{color:var(--coral)}p{margin:0 0 12px}
     <div class="stats">
       <div class="stat"><div class="t">Google profile views</div><div class="n">161</div><div class="pill up">&#9650; Up 73%</div><div class="was">October: 93</div></div>
       <div class="stat"><div class="t">Direction requests</div><div class="n">61</div><div class="pill up">&#9650; Up 2x</div><div class="was">October: 30</div></div>
-      <div class="stat"><div class="t">New 5-star reviews</div><div class="n">9</div><div class="pill up">&#9650; Up from 0</div><div class="was">October: 0 · 14 total</div></div>
+      <div class="stat"><div class="t">New 5-star reviews</div><div class="n">9</div><div class="pill up">&#9650; Up from 0</div><div class="was">October: 0</div></div>
       <div class="stat"><div class="t">Website visits</div><div class="n">48</div><div class="pill new">New tracking</div><div class="was">October: 14</div></div>
     </div>
     <p>On Google search, your site showed up <b>372 times</b> and got <b>17 clicks</b> (from Nov 11, when we started tracking). It mostly shows up when people search your name, like "glow fx." That's great, it means people are looking you up after hearing about you!</p>
     <div class="big"><h3>The single biggest opportunity</h3><p style="margin:8px 0 0">People are starting to find you for searches like "korean lash lift near me," "lash extensions near me" and "eyebrow tint and lamination near me," but only a handful of times so far. Getting your Lash Extensions and Korean Lash Lift pages showing up for those searches is next. Those are people who don't know you yet.</p></div>
     <p class="src">Numbers from your Google Business Profile, Google Analytics and Google Search Console for Nov 1-30, 2026, compared with Oct 1-31. Google search numbers start Nov 11.</p>
+  </section>
+</div>
+
+<style>
+.viz{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.vz{border:1px solid var(--line);border-radius:18px;padding:18px;background:var(--card)}
+.vz h3{font-size:20px;margin-bottom:4px}.vz .sub{font-size:14px;color:var(--mut);margin-bottom:14px}
+.bar{margin:0 0 12px}.bar .lb{display:flex;justify-content:space-between;gap:10px;font:500 13.5px Poppins,system-ui,sans-serif;margin-bottom:5px}
+.bar .lb b{font-weight:600}.trk{height:14px;border-radius:999px;background:var(--blush);overflow:hidden}
+.fill{height:100%;border-radius:999px;background:var(--coral);width:0;transition:width 1s ease}
+.fill.p{background:#F0A98E}.fill.l{background:#F6C9A9}.fill.g{background:#9DD58C}
+.split{display:flex;height:34px;border-radius:12px;overflow:hidden;margin:4px 0 12px;border:1px solid var(--line)}
+.split div{display:grid;place-items:center;font:600 13px Poppins,system-ui,sans-serif;color:#fff;min-width:0;white-space:nowrap;overflow:hidden}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;font:500 13px Poppins,system-ui,sans-serif;color:var(--mut)}
+.key i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.vz .note{font-size:14px;color:var(--mut);margin:10px 0 0}
+.rfig{position:relative;height:190px}.rfig svg{position:absolute;inset:0;width:100%;height:100%}
+@media(max-width:700px){.viz{grid-template-columns:1fr}}
+</style>
+<div class="wrap">
+  <section class="card" id="closer">
+    <h2>A closer look</h2>
+    <div class="viz">
+      <div class="vz" id="actions">
+        <h3>What people did on your Google profile</h3>
+        <div class="sub">November, out of 161 profile views</div>
+        <div class="bar"><div class="lb"><span>Asked for directions</span><b>61</b></div><div class="trk"><div class="fill" data-w="37.9"></div></div></div>
+        <div class="bar"><div class="lb"><span>Clicked to your website</span><b>10</b></div><div class="trk"><div class="fill p" data-w="6.2"></div></div></div>
+        <div class="bar"><div class="lb"><span>Called you</span><b>1</b></div><div class="trk"><div class="fill l" data-w="0.6"></div></div></div>
+        <p class="note">More than 1 in 3 people who saw your profile wanted directions. That's people planning to come in!</p>
+      </div>
+      <div class="vz" id="searches">
+        <h3>How people searched for you</h3>
+        <div class="sub">Google searches where your site showed up, Nov 11-30</div>
+        <div class="split"><div style="width:84%;background:#c95c53">Your name 84%</div><div style="width:13%;background:#9DD58C"></div><div style="width:3%;background:#e9d6c3"></div></div>
+        <div class="key"><span><i style="background:#c95c53"></i>Searching "Glow FX" (143)</span><span><i style="background:#9DD58C"></i>Searching a service (22)</span><span><i style="background:#e9d6c3"></i>Other (6)</span></div>
+        <p class="note">Service searches like "korean lash lift near me" are the green slice. Growing it is the goal for December: those are people who don't know you yet.</p>
+      </div>
+      <div class="vz" id="sources">
+        <h3>Where website visitors came from</h3>
+        <div class="sub">48 visits in November</div>
+        <div class="bar"><div class="lb"><span>Typed it in or a saved link</span><b>29</b></div><div class="trk"><div class="fill l" data-w="60.4"></div></div></div>
+        <div class="bar"><div class="lb"><span>Google search</span><b>13</b></div><div class="trk"><div class="fill" data-w="27.1"></div></div></div>
+        <div class="bar"><div class="lb"><span>Other websites</span><b>5</b></div><div class="trk"><div class="fill p" data-w="10.4"></div></div></div>
+        <div class="bar"><div class="lb"><span>AI assistants (like ChatGPT)</span><b>1</b></div><div class="trk"><div class="fill g" data-w="2.1"></div></div></div>
+        <p class="note">Of the bigger groups, visitors from Google search stayed the longest and looked at the most pages.</p>
+      </div>
+      <div class="vz" id="growth">
+        <h3>Your Google reviews</h3>
+        <div class="sub">Total reviews, all 5 stars</div>
+        <div class="rfig"><svg id="rv" role="img" aria-label="Total Google reviews: 4 at the end of October, 13 at the end of November, 14 by December 3"></svg></div>
+        <p class="note">From 4 to 14 reviews in about three weeks.</p>
+      </div>
+    </div>
   </section>
 </div>
 
@@ -211,6 +265,20 @@ const draw=()=>{
   hit.onmouseleave=()=>{tip.style.opacity=0};
 };
 const ro=new ResizeObserver(draw);ro.observe(s);
+}
+{
+const els=document.querySelectorAll('.fill[data-w]');
+const go=()=>els.forEach(e=>e.style.width=Math.max(1.5,+e.dataset.w)+'%');
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{es.forEach(x=>{if(x.isIntersecting){go();io.disconnect()}})},{threshold:.2});io.observe(document.getElementById('closer'))}else go();
+const r=document.getElementById('rv');
+const pts=[['Oct 31',4],['Nov 12',8],['Nov 15',11],['Nov 20',13],['Dec 3',14]];
+const dr=()=>{const W=r.clientWidth,H=r.clientHeight,pl=22,pr=14,pt=22,pb=24,x=i=>pl+(W-pl-pr)*i/(pts.length-1),y=v=>pt+(H-pt-pb)*(1-v/16);
+let d=pts.map((p,i)=>(i?'L':'M')+x(i)+' '+y(p[1])).join(' ');
+let g=`<path d="${d} L${x(pts.length-1)} ${y(0)} L${x(0)} ${y(0)} Z" style="fill:rgba(224,121,112,.15)"/><path d="${d}" style="fill:none;stroke:#c95c53;stroke-width:3;stroke-linejoin:round"/>`;
+pts.forEach((p,i)=>{g+=`<circle cx="${x(i)}" cy="${y(p[1])}" r="5" style="fill:#fff;stroke:#c95c53;stroke-width:2.5"/><text x="${x(i)}" y="${y(p[1])-11}" text-anchor="middle" font-size="13" font-weight="600" font-family="Poppins" style="fill:#3B2A20">${p[1]}</text>`;
+ if(W>360||i%2===0)g+=`<text x="${x(i)}" y="${H-6}" text-anchor="middle" font-size="11" font-family="Poppins" style="fill:#7a6355">${p[0]}</text>`});
+r.innerHTML=g};
+const ro2=new ResizeObserver(dr);ro2.observe(r);
 }
 </script>
 </body>
