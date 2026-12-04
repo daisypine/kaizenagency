@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Contractor Online Checkup · Kaizen Agency</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#FAFAF7;--ink:#111;--card:#fff;--line:#E4E4E0;--mute:#5A5A5A;--lime:#BFDF31;--mint:#E2F7EB;--butter:#FFF4CF;--peach:#FFECE2;--lilac:#EFEBFA}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 "Bricolage Grotesque",system-ui,sans-serif;margin:0;overflow-x:clip;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(5vw,16px);padding-right:max(5vw,16px);padding-block:22px 64px}
+h1,h2,h3,.dsp{font-family:Unbounded,system-ui,sans-serif;font-weight:600;letter-spacing:-.02em;line-height:1.08;margin:0}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.top img{height:36px;width:auto;display:block}
+.top .acts{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;font:600 16px "Bricolage Grotesque",sans-serif;border:2px solid var(--ink);border-radius:999px;padding:11px 22px;background:var(--ink);color:#fff;text-decoration:none;box-shadow:4px 4px 0 var(--lime);min-height:46px;cursor:pointer}
+.btn.light{background:#fff;color:var(--ink)}
+.btn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--lime)}
+.hero{margin:34px 0 26px;max-width:760px}
+.hero h1{font-size:clamp(30px,4.6vw,50px)}
+.hero p{font-size:19px;color:#333;margin:14px 0 0}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:28px;align-items:start}
+.sec{background:var(--card);border:2px solid var(--ink);border-radius:22px;padding:22px 22px 10px;margin-bottom:22px}
+.sec header{display:flex;gap:14px;align-items:center;margin:-22px -22px 8px;padding:16px 22px;border-radius:20px 20px 0 0;border-bottom:2px solid var(--ink)}
+.sec header i{font:600 15px Unbounded,sans-serif;font-style:normal;width:36px;height:36px;border-radius:50%;background:#fff;border:2px solid var(--ink);display:grid;place-items:center;flex:none}
+.sec header h2{font-size:20px}
+.sec header small{display:block;font-size:14px;color:#333}
+.q{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 18px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+.q:first-of-type{border-top:0}
+.q p{margin:0;font-weight:600}
+.q details{grid-column:1/-1;font-size:15px;color:var(--mute)}
+.q summary{cursor:pointer;width:max-content;max-width:100%;color:#333;text-decoration:underline;text-underline-offset:3px}
+.seg{display:inline-flex;border:2px solid var(--ink);border-radius:999px;overflow:hidden;background:#fff}
+.seg button{font:600 15px "Bricolage Grotesque",sans-serif;border:0;border-left:2px solid var(--ink);background:transparent;color:var(--ink);padding:8px 14px;min-height:44px;min-width:52px;cursor:pointer;white-space:nowrap}
+.seg button:first-child{border-left:0}
+.seg button[aria-pressed=true]{background:var(--lime)}
+.seg button.no[aria-pressed=true]{background:var(--peach)}
+.seg button.ns[aria-pressed=true]{background:var(--butter)}
+.side{position:sticky;top:16px}
+.meter{background:#fff;border:2px solid var(--ink);border-radius:22px;padding:22px;box-shadow:6px 6px 0 var(--lime)}
+.ring{position:relative;width:190px;height:190px;margin:4px auto 10px}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring .num{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.ring .num b{font:600 48px Unbounded,sans-serif;letter-spacing:-.03em;display:block;line-height:1}
+.ring .num span{font-size:14px;color:var(--mute)}
+.verdict{text-align:center;font:600 17px Unbounded,sans-serif;margin:4px 0 2px}
+.answered{text-align:center;font-size:14px;color:var(--mute);margin-bottom:14px}
+.bar{margin:10px 0}
+.bar div{display:flex;justify-content:space-between;font-size:15px;font-weight:600}
+.bar s{display:block;height:12px;border:1.5px solid var(--ink);border-radius:999px;background:#fff;overflow:hidden;margin-top:4px;text-decoration:none}
+.bar s u{display:block;height:100%;background:var(--lime);border-right:1.5px solid var(--ink);transition:width .4s}
+.mini{display:none}
+.results{background:#fff;border:2px solid var(--ink);border-radius:22px;padding:24px;margin-top:6px;box-shadow:6px 6px 0 var(--lime)}
+.results h2{font-size:clamp(22px,3vw,30px);margin-bottom:8px}
+.fixes{list-style:none;padding:0;margin:16px 0;display:grid;gap:12px}
+.fixes li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:start;background:var(--bg);border:1.5px solid var(--line);border-radius:16px;padding:14px}
+.fixes li i{font:600 15px Unbounded,sans-serif;font-style:normal;width:36px;height:36px;border-radius:50%;background:var(--lime);border:2px solid var(--ink);display:grid;place-items:center}
+.fixes b{display:block}
+.fixes span{font-size:15px;color:#333}
+.cta{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-top:18px}
+.cta small{color:var(--mute);font-size:14px}
+.reset{background:none;border:0;font:inherit;font-size:15px;color:var(--mute);text-decoration:underline;cursor:pointer;padding:8px 0}
+.foot{margin-top:40px;font-size:14px;color:var(--mute);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.printonly{display:none}
+@media(prefers-reduced-motion:reduce){.bar s u{transition:none}}
+@media(max-width:900px){.layout{grid-template-columns:minmax(0,1fr)}.side{display:none}.mini{display:flex;position:sticky;top:0;z-index:5;margin:0 calc(-1*max(5vw,16px));padding:10px max(5vw,16px);background:var(--bg);border-bottom:2px solid var(--ink);gap:14px;align-items:center;justify-content:space-between}.mini b{font:600 22px Unbounded,sans-serif}.mini s{flex:1;height:12px;border:1.5px solid var(--ink);border-radius:999px;background:#fff;overflow:hidden;text-decoration:none}.mini s u{display:block;height:100%;background:var(--lime)}.mini span{font-size:14px;color:var(--mute);white-space:nowrap}}
+@media(max-width:560px){.q{grid-template-columns:minmax(0,1fr)}.seg{justify-self:start}.hero p{font-size:17px}.sec{padding:18px 16px 6px}.sec header{margin:-18px -16px 8px;padding:14px 16px}}
+@page{size:letter;margin:.45in}
+@media print{
+  body{background:#fff;font-size:13px}
+  .wrap{padding:0;max-width:none}
+  .top .acts,.mini,.side,.results,.screenonly{display:none!important}
+  .printonly{display:block}
+  .layout{display:block}
+  .hero{margin:16px 0 14px}
+  .hero h1{font-size:28px}
+  .hero p{font-size:14px}
+  .sec{break-inside:auto;padding:14px 16px 4px;margin-bottom:14px;border-radius:12px}
+  .sec header{margin:-14px -16px 6px;padding:10px 16px;border-radius:10px 10px 0 0}
+  .q{padding:8px 0;break-inside:avoid}
+  .q details{font-size:12px}
+  .q summary{display:none}
+  .seg button{min-height:28px;padding:3px 10px;font-size:12px}
+  .foot{margin-top:16px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <img src="../../assets/kaizen-logo.png" alt="Kaizen Agency">
+    <div class="acts">
+      <a class="btn light" href="contractor-online-checkup.pdf">Download PDF</a>
+      <a class="btn light" href="https://cal.com/kaizenagency">Book a free call</a>
+    </div>
+  </div>
+
+  <div class="hero">
+    <h1>How easy is your business to find on Google?</h1>
+    <p class="screenonly">A 5-minute checkup for contractors and home-service pros. Answer each question, and you'll get a score plus the three fixes that will help you most. Not sure about one? Tap "How to check".</p>
+    <p class="printonly">A 5-minute checkup for contractors and home-service pros. Circle Yes, No or Not sure for each line. Every "No" or "Not sure" is a fix worth making. Take the interactive version for your score and top 3 fixes at clients.kaizenagency.org/foundation/online-checkup/, or book a free call at cal.com/kaizenagency.</p>
+  </div>
+
+  <div class="mini" id="mini"><b id="mNum">0</b><s><u id="mBar" style="width:0"></u></s><span id="mTxt">0 of 0 answered</span></div>
+
+  <div class="layout">
+    <main id="qs"></main>
+    <aside class="side">
+      <div class="meter">
+        <div class="ring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="42" fill="none" stroke="#E4E4E0" stroke-width="12"/><circle id="arc" cx="50" cy="50" r="42" fill="none" stroke="#BFDF31" stroke-width="12" stroke-linecap="round" stroke-dasharray="0 264"/><circle cx="50" cy="50" r="48" fill="none" stroke="#111" stroke-width="1.5"/><circle cx="50" cy="50" r="36" fill="none" stroke="#111" stroke-width="1.5"/></svg><div class="num"><div><b id="sNum">0</b><span>out of 100</span></div></div></div>
+        <div class="verdict" id="verdict">Start answering</div>
+        <div class="answered" id="ansTxt">0 of 0 answered</div>
+        <div id="bars"></div>
+      </div>
+    </aside>
+  </div>
+
+  <section class="results" id="results">
+    <h2 id="rTitle">Your top 3 fixes</h2>
+    <p id="rLead" style="margin:0;color:#333">Answer a few questions and your biggest wins will show up here.</p>
+    <ol class="fixes" id="fixes"></ol>
+    <div class="cta">
+      <a class="btn" href="https://cal.com/kaizenagency">Book a free call with Daisy</a>
+      <small>We'll go through your results together. Or book a 1-hour digital cleanup and we'll fix the basics with you, in person or online.</small>
+    </div>
+    <button class="reset" id="reset" type="button">Start over</button>
+  </section>
+
+  <div class="foot"><span>Kaizen Agency · Websites + local SEO for home-service pros · (408) 710-6718 · daisy@kaizenagency.org</span><span class="screenonly">Your answers stay on this device. Nothing is sent to us.</span></div>
+</div>
+
+<script>
+{
+const SECS = [
+ {k:'web', name:'Your website', sub:'Does it turn visitors into calls?', tint:'var(--mint)', qs:[
+  ['Your website loads in under 3 seconds on your phone.','Open your site on your phone using mobile data, not Wi-Fi. Count while it loads.','Speed up your website','Slow sites lose callers before they see your number. Compress big photos and drop plugins or apps you don\'t use.',3],
+  ['Your phone number is at the top of every page and you can tap it to call.','Open any page on your phone and tap the number. It should start a call.','Make your phone number tappable','Most people looking for a contractor want to call now. Put a tap-to-call number in the header of every page.',3],
+  ['You have a separate page for each main service you offer.','Look at your menu. Do "roof repair" and "roof replacement" each have their own page?','Give each service its own page','One page per service lets Google show you for that exact search, like "water heater repair".',3],
+  ['Your site names the cities and areas you serve.','Search your site for your main city names. They should appear in page text, not only in a footer.','List the cities you serve','Google needs to see your service area in plain words to show you to people nearby.',2],
+  ['You have a quote or contact form, and you tested it in the last month.','Fill out your own form with a test message and check that it reaches your inbox.','Test your quote form','Broken forms are one of the most common silent lead leaks. Send yourself a test every month.',3],
+  ['Your site shows real photos of your work and team, not stock photos.','Scroll your homepage. Would a neighbor recognize your truck or your crew?','Add real job photos','Real photos build trust fast and help you stand out from look-alike competitors.',2],
+  ['Your site shows reviews or trust badges (licensed, insured, warranties).','Check your homepage for star ratings, review quotes, license numbers or badges.','Show your reviews and credentials','Put a few real reviews and your license and insurance info where people decide to call.',2],
+ ]},
+ {k:'gbp', name:'Google Business Profile', sub:'Your listing on Google Maps', tint:'var(--butter)', qs:[
+  ['You have a Google Business Profile, it\'s verified, and you can log in.','Search your business name on Google. If you see "Own this business?", it isn\'t claimed yet.','Claim and verify your Google profile','This listing is how most local customers find contractors. Claim it and make sure you hold the login.',4],
+  ['Your main category matches the service that makes you the most money.','In your profile, open Edit profile, then Business category.','Fix your main category','The main category is one of the strongest signals for showing up in the map results.',3],
+  ['Your services, service area and hours are all filled in.','Open Edit profile and check Services, Service area and Hours.','Fill in services, area and hours','A complete profile shows up for more searches and answers questions before people call.',2],
+  ['Your business name, address and phone match your website exactly.','Compare your profile and your website footer letter by letter, including suite numbers and area codes.','Match your name, address and phone','When these don\'t match, Google trusts your listing less. Make them identical everywhere.',2],
+  ['You added new photos of real jobs in the last 90 days.','Open your profile and check the dates on the most recent photos.','Post fresh job photos','Fresh photos show Google and customers that you\'re active. Aim for a few each month.',2],
+  ['You posted an update or offer on your profile in the last 30 days.','Look for "Updates" on your profile and check the latest date.','Post an update every month','Regular posts keep your listing active and give people a reason to call.',1],
+ ]},
+ {k:'rev', name:'Reviews', sub:'What people read before they call', tint:'var(--peach)', qs:[
+  ['You have 4.5 stars or higher on Google.','Search your business name and look at the star rating.','Raise your star rating','Ask happy customers for reviews right after a job. More good reviews lift your average over time.',3],
+  ['You get at least 2 new Google reviews every month.','Sort your reviews by Newest and count the last 30 days.','Get reviews coming in every month','A steady stream of new reviews matters as much as the total. Make asking part of finishing every job.',3],
+  ['You reply to every review, good and bad.','Scroll your reviews. Each one should have a reply from the owner.','Reply to every review','Replies show future customers you care, and a calm reply to a bad review can win trust.',2],
+  ['Your team has a simple review link to text customers after each job.','Ask your team: "What do you send customers to get a review?"','Make a review link your team uses','Create your short review link in your Google profile and send it by text after every job.',2],
+ ]},
+ {k:'base', name:'The basics behind it all', sub:'Who holds the keys to your online presence', tint:'var(--lilac)', qs:[
+  ['You know where your domain is registered, and you can log in yourself.','Do you know if your domain is at GoDaddy, Squarespace, Namecheap or somewhere else, with your own login?','Get your domain login back','If only your old web person can log in, you could lose your site or email. Get your own login.',3],
+  ['You know where your website is hosted, and you have the login.','Ask yourself: if your website went down tonight, who would you call, and could you log in?','Know who hosts your website','Write down your host and the login, and keep it somewhere safe that you control.',2],
+  ['Your email uses your own domain (you@yourbusiness.com).','Look at the email address on your business card.','Use email on your own domain','A domain email looks more professional and keeps your business email under your control.',1],
+  ['Every call and form lead lands in one place, like a CRM or one shared inbox.','Think about yesterday\'s leads. Could you find all of them in one spot?','Put all leads in one place','Scattered leads get forgotten. Send calls, forms and messages to one CRM or inbox.',2],
+  ['You can see how many calls and form leads your website brought in last month.','Do you have Google Analytics, Search Console or call tracking, and do you know how to read it?','Track your leads','You can\'t grow what you don\'t measure. Set up basic tracking so you can see which work pays off.',2],
+ ]},
+];
+const ALL = SECS.flatMap(s=>s.qs.map((q,i)=>({id:s.k+i,sec:s.k,text:q[0],how:q[1],fix:q[2],why:q[3],w:q[4]})));
+const MAX = ALL.reduce((a,q)=>a+q.w,0);
+let A = {};
+try{ A = JSON.parse(localStorage.getItem('kz_checkup')||'{}'); }catch(e){ A = {}; }
+const esc = v => String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+document.getElementById('qs').innerHTML = SECS.map((s,si)=>`<section class="sec"><header style="background:${s.tint}"><i>${si+1}</i><div><h2>${s.name}</h2><small>${s.sub}</small></div></header>${s.qs.map((q,i)=>{const id=s.k+i;return `<div class="q"><p>${esc(q[0])}</p><div class="seg" data-q="${id}"><button type="button" data-v="y" aria-pressed="false">Yes</button><button type="button" class="no" data-v="n" aria-pressed="false">No</button><button type="button" class="ns" data-v="u" aria-pressed="false">Not sure</button></div><details><summary>How to check</summary>${esc(q[1])}</details></div>`}).join('')}</section>`).join('');
+document.getElementById('bars').innerHTML = SECS.map(s=>`<div class="bar"><div><span>${s.name}</span><span id="p_${s.k}">0%</span></div><s><u id="b_${s.k}" style="width:0"></u></s></div>`).join('');
+
+function update(){
+  document.querySelectorAll('[data-q]').forEach(g=>g.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(A[g.dataset.q]===b.dataset.v))));
+  let got=0, n=0;
+  ALL.forEach(q=>{ if(A[q.id]) n++; if(A[q.id]==='y') got+=q.w; });
+  const score = Math.round(got/MAX*100);
+  SECS.forEach(s=>{ const qs=ALL.filter(q=>q.sec===s.k), m=qs.reduce((a,q)=>a+q.w,0), g=qs.reduce((a,q)=>a+(A[q.id]==='y'?q.w:0),0), p=Math.round(g/m*100); document.getElementById('b_'+s.k).style.width=p+'%'; document.getElementById('p_'+s.k).textContent=p+'%'; });
+  document.getElementById('sNum').textContent=score; document.getElementById('mNum').textContent=score;
+  document.getElementById('arc').setAttribute('stroke-dasharray', (score/100*264).toFixed(1)+' 264');
+  document.getElementById('mBar').style.width=score+'%';
+  const at = `${n} of ${ALL.length} answered`; document.getElementById('ansTxt').textContent=at; document.getElementById('mTxt').textContent=at;
+  const v = n===0?'Start answering': score>=80?'Strong foundation': score>=55?'A few leaks to fix': score>=30?'Ready for a cleanup':'Big room to grow';
+  document.getElementById('verdict').textContent=v;
+  const gaps = ALL.filter(q=>A[q.id]==='n'||A[q.id]==='u').sort((a,b)=>b.w-a.w||(A[a.id]==='n'?-1:1));
+  const top = gaps.slice(0,3);
+  document.getElementById('rTitle').textContent = n===0 ? 'Your top 3 fixes' : `Your score: ${score} out of 100 · ${v}`;
+  document.getElementById('rLead').textContent = n===0 ? 'Answer a few questions and your biggest wins will show up here.' : top.length ? 'These are the fixes that should help you most, starting with the biggest.' : (n<ALL.length ? 'No gaps yet. Keep going to finish the checkup.' : 'Nice work. Your basics are in great shape. The next step is growing reviews and rankings month over month.');
+  document.getElementById('fixes').innerHTML = top.map((q,i)=>`<li><i>${i+1}</i><div><b>${esc(q.fix)}${A[q.id]==='u'?' (check this first)':''}</b><span>${esc(q.why)}</span></div></li>`).join('');
+  try{ localStorage.setItem('kz_checkup', JSON.stringify(A)); }catch(e){}
+}
+document.addEventListener('click', e=>{
+  const b=e.target.closest('[data-q] button'); if(!b) return;
+  const id=b.parentElement.dataset.q; A[id] = A[id]===b.dataset.v ? undefined : b.dataset.v; if(!A[id]) delete A[id]; update();
+});
+document.getElementById('reset').addEventListener('click', ()=>{ A={}; update(); window.scrollTo({top:0,behavior:'smooth'}); });
+window.addEventListener('beforeprint', ()=>document.querySelectorAll('.q details').forEach(d=>d.open=true));
+update();
+}
+</script>
+</body>
+</html>

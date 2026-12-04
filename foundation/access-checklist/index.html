@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Client Access Checklist · Kaizen Agency</title>
+<style>
+:root{color-scheme:light;--ink:#111;--lime:#BFDF32;--lime-soft:#EFF7CF;--lime-tint:#F7FBEA;--blue:#1D4AF5;--wash:#FAFAF7;--grey:#55554f;--line:#DADAD4;--sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{background:#E9E9E2}
+body{margin:0;font:15px/1.5 var(--sans);color:var(--ink);-webkit-print-color-adjust:exact;print-color-adjust:exact;overflow-x:clip;padding-left:16px;padding-right:16px}
+a{color:var(--blue);overflow-wrap:anywhere}
+.sheet{max-width:8.5in;margin:24px auto;background:#fff;padding:.55in .6in;box-shadow:0 1px 0 #d4d4cc,0 8px 24px rgba(0,0,0,.06)}
+.dl{max-width:8.5in;margin:16px auto 0;display:flex;justify-content:flex-end}
+.dl a{font-weight:700;background:var(--ink);color:#fff;text-decoration:none;border-radius:999px;padding:9px 18px;box-shadow:3px 3px 0 var(--lime)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-bottom:14px;border-bottom:3px solid var(--ink)}
+.top img{height:34px;width:auto;display:block}
+.for{display:grid;grid-template-columns:auto minmax(150px,1fr);gap:4px 10px;font-size:13px;color:var(--grey);align-items:end}
+.ln{display:inline-block;border-bottom:1.5px solid var(--ink);min-width:170px;height:1.2em}
+h1{font-size:clamp(28px,5vw,38px);line-height:1.05;letter-spacing:-.025em;font-weight:800;margin:22px 0 8px;max-width:20ch}
+.lede{font-size:16px;margin:0 0 16px;max-width:64ch;color:#2a2a2a}
+.promise{border:2px solid var(--ink);border-left:12px solid var(--lime);border-radius:6px;padding:12px 16px;margin:0 0 20px;background:#fff}
+.promise b{display:block;font-size:16px;margin-bottom:4px}
+.promise p{margin:0;font-size:14px}
+h2{font-size:21px;letter-spacing:-.015em;font-weight:800;margin:24px 0 10px;line-height:1.15}
+.glance{width:100%;border-collapse:collapse;border:2px solid var(--ink);font-size:13.5px}
+.glance th{background:var(--ink);color:#fff;text-align:left;font-size:12px;font-weight:700;padding:7px 10px}
+.glance td{padding:8px 10px;border-top:1px solid var(--line);vertical-align:top}
+.glance tr:nth-child(even) td{background:var(--lime-tint)}
+.glance td.n{font-weight:800;width:28px}
+.glance td.t{white-space:nowrap;color:var(--grey)}
+.glance td.c{width:34px;text-align:center}
+.glance .w{font-weight:700}
+.scroll{overflow-x:auto}
+.box{display:inline-block;width:16px;height:16px;border:2px solid var(--ink);border-radius:3px;background:#fff;vertical-align:-3px;flex:none}
+.item{border:2px solid var(--ink);border-radius:6px;margin:0 0 14px;break-inside:avoid;page-break-inside:avoid;overflow:hidden}
+.ih{display:flex;gap:12px;align-items:center;padding:10px 14px;background:var(--lime-soft);border-bottom:2px solid var(--ink)}
+.num{flex:none;width:30px;height:30px;display:grid;place-items:center;background:var(--lime);border:2px solid var(--ink);border-radius:4px;font-weight:800;font-size:15px}
+.ih h3{margin:0;font-size:17px;font-weight:800;letter-spacing:-.01em;flex:1}
+.ih .mins{font-size:12.5px;color:var(--grey);white-space:nowrap}
+.ib{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:6px 20px;padding:12px 14px}
+.ib .why{font-size:13.5px;color:#2a2a2a}
+.ib .why p{margin:0 0 8px}
+.ib ol{margin:0;padding-left:20px;font-size:13.5px}
+.ib ol li{margin-bottom:4px}
+.lab{font-size:12px;font-weight:800;color:var(--grey);margin:0 0 4px}
+.stuck{grid-column:1/-1;font-size:13px;background:var(--wash);border:1px dashed #b9b9b2;border-radius:4px;padding:7px 10px;margin-top:4px}
+.write{grid-column:1/-1;font-size:13px;color:var(--grey)}
+.write .wl{border-bottom:1.5px solid #9a9a93;height:24px}
+kbd{font:inherit;font-weight:700;background:var(--wash);border:1px solid var(--line);border-radius:3px;padding:0 4px;white-space:nowrap}
+.tick{list-style:none;padding:0;margin:0;font-size:13.5px}
+.tick li{display:flex;gap:8px;align-items:flex-start;margin-bottom:7px;break-inside:avoid}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 22px;font-size:13.5px}
+.facts div{border-bottom:1.5px solid #9a9a93;padding:12px 0 3px;color:var(--grey)}
+.facts div b{color:var(--ink);font-weight:700}
+.facts .full{grid-column:1/-1}
+.note{border:2px dashed var(--ink);border-radius:6px;background:var(--lime-tint);padding:10px 14px;font-size:13.5px;margin:14px 0}
+.note b{display:block;margin-bottom:2px}
+.next{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:6px 0 0}
+.next div{border-top:3px solid var(--lime);padding-top:8px;font-size:13.5px}
+.next b{display:block;font-size:14.5px;margin-bottom:2px}
+.foot{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:22px;padding-top:12px;border-top:3px solid var(--ink);font-size:13px;color:var(--grey)}
+.foot img{height:22px;width:auto;display:block}
+.foot b{color:var(--ink)}
+.pb{break-before:page;page-break-before:always}
+@media (max-width:640px){
+  .sheet{padding:22px 18px;margin:16px auto}
+  .ib{grid-template-columns:1fr}
+  .facts{grid-template-columns:1fr}
+  .next{grid-template-columns:1fr}
+  .glance td.t{white-space:normal}
+  .for{grid-template-columns:auto minmax(0,1fr)}
+  .ln{min-width:0;width:100%}
+}
+@page{size:letter;margin:.45in}
+@media print{
+  html,body{background:#fff;padding:0}
+  .dl{display:none}
+  .sheet{margin:0;padding:0;box-shadow:none;max-width:none}
+  .scroll{overflow:visible}
+  a{color:var(--ink);text-decoration:none}
+  h2{break-after:avoid;margin:16px 0 8px}
+  body{font-size:13.5px}
+  h1{font-size:32px;margin:14px 0 6px}
+  .lede{font-size:14.5px;margin-bottom:10px}
+  .promise{padding:9px 14px;margin-bottom:12px}
+  .glance td{padding:5px 10px}
+  .note{margin:10px 0 0;padding:8px 12px}
+  .item{margin-bottom:10px}
+  .ib{padding:9px 12px}
+  .ih{padding:7px 12px}
+  .facts div{padding:9px 0 2px}
+}
+</style>
+</head>
+<body>
+<div class="dl"><a href="client-access-checklist.pdf">Download PDF</a></div>
+<div class="sheet">
+  <header class="top">
+    <img src="../../assets/kaizen-logo.png" alt="Kaizen Agency">
+    <div class="for">
+      <span>Prepared for</span><span class="ln"></span>
+      <span>Date</span><span class="ln"></span>
+      <span>Needed by</span><span class="ln"></span>
+    </div>
+  </header>
+
+  <h1>What we need from you to build your new website</h1>
+  <p class="lede">Most website delays come down to one thing: waiting on logins. This sheet lists every account we may need, why we need it, and the exact clicks to share it. Most take under 5 minutes. Tick each box as you go, and skip anything you don't have. That's useful to know too.</p>
+
+  <div class="promise">
+    <b>You stay the owner of everything.</b>
+    <p>Each step below sends an invite from inside your own account to <b>daisy@kaizenagency.org</b>. We never need your password, and you can remove us any time. Please don't text or email passwords. If an account has no invite button, call me and we'll do it together in a few minutes.</p>
+  </div>
+
+  <h2>At a glance</h2>
+  <div class="scroll">
+  <table class="glance">
+    <thead><tr><th>#</th><th>What</th><th>Where it usually lives</th><th>Time</th><th>Done</th></tr></thead>
+    <tbody>
+      <tr><td class="n">1</td><td class="w">Your domain name</td><td>GoDaddy, Namecheap, Squarespace, Google Domains</td><td class="t">5 min</td><td class="c"><span class="box"></span></td></tr>
+      <tr><td class="n">2</td><td class="w">Your current website and hosting</td><td>WordPress with SiteGround, Bluehost or GoDaddy; Wix; Squarespace</td><td class="t">5 min</td><td class="c"><span class="box"></span></td></tr>
+      <tr><td class="n">3</td><td class="w">Google Business Profile</td><td>The Google account that manages your Maps listing</td><td class="t">3 min</td><td class="c"><span class="box"></span></td></tr>
+      <tr><td class="n">4</td><td class="w">Google Search Console</td><td>search.google.com/search-console</td><td class="t">3 min</td><td class="c"><span class="box"></span></td></tr>
+      <tr><td class="n">5</td><td class="w">Google Analytics</td><td>analytics.google.com</td><td class="t">3 min</td><td class="c"><span class="box"></span></td></tr>
+      <tr><td class="n">6</td><td class="w">Your CRM or booking tool</td><td>Housecall Pro, Jobber, ServiceTitan, a spreadsheet</td><td class="t">5 min</td><td class="c"><span class="box"></span></td></tr>
+      <tr><td class="n">7</td><td class="w">Social and review profiles</td><td>Facebook, Instagram, Yelp, Nextdoor</td><td class="t">5 min</td><td class="c"><span class="box"></span></td></tr>
+      <tr><td class="n">8</td><td class="w">Photos</td><td>Your phone, a shared Google Drive folder</td><td class="t">15 min</td><td class="c"><span class="box"></span></td></tr>
+      <tr><td class="n">9</td><td class="w">Business facts</td><td>Section 9, at the end</td><td class="t">10 min</td><td class="c"><span class="box"></span></td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="note"><b>Not sure where something is?</b>Search your email for the company name plus "receipt", "renewal" or "invoice" (for example "GoDaddy renewal"). The account that gets the bill is usually the one we need. If a past web person set it up, write their name below and we'll help you get it back.<div class="write" style="margin-top:6px"><div class="wl"></div></div></div>
+
+  <h2 class="pb">Step by step</h2>
+
+  <section class="item">
+    <div class="ih"><span class="num">1</span><h3>Your domain name</h3><span class="mins">about 5 min</span></div>
+    <div class="ib">
+      <div class="why">
+        <p class="lab">Why we need it</p>
+        <p>On launch day we point your web address at the new site. We also verify your site with Google here. <b>We don't touch your email settings.</b></p>
+      </div>
+      <div>
+        <p class="lab">GoDaddy</p>
+        <ol>
+          <li>Sign in at godaddy.com and click your name, top right.</li>
+          <li>Choose <kbd>Account Settings</kbd>, then <kbd>Delegate Access</kbd>.</li>
+          <li>Under "People who can access my account", click <kbd>Invite to Access</kbd>.</li>
+          <li>Enter <b>Daisy</b> and <b>daisy@kaizenagency.org</b>.</li>
+          <li>Pick <kbd>Products &amp; Domains</kbd> (we don't need billing) and click <kbd>Invite</kbd>.</li>
+        </ol>
+      </div>
+      <p class="stuck"><b>Somewhere else?</b> Namecheap, Squarespace and Cloudflare all have an invite option under account settings, called Share access, Permissions or Members. Look for that, or call me.</p>
+      <div class="write">Where is your domain? <div class="wl"></div></div>
+    </div>
+  </section>
+
+  <section class="item">
+    <div class="ih"><span class="num">2</span><h3>Your current website and hosting</h3><span class="mins">about 5 min</span></div>
+    <div class="ib">
+      <div class="why">
+        <p class="lab">Why we need it</p>
+        <p>We copy every page, image and past form message, and set up redirects so Google sends people from old pages to the new ones.</p>
+        <p><b>Don't cancel your old hosting yet.</b> Business email often runs there too. We'll tell you when it's safe.</p>
+      </div>
+      <div>
+        <p class="lab">WordPress</p>
+        <ol>
+          <li>Log in at yourwebsite.com/wp-admin.</li>
+          <li>Go to <kbd>Users</kbd>, then <kbd>Add New User</kbd>.</li>
+          <li>Enter <b>daisy@kaizenagency.org</b>, set Role to <kbd>Administrator</kbd>, and save.</li>
+        </ol>
+        <p class="lab" style="margin-top:8px">SiteGround hosting</p>
+        <ol>
+          <li>Log in, open <kbd>Websites</kbd>, and click the three dots next to your site.</li>
+          <li>Choose <kbd>Add Collaborator</kbd> and enter <b>daisy@kaizenagency.org</b>.</li>
+        </ol>
+      </div>
+      <p class="stuck"><b>Wix:</b> <kbd>Settings</kbd> &rarr; <kbd>Roles &amp; Permissions</kbd> &rarr; <kbd>Invite People</kbd>, role Admin. <b>Squarespace:</b> <kbd>Settings</kbd> &rarr; <kbd>Permissions</kbd> &rarr; <kbd>Invite</kbd>, Administrator. <b>Bluehost or GoDaddy hosting:</b> invites expire in about a week, so please accept quickly or let me know it's coming.</p>
+    </div>
+  </section>
+
+  <section class="item">
+    <div class="ih"><span class="num">3</span><h3>Google Business Profile</h3><span class="mins">about 3 min</span></div>
+    <div class="ib">
+      <div class="why">
+        <p class="lab">Why we need it</p>
+        <p>This is your listing on Google Maps, and for most local businesses it brings in more calls than the website. We link it to the new site, keep your details matching, and track your calls and direction requests.</p>
+      </div>
+      <div>
+        <p class="lab">How to share it</p>
+        <ol>
+          <li>Sign in to the Google account that manages your listing.</li>
+          <li>Search your business name on Google. Your profile tools appear at the top.</li>
+          <li>Click the three dots, then <kbd>Business Profile settings</kbd>.</li>
+          <li>Choose <kbd>People and access</kbd>, then <kbd>Add</kbd>.</li>
+          <li>Enter <b>daisy@kaizenagency.org</b>, choose <kbd>Manager</kbd>, and click <kbd>Invite</kbd>.</li>
+        </ol>
+      </div>
+      <p class="stuck"><b>Don't see the tools?</b> You're probably signed in to a different Google account. Check each one you use (personal Gmail, work email). If none work, call me before you request access from Google, because that can lock the listing for a few days.</p>
+    </div>
+  </section>
+
+  <section class="item">
+    <div class="ih"><span class="num">4</span><h3>Google Search Console</h3><span class="mins">about 3 min</span></div>
+    <div class="ib">
+      <div class="why">
+        <p class="lab">Why we need it</p>
+        <p>It shows what people type into Google before they find you, and which pages Google can't read. It's the main way we measure SEO. <b>Never heard of it?</b> That's normal. Skip this one and we'll set it up with your domain access.</p>
+      </div>
+      <div>
+        <p class="lab">If you already have it</p>
+        <ol>
+          <li>Go to search.google.com/search-console and pick your website.</li>
+          <li>Click <kbd>Settings</kbd> (bottom left), then <kbd>Users and permissions</kbd>.</li>
+          <li>Click <kbd>Add user</kbd>, enter <b>daisy@kaizenagency.org</b>, choose <kbd>Full</kbd>, and click <kbd>Add</kbd>.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="item">
+    <div class="ih"><span class="num">5</span><h3>Google Analytics</h3><span class="mins">about 3 min</span></div>
+    <div class="ib">
+      <div class="why">
+        <p class="lab">Why we need it</p>
+        <p>It counts visitors, calls and form messages from the site. Keeping your existing account keeps your history, so we can show before and after. <b>No account?</b> Skip it and we'll set one up that you own.</p>
+      </div>
+      <div>
+        <p class="lab">If you already have it</p>
+        <ol>
+          <li>Go to analytics.google.com and click <kbd>Admin</kbd> (the gear, bottom left).</li>
+          <li>Under Property, click <kbd>Property access management</kbd>.</li>
+          <li>Click the blue <kbd>+</kbd>, then <kbd>Add users</kbd>.</li>
+          <li>Enter <b>daisy@kaizenagency.org</b>, choose <kbd>Editor</kbd>, and click <kbd>Add</kbd>.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="item">
+    <div class="ih"><span class="num">6</span><h3>Your CRM or booking tool</h3><span class="mins">about 5 min</span></div>
+    <div class="ib">
+      <div class="why">
+        <p class="lab">Why we need it</p>
+        <p>Your real jobs tell us which services and cities bring in the most money, so those pages get built and promoted first. It's also where we can send website leads so nothing gets lost.</p>
+      </div>
+      <div>
+        <p class="lab">Either one works</p>
+        <ol>
+          <li><b>Add us as a user</b> with office or view-only access (Housecall Pro, Jobber and ServiceTitan all have this under team or employee settings), <b>or</b></li>
+          <li><b>Send a report</b> of the last 12 months of jobs with the service, city and amount. No customer names needed.</li>
+        </ol>
+      </div>
+      <p class="stuck"><b>Pays per user?</b> Then the report is fine. We don't want you paying for an extra seat.</p>
+    </div>
+  </section>
+
+  <section class="item">
+    <div class="ih"><span class="num">7</span><h3>Social and review profiles</h3><span class="mins">about 5 min</span></div>
+    <div class="ib">
+      <div class="why">
+        <p class="lab">Why we need it</p>
+        <p>We link these from the new site and make sure your name, phone and hours match everywhere. Google checks that they agree. Links are enough for now. We'll only ask for access if we'll be posting for you.</p>
+      </div>
+      <div>
+        <p class="lab">Write in your links</p>
+        <div class="write">Facebook <div class="wl"></div></div>
+        <div class="write">Instagram <div class="wl"></div></div>
+        <div class="write">Yelp <div class="wl"></div></div>
+        <div class="write">Other (Nextdoor, Angi, BBB) <div class="wl"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="item">
+    <div class="ih"><span class="num">8</span><h3>Photos</h3><span class="mins">about 15 min</span></div>
+    <div class="ib">
+      <div class="why">
+        <p class="lab">Why we need them</p>
+        <p>Real photos of you and your work build trust faster than anything else on a page. Phone photos are fine. Until yours come in, we'll use clearly chosen stock photos and swap them out later.</p>
+        <p><b>How to send:</b> share a Google Drive folder with daisy@kaizenagency.org, or text them to me. Please leave out customer faces, house numbers and licence plates.</p>
+      </div>
+      <div>
+        <p class="lab">Shot list</p>
+        <ul class="tick">
+          <li><span class="box"></span>You (the owner), smiling, looking at the camera</li>
+          <li><span class="box"></span>Your team, one each plus a group shot</li>
+          <li><span class="box"></span>Your truck or van with the logo</li>
+          <li><span class="box"></span>3 to 5 recent jobs: before, during and after</li>
+          <li><span class="box"></span>Tools or equipment you're proud of</li>
+          <li><span class="box"></span>Your logo file (the original, if you have it)</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="item">
+    <div class="ih"><span class="num">9</span><h3>Business facts</h3><span class="mins">about 10 min</span></div>
+    <div class="ib" style="display:block">
+      <p class="why" style="margin:0 0 4px">We only put facts on your site that you've confirmed. These are the ones pages most often wait on. Blank is fine if it doesn't apply.</p>
+      <div class="facts">
+        <div><b>Legal business name</b> (LLC, Inc?)</div>
+        <div><b>Licence or registration number</b></div>
+        <div><b>Year you started</b></div>
+        <div><b>Insured? Bonded?</b> (exact wording)</div>
+        <div><b>Phone for the website</b></div>
+        <div><b>Email where leads should go</b></div>
+        <div><b>Address shown on Google</b> (or "service area only")</div>
+        <div><b>Hours</b> (and same-day or emergency calls?)</div>
+        <div class="full"><b>Cities and counties you serve</b></div>
+        <div class="full"><b>Services you do</b> (most profitable first)</div>
+        <div class="full"><b>Services you don't do</b> (so we don't advertise them)</div>
+        <div class="full"><b>Warranty or guarantee</b> (what it covers, and for how long)</div>
+        <div class="full"><b>Awards, associations or certifications</b></div>
+        <div class="full"><b>How you started, in a sentence or two</b></div>
+        <div class="full" style="border-bottom-style:solid"></div>
+      </div>
+    </div>
+  </section>
+
+  <h2>What happens next</h2>
+  <div class="next">
+    <div><b>1. You share access</b>Work through this sheet, or bring it to our next meeting and we'll do it together.</div>
+    <div><b>2. We take a "before" snapshot</b>Rankings, speed, reviews and calls today, so you can see the difference later.</div>
+    <div><b>3. We build, you review</b>You see every page before it goes live. Nothing launches without your OK.</div>
+  </div>
+
+  <footer class="foot">
+    <img src="../../assets/kaizen-logo.png" alt="Kaizen Agency">
+    <span><b>Questions? Call or text Daisy</b> &middot; (408) 710-6718 &middot; daisy@kaizenagency.org &middot; kaizenagency.org</span>
+  </footer>
+</div>
+</body>
+</html>
