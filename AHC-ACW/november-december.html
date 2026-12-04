@@ -9,7 +9,8 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Poppins:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="hub.css?v=3">
 <style>
-.maps{display:grid;gap:18px}@media(min-width:600px){.maps{grid-template-columns:1fr 1fr}}
+.maps{display:grid;gap:22px}
+.map{max-width:620px}
 .map{display:grid;gap:8px;align-content:start}
 .hm{width:100%;height:auto;display:block;border-radius:14px;border:1.5px solid rgba(0,128,102,.35)}
 .g7[hidden]{display:none}
@@ -60,7 +61,7 @@
   <div class="chart">
     <h3>Website visits, by month</h3>
     <div class="fig" id="f3"></div>
-    <p class="cap">Google Analytics. August looks low next to its 120 search clicks, so tracking may not have caught every visit that month.</p>
+    <p class="cap">Google Analytics.</p>
   </div>
 </div></section>
 
@@ -95,15 +96,16 @@
 
   <div class="chart">
     <h3>What people typed when they found you</h3>
+    <p>Most searches, <b>4,465</b> of them, were people looking you up by name (Adapt, Adapt Health and similar). These are the searches where people found you without knowing your name:</p>
     <ul class="hbars" id="terms"></ul>
-    <p class="cap">Top 10 searches that showed your listing, July to November 2026. Most people already know you by name. "Shockwave therapy" is the biggest search that isn't your name, and "chiropractor" searches are the ones we want to grow.</p>
+    <p class="cap">Searches that showed your listing, July to November 2026, from your Google Business Profile. "Shockwave therapy" leads, and the "chiropractor" searches are the ones we want to grow.</p>
   </div>
 
   <h3 style="margin-top:8px">Where you show up on Google Maps around the clinic</h3>
   <p>On Nov 24 I checked 49 spots in a 3-mile square around the clinic and saw where you come up when someone there searches Google Maps. Each circle is one spot, and the number is your place in the results. Green means near the top, yellow and orange are the middle, and red is lower down ("20+" means not in the top 20). The middle circle is the clinic.</p>
   <div class="maps">
-    <div class="map"><h3>"shockwave therapy"</h3><img class="hm" src="https://lf-static-v2.localfalcon.com/image/5fd182c1fd3d012" width="1000" height="1000" loading="lazy" alt="Google Maps heatmap of Adapt's ranking for shockwave therapy around the clinic, Nov 24 2026" onerror="this.hidden=true;document.getElementById('g-shock').hidden=false"><div class="g7" id="g-shock" hidden role="img" aria-label="Rank grid for shockwave therapy"></div><p class="cap muted" style="font-size:13.5px">Found at all 49 spots, about 4th on average. You're top 3 across most of the area east of the clinic.</p></div>
-    <div class="map"><h3>"chiropractor"</h3><img class="hm" src="https://lf-static-v2.localfalcon.com/image/c7ab95dd757f81f" width="1000" height="1000" loading="lazy" alt="Google Maps heatmap of Adapt's ranking for chiropractor around the clinic, Nov 24 2026" onerror="this.hidden=true;document.getElementById('g-chiro').hidden=false"><div class="g7" id="g-chiro" hidden role="img" aria-label="Rank grid for chiropractor"></div><p class="cap muted" style="font-size:13.5px">1st right at the clinic, but it fades fast and you're not in the top 20 at 25 of the 49 spots. This is the one to grow.</p></div>
+    <div class="map"><h3>"shockwave therapy"</h3><img class="hm" src="https://lf-static-v2.localfalcon.com/image/5fd182c1fd3d012" width="1000" height="1000" decoding="async" alt="Google Maps heatmap of Adapt's ranking for shockwave therapy around the clinic, Nov 24 2026" onerror="this.hidden=true;document.getElementById('g-shock').hidden=false"><div class="g7" id="g-shock" hidden role="img" aria-label="Rank grid for shockwave therapy"></div><p class="cap muted" style="font-size:13.5px">Found at all 49 spots, about 4th on average. You're top 3 across most of the area east of the clinic.</p></div>
+    <div class="map"><h3>"chiropractor"</h3><img class="hm" src="https://lf-static-v2.localfalcon.com/image/c7ab95dd757f81f" width="1000" height="1000" decoding="async" alt="Google Maps heatmap of Adapt's ranking for chiropractor around the clinic, Nov 24 2026" onerror="this.hidden=true;document.getElementById('g-chiro').hidden=false"><div class="g7" id="g-chiro" hidden role="img" aria-label="Rank grid for chiropractor"></div><p class="cap muted" style="font-size:13.5px">1st right at the clinic, but it fades fast and you're not in the top 20 at 25 of the 49 spots. This is the one to grow.</p></div>
   </div>
   <p class="src">Google listing numbers: Google Business Profile, full months. Searches: Business Profile "Search trends," Jul–Nov 2026. Map check: Local Falcon, Nov 24, 2026, 7 × 7 grid, 1.5-mile radius. We'll repeat it each month to compare.</p>
 </div></section>
@@ -152,12 +154,12 @@
 const S=[
  {n:'107',l:'clicks from Google search',c:'up',t:'▲ 4% vs October (103)'},
  {n:'179',l:'visits to your website',c:'up',t:'▲ 22% vs October (147)'},
- {n:'44',l:'"Book" clicks on your website',c:'eq',t:'New: first month tracked'},
+ {n:'44',l:'"Book" clicks on your website',c:'eq',t:''},
  {n:'6',l:'calls from your Google listing',c:'dn',t:'▼ from 8 in October'},
  {n:'71',l:'direction requests on Google',c:'dn',t:'▼ 39% vs October (116)'},
  {n:'52',l:'website clicks from your listing',c:'eq',t:'● same as October (52)'}
 ];
-document.getElementById('stats').innerHTML=S.map(s=>`<div class="stat"><div class="n">${s.n}</div><div class="l">${s.l}</div><div class="chg ${s.c}">${s.t}</div></div>`).join('');
+document.getElementById('stats').innerHTML=S.map(s=>`<div class="stat"><div class="n">${s.n}</div><div class="l">${s.l}</div>${s.t?`<div class="chg ${s.c}">${s.t}</div>`:''}</div>`).join('');
 document.getElementById('srcline').textContent='Arrows compare November (Nov 1–30) with October. Search: Google Search Console. Website: Google Analytics. Google listing: Google Business Profile.';
 document.getElementById('searchtext').textContent='Clicks from Google ticked back up in November (107, from 103 in October), the first rise since August. You showed up on Google 10.6K times, a bit under October\u2019s 12K but more than August or September. One number looks worse but isn\u2019t: your average position went from 9 to 16, because Google started testing your new pages on about 1,200 different searches. New pages start low and climb. Your homepage held steady around spot 4 all month.';
 
@@ -166,7 +168,7 @@ document.getElementById('f1cap').textContent='Search Console, full months since 
 const GBP=[['Jun',20,124],['Jul',16,109],['Aug',20,111],['Sep',16,79],['Oct',8,116],['Nov',6,71]];
 const VIEWS=[['Aug',1549,363],['Sep',1297,371],['Oct',1468,326],['Nov',1329,284]];
 const WEB=[['Jun',61],['Jul',73],['Aug',51],['Sep',43],['Oct',52],['Nov',52]];
-const TERMS=[['adapt',2670],['adapthealth',1165],['adapt health',438],['shockwave therapy',106,1],['adapt health phone number',82],['adapt healthcare',66],['your name + full address',44],['chiropractor san jose',42,1],['chiropractor',39,1],['chiropractor near me',18,1]];
+const TERMS=[['shockwave therapy',106,1],['chiropractor san jose',42],['chiropractor',39],['chiropractor near me',18]];
 const tmax=TERMS[0][1];
 document.getElementById('terms').innerHTML=TERMS.map(t=>`<li${t[2]?' class="hl"':''}><span>${t[0]}</span><b>${t[1].toLocaleString()}</b><i style="width:${Math.max(1.5,t[1]/tmax*100)}%"></i></li>`).join('');
 const GRID={'g-shock':[[14,12,6,6,3,3,3],[14,11,5,4,3,2,1],[12,8,1,3,1,4,1],[7,3,2,1,1,2,3],[3,7,2,1,1,1,2],[3,5,3,1,1,1,2],[9,5,4,2,1,3,3]],
