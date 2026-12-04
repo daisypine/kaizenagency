@@ -49,7 +49,14 @@ a{color:var(--coral)}p{margin:0 0 12px}
 
 <style>
 .links{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px}
-.link{display:block;text-decoration:none;color:var(--ink);background:var(--blush);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.link{display:block;position:relative;text-decoration:none;color:var(--ink);background:var(--blush);border:1px solid var(--line);border-radius:16px;padding:14px 48px 14px 16px;cursor:pointer;transition:transform .18s ease,box-shadow .18s ease,background .18s ease,border-color .18s ease}
+.link::after{content:"\2197";position:absolute;right:14px;top:50%;translate:0 -50%;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--card);color:var(--coral);font:600 15px Poppins,system-ui,sans-serif;border:1px solid var(--line);transition:background .18s ease,color .18s ease,transform .18s ease}
+.link:hover,.link:focus-visible{transform:translateY(-3px);box-shadow:0 10px 22px rgba(224,121,112,.22);background:#FFE6DF;border-color:#f3c3b8}
+.link:hover::after,.link:focus-visible::after{background:var(--coral);color:#fff;transform:rotate(12deg)}
+.link:hover b{color:var(--coral)}
+.link:active{transform:translateY(-1px)}
+.contact a{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1.5px}
+.contact a:hover{color:var(--ink)}
 .link b{display:block;font-family:Ovo,Georgia,serif;font-weight:400;font-size:19px}
 .link span{font-size:15px;color:var(--mut)}
 .link:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
