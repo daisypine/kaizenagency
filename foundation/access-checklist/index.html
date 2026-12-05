@@ -64,6 +64,21 @@ kbd{font:inherit;font-weight:700;background:var(--wash);border:1px solid var(--l
 .foot img{height:22px;width:auto;display:block}
 .foot b{color:var(--ink)}
 .pb{break-before:page;page-break-before:always}
+.onl{margin-top:28px;border:2px solid var(--ink);border-radius:6px;padding:16px 18px;background:var(--lime-tint)}
+.onl h2{margin-top:0}
+.fg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 18px;margin:0 0 16px}
+.fg label,.acc label{display:block;font-size:13px;font-weight:700;color:var(--grey)}
+.fg .full{grid-column:1/-1}
+.fg input,.fg textarea,.acc select{display:block;width:100%;margin-top:3px;font:inherit;font-size:16px;color:var(--ink);border:1.5px solid #b9b9b2;border-radius:5px;padding:8px 10px;background:#fff}
+.fg input:focus,.fg textarea:focus,.acc select:focus{outline:2px solid var(--ink);outline-offset:1px}
+.acc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 18px;margin:0 0 16px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.sendrow{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.sendbtn{font:700 16px var(--sans);background:var(--ink);color:#fff;border:2px solid var(--ink);border-radius:999px;padding:11px 22px;box-shadow:3px 3px 0 var(--lime);cursor:pointer}
+.sendbtn:disabled{opacity:.6}
+.omsg{font-weight:700}
+.omsg.err{color:#B3261E}
+.onl.sent .fg,.onl.sent .acc,.onl.sent .lab,.onl.sent .sendbtn{display:none}
 @media (max-width:640px){
   .sheet{padding:22px 18px;margin:16px auto}
   .ib{grid-template-columns:1fr}
@@ -76,7 +91,7 @@ kbd{font:inherit;font-weight:700;background:var(--wash);border:1px solid var(--l
 @page{size:letter;margin:.45in}
 @media print{
   html,body{background:#fff;padding:0}
-  .dl{display:none}
+  .dl,.onl{display:none}
   .sheet{margin:0;padding:0;box-shadow:none;max-width:none}
   .scroll{overflow:visible}
   a{color:var(--ink);text-decoration:none}
@@ -95,7 +110,7 @@ kbd{font:inherit;font-weight:700;background:var(--wash);border:1px solid var(--l
 </style>
 </head>
 <body>
-<div class="dl"><a href="client-access-checklist.pdf">Download PDF</a></div>
+<div class="dl" style="gap:10px"><a href="#onl">Fill it out online</a><a href="client-access-checklist.pdf">Download PDF</a></div>
 <div class="sheet">
   <header class="top">
     <img src="../../assets/kaizen-logo.png" alt="Kaizen Agency">
@@ -329,10 +344,88 @@ kbd{font:inherit;font-weight:700;background:var(--wash);border:1px solid var(--l
     <div><b>3. We build, you review</b>You see every page before it goes live. Nothing launches without your OK.</div>
   </div>
 
+  <form class="onl" id="onl" novalidate>
+    <h2>Rather fill it out online?</h2>
+    <p class="lede" style="margin-bottom:12px">Send us your answers here instead of on paper. Fill in what you can and leave the rest blank. <b>Please don't type passwords here.</b></p>
+
+    <p class="lab">About you</p>
+    <div class="fg">
+      <label>Your name *<input name="name" autocomplete="name"></label>
+      <label>Business name<input name="business" autocomplete="organization"></label>
+      <label>Email *<input name="email" type="email" autocomplete="email"></label>
+      <label>Phone<input name="phone" type="tel" autocomplete="tel"></label>
+      <label class="full">Current website<input name="website" placeholder="yourbusiness.com"></label>
+    </div>
+
+    <p class="lab">Accounts (1 to 8)</p>
+    <div class="acc" id="acc"></div>
+
+    <p class="lab">Where things live</p>
+    <div class="fg">
+      <label>Where is your domain?<input name="domain_where" placeholder="GoDaddy, Namecheap…"></label>
+      <label>Who set up your site before?<input name="past_web_person"></label>
+      <label>Facebook<input name="facebook"></label>
+      <label>Instagram<input name="instagram"></label>
+      <label>Yelp<input name="yelp"></label>
+      <label>Other (Nextdoor, Angi, BBB)<input name="other_profiles"></label>
+    </div>
+
+    <p class="lab">Business facts (9)</p>
+    <div class="fg">
+      <label>Legal business name<input name="legal_name"></label>
+      <label>Licence or registration number<input name="licence"></label>
+      <label>Year you started<input name="year_started" inputmode="numeric"></label>
+      <label>Insured? Bonded? (exact wording)<input name="insured"></label>
+      <label>Phone for the website<input name="site_phone" type="tel"></label>
+      <label>Email where leads should go<input name="lead_email" type="email"></label>
+      <label>Address shown on Google<input name="address" placeholder="or 'service area only'"></label>
+      <label>Hours (same-day or emergency?)<input name="hours"></label>
+      <label class="full">Cities and counties you serve<textarea name="areas" rows="2"></textarea></label>
+      <label class="full">Services you do (most profitable first)<textarea name="services" rows="2"></textarea></label>
+      <label class="full">Services you don't do<textarea name="not_services" rows="2"></textarea></label>
+      <label class="full">Warranty or guarantee<textarea name="warranty" rows="2"></textarea></label>
+      <label class="full">Awards, associations or certifications<textarea name="awards" rows="2"></textarea></label>
+      <label class="full">How you started, in a sentence or two<textarea name="story" rows="3"></textarea></label>
+      <label class="hp" aria-hidden="true">Fax<input name="company_fax" tabindex="-1" autocomplete="off"></label>
+    </div>
+    <div class="sendrow"><button class="sendbtn" type="submit" id="onlBtn">Send to Kaizen</button><span class="omsg" id="onlMsg" role="status"></span></div>
+  </form>
+
   <footer class="foot">
     <img src="../../assets/kaizen-logo.png" alt="Kaizen Agency">
     <span><b>Questions? Call or text Daisy</b> &middot; (408) 710-6718 &middot; daisy@kaizenagency.org &middot; kaizenagency.org</span>
   </footer>
 </div>
+<script>
+{
+const ACC=['Domain name','Website and hosting','Google Business Profile','Google Search Console','Google Analytics','CRM or booking tool','Social and review profiles','Photos'];
+const OPTS=['—','Invite sent / shared','Don\'t have one','Need help with this'];
+document.getElementById('acc').innerHTML=ACC.map((a,i)=>`<label>${i+1}. ${a}<select name="acc_${i}">${OPTS.map(o=>`<option>${o}</option>`).join('')}</select></label>`).join('');
+const SB_URL='https://fvdkvujzxxlfjkfmosqu.supabase.co', SB_KEY='sb_publishable_y_EN5w2NrH4uYQ_R4W13Gg_mNWkGOZO';
+const form=document.getElementById('onl'), msg=document.getElementById('onlMsg'), btn=document.getElementById('onlBtn');
+const LABELS={domain_where:'Domain at',past_web_person:'Past web person',facebook:'Facebook',instagram:'Instagram',yelp:'Yelp',other_profiles:'Other profiles',legal_name:'Legal name',licence:'Licence',year_started:'Started',insured:'Insured/bonded',site_phone:'Site phone',lead_email:'Lead email',address:'Google address',hours:'Hours',areas:'Areas served',services:'Services',not_services:'Does not do',warranty:'Warranty',awards:'Awards',story:'Story'};
+form.addEventListener('submit', async e=>{
+  e.preventDefault();
+  const f=Object.fromEntries(new FormData(form));
+  msg.className='omsg';
+  if(!f.name.trim() || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.email.trim())){ msg.className='omsg err'; msg.textContent='Please add your name and a valid email.'; return; }
+  const accounts={}; ACC.forEach((a,i)=>{ accounts[a]=f['acc_'+i]==='—'?'':f['acc_'+i]; });
+  const facts={}; Object.keys(LABELS).forEach(k=>{ if((f[k]||'').trim()) facts[LABELS[k]]=f[k].trim(); });
+  const accLines=Object.entries(accounts).filter(([,v])=>v).map(([k,v])=>`${k}: ${v}`);
+  const summary=[accLines.length?'Accounts: '+accLines.join('; '):'',...Object.entries(facts).map(([k,v])=>`${k}: ${v}`)].filter(Boolean).join('\n');
+  btn.disabled=true; btn.textContent='Sending…';
+  try{
+    const r=await fetch(SB_URL+'/rest/v1/rpc/submit_form',{method:'POST',headers:{'Content-Type':'application/json',apikey:SB_KEY,Authorization:'Bearer '+SB_KEY},
+      body:JSON.stringify({payload:{form:'access_checklist',name:f.name,business:f.business,email:f.email,phone:f.phone,website:f.website,company_fax:f.company_fax,
+        data:{summary,accounts,facts,page:location.href}}})});
+    if(!r.ok) throw new Error('');
+    form.classList.add('sent'); msg.textContent='Got it, thank you! Daisy will follow up on anything still missing.';
+  }catch(err){
+    btn.disabled=false; btn.textContent='Send to Kaizen';
+    msg.className='omsg err'; msg.textContent='That didn\'t go through. Please try again, or email daisy@kaizenagency.org.';
+  }
+});
+}
+</script>
 </body>
 </html>
