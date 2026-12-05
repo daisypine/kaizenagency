@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>JDH December Update</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F5F7F6;
+    --card:#FFFFFF;
+    --ink:#1B231B;
+    --muted:#5B6B62;
+    --line:#E4E9E5;
+    --green:#4B9126;
+    --green-dark:#3C7A1E;
+    --forest:#1E3A29;
+    --tint:#EDF5E6;
+    --tint-line:#DCEBD1;
+  }
+  *{box-sizing:border-box}
+  html{color-scheme:light}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:Poppins, system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size:16px; line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{font-family:Outfit, Poppins, system-ui, sans-serif; color:var(--ink); margin:0;}
+  a{color:var(--green-dark)}
+
+  .topbar{background:#fff; border-bottom:1px solid var(--line); padding:18px 16px; text-align:center}
+  .topbar img{height:46px; width:auto; display:inline-block}
+
+  .wrap{max-width:780px; margin:0 auto; padding:28px 16px 64px}
+  .card{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:44px 46px}
+
+  .eyebrow{font-size:12px; font-weight:700; letter-spacing:.09em; text-transform:uppercase; color:var(--green); margin:0 0 14px}
+  h1{font-size:42px; font-weight:600; line-height:1.14; letter-spacing:-.01em; margin:0 0 18px}
+  .lede{color:var(--muted); font-size:17px; margin:0}
+
+  hr{border:0; border-top:1px solid var(--line); margin:38px 0}
+
+  h2{font-size:24px; font-weight:600; margin:0 0 16px}
+  h3{font-size:17px; font-weight:600; margin:26px 0 6px}
+  p{margin:0 0 14px}
+  .muted{color:var(--muted)}
+  .small{font-size:14px}
+
+  .grid2{display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:4px}
+  .qcard{display:block; background:var(--tint); border:1px solid var(--tint-line); border-radius:10px; padding:16px 18px; text-decoration:none}
+  .qcard b{display:block; color:var(--green-dark); font-weight:600; margin-bottom:4px}
+  .qcard span{display:block; color:var(--muted); font-size:14px; line-height:1.5}
+  .qcard.wide{grid-column:1 / -1}
+
+  .stats{display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin:22px 0 4px}
+  .stat .n{font-family:Outfit, sans-serif; font-size:30px; font-weight:600; color:var(--green); line-height:1.1}
+  .stat .c{font-size:13px; color:var(--muted); line-height:1.45; margin-top:4px}
+
+  ul.clean{list-style:none; margin:0 0 14px; padding:0}
+  ul.clean li{position:relative; padding-left:22px; margin-bottom:9px}
+  ul.clean li:before{content:""; position:absolute; left:0; top:.62em; width:7px; height:7px; border-radius:50%; background:var(--green)}
+
+  .tag{display:inline-block; font-size:11px; font-weight:700; letter-spacing:.06em; text-transform:uppercase;
+       padding:3px 9px; border-radius:999px; background:var(--tint); color:var(--green-dark); border:1px solid var(--tint-line); vertical-align:2px; margin-left:8px}
+
+  .callout{background:var(--forest); color:#fff; border-radius:12px; padding:24px 26px; margin:4px 0 0}
+  .callout h3{color:#fff; margin:0 0 8px; font-size:19px}
+  .callout p{color:#D7E3D9; margin:0}
+  .callout a{color:#A9D98B}
+
+  .ask{background:var(--tint); border:1px solid var(--tint-line); border-radius:12px; padding:22px 24px}
+  .ask h3{margin:0 0 8px; font-size:19px}
+  .ask p:last-child{margin-bottom:0}
+
+  .month{border-left:3px solid var(--tint-line); padding-left:18px; margin-bottom:22px}
+  .month .label{font-family:Outfit,sans-serif; font-weight:600; font-size:15px; color:var(--green-dark); margin-bottom:4px}
+  .month p{margin:0}
+
+  .signoff{margin-top:6px}
+  .signoff .name{font-family:Outfit,sans-serif; font-weight:600; font-size:17px}
+
+  @media (max-width:640px){
+    .card{padding:28px 20px; border-radius:12px}
+    h1{font-size:32px}
+    h2{font-size:21px}
+    .grid2{grid-template-columns:1fr}
+    .stats{grid-template-columns:1fr 1fr; gap:16px}
+  }
+  .photo{display:block; width:100%; height:auto; border-radius:10px; margin:0 0 26px; aspect-ratio:16/9; object-fit:cover; background:var(--tint)}
+  .promo{display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:6px 0 4px}
+  .promo .p{background:#fff; border:2px solid var(--green); border-radius:12px; padding:18px 20px}
+  .promo .p .n{font-family:Outfit,sans-serif; font-size:34px; font-weight:700; color:var(--green); line-height:1}
+  .promo .p .c{font-size:14px; color:var(--muted); margin-top:6px; line-height:1.5}
+  ol.qs{margin:0; padding-left:20px}
+  ol.qs li{margin-bottom:8px}
+  .times{display:flex; flex-wrap:wrap; gap:10px; margin:6px 0 14px}
+  .times span{background:#fff; border:1px solid var(--tint-line); border-radius:999px; padding:6px 14px; font-weight:600; font-size:14px; color:var(--green-dark)}
+  @media (max-width:640px){ .promo{grid-template-columns:1fr} }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <img src="https://jdhgardenservices.com/img/jdh-logo-480.webp" alt="JDH Garden Services">
+</div>
+
+<div class="wrap">
+  <div class="card">
+
+    <p class="eyebrow">December 2026 update</p>
+    <h1>Your winter game plan</h1>
+    <p class="lede">Where things stand now that the new site is live, what we're focusing on this winter, and how we get started together.</p>
+
+    <hr>
+
+    <img class="photo" src="https://jdhgardenservices.com/img/job-cleanup-crew-mulch-bed-finish-1200.webp" alt="JDH crew finishing a mulch bed with new plantings">
+
+    <h2>Where things stand</h2>
+    <p class="muted">The new website has been live since November 17. It's faster and more secure, and Google is already picking it up.</p>
+    <div class="stats">
+      <div class="stat"><div class="n">1,100+</div><div class="c">times JDH showed up in Google search in the last 4 weeks</div></div>
+      <div class="stat"><div class="n">22</div><div class="c">directories where we'll make sure your details match</div></div>
+      <div class="stat"><div class="n">2004</div><div class="c">serving the Peninsula since, now shown the same everywhere</div></div>
+    </div>
+
+    <h3>What's in place <span class="tag">Done</span></h3>
+    <ul class="clean">
+      <li>New custom-built website, fully in your name</li>
+      <li>Estimate requests and phone calls from the site are now tracked, so we can see what brings in work</li>
+      <li>Old links from the previous site now lead to the right pages instead of dead ends</li>
+      <li>Your Google profile and website now match, with a new Yard Cleanups &amp; Hauling page added</li>
+    </ul>
+
+    <hr>
+
+    <h2>This winter's focus: trimming</h2>
+    <p>Jose wants to push winter trimming while it's the right time of year. Here's the offer we'll put in front of past and new clients:</p>
+    <div class="promo">
+      <div class="p"><div class="n">15% off</div><div class="c">your first month of maintenance</div></div>
+      <div class="p"><div class="n">15% off</div><div class="c">labor on projects with $1,000+ in labor (materials and fees not included)</div></div>
+    </div>
+    <p class="muted small" style="margin-top:12px">You and Jose see and approve every message before anything goes out.</p>
+
+    <hr>
+
+    <h2>The game plan</h2>
+
+    <div class="month">
+      <div class="label">December</div>
+      <p>Winter trimming campaign by email and text to past clients, the promo on your website and Google profile, and an easy way for the crew to ask happy clients for a Google review.</p>
+    </div>
+
+    <div class="month">
+      <div class="label">January</div>
+      <p>New pages for Tree Trimming, Irrigation, Hardscaping and Sod, plus city pages for Menlo Park, Palo Alto and Atherton, so more people find JDH outside Redwood City.</p>
+    </div>
+
+    <div class="month">
+      <div class="label">February</div>
+      <p>Spring lawn content ahead of the busy season, cleaning up your listings on Yelp, Nextdoor and other directories, and a look at what's bringing in calls so we double down on it.</p>
+    </div>
+
+    <hr>
+
+    <h2>How we get started</h2>
+    <div class="ask">
+      <h3>A quick visit to the office</h3>
+      <p>About an hour to go over the plan together and set up the winter campaign. Do either of these work?</p>
+      <div class="times"><span>Tue, Dec 8 · 10am</span><span>Wed, Dec 9 · 10am</span></div>
+      <p>If not, just send me a day and time that's better for you.</p>
+    </div>
+
+    <h3>Jobber</h3>
+    <p>We can set this up together while I'm there. The simplest option is to add me as a user with access to clients and marketing only, and you can remove me anytime. If an extra user costs more on your plan, we can export your past client list instead, or set up the campaign together on your login. Whatever is easiest for you.</p>
+
+    <h3>Things to think about before we meet</h3>
+    <ol class="qs">
+      <li>Tree work: which jobs does your crew do, and which go to a partner?</li>
+      <li>Cleanups and hauling: is it usually hauled away the same day, and are dump fees part of the quote or separate?</li>
+      <li>Winter promo: when should it start and end, and is it for new clients, past clients or both?</li>
+      <li>Photos: any project photos from Menlo Park, Palo Alto or Atherton?</li>
+    </ol>
+
+    <hr>
+
+    <div class="signoff">
+      <p>Looking forward to it!</p>
+      <p class="name">Daisy</p>
+      <p class="muted" style="margin:0">Kaizen Agency · (408) 710-6718 · daisy@kaizenagency.org</p>
+    </div>
+
+  </div>
+</div>
+
+</body>
+</html>
