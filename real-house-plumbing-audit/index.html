@@ -10,7 +10,7 @@
 <style>
 /* VOICE friendly, direct check-up for a busy trade owner
    IDEA a home inspection report: marked-up photos, numbered notes, a foundation to fix first
-   PICTURE a house on three foundation blocks: AI-ready, consistent, real
+   PICTURE marked-up screenshots of the real site; simple text cover
    COLOUR white ground, Kaizen blue #1D4AF5, lime #BFDF32, ink #111, red marker circles
    TYPE DM Sans 800 for titles, DM Sans for text
    LAYOUT laptop: title left, house right; phone: title, house, notes */
@@ -44,45 +44,21 @@ h2{font-size:clamp(28px,3.4vw,40px);font-weight:800}
 </div></header>
 
 <style>
-.hero{background:var(--soft);background-image:radial-gradient(color-mix(in srgb,var(--lime) 70%,transparent) 1.6px,transparent 1.8px);background-size:22px 22px;border-bottom:2px solid var(--line)}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,.8fr);gap:clamp(24px,4vw,56px);align-items:center}
-.hero h1{font-size:clamp(34px,4.6vw,52px);font-weight:800}
+.hero{background:#fff;border-bottom:2px solid var(--line)}
+.hero h1{font-size:clamp(34px,4.6vw,54px);font-weight:800;max-width:18ch}
 .hero h1 span{background:linear-gradient(transparent 62%,var(--lime) 62%)}
-.hero p{font-size:18px;max-width:56ch;margin:18px 0 0}
-.house{aspect-ratio:1/0.92;width:100%;max-width:340px;justify-self:center}
-@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.house{max-width:280px;margin:0 auto}}
+.hero p{font-size:18px;max-width:60ch;margin:18px 0 0;color:var(--mute)}
+.pills{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 0;padding:0;list-style:none}
+.pills li{display:flex;align-items:center;gap:10px;padding:10px 16px 10px 10px;border:2px solid var(--line);border-radius:99px;font-weight:700;background:var(--soft)}
 </style>
 <section class="hero band"><div class="wrap">
-  <div>
-    <h1>People love working with you. <span>Your website should feel like you.</span></h1>
-    <p>Right now the site looks AI-made and templated, like every other plumber. When people finally find you, the details don't match, and the real proof of your work isn't there.</p>
-    <p>The foundational fix: we make the site <b>AI-ready</b>, <b>consistent</b> and <b>real</b>, so Google and AI tools recommend you and the site sells for you.</p>
-  </div>
-  <svg class="house" viewBox="0 0 520 480" role="img" aria-label="A house on three foundation blocks: AI-ready, consistent, real">
-    <ellipse cx="260" cy="452" rx="235" ry="16" fill="#111" opacity=".12"/>
-    <rect x="70" y="150" width="380" height="160" fill="#fff" stroke="#111" stroke-width="4"/>
-    <rect x="70" y="150" width="380" height="22" fill="#e8ecff"/>
-    <polygon points="44,160 260,36 476,160" fill="#1D4AF5" stroke="#111" stroke-width="4" stroke-linejoin="round"/>
-    <polygon points="260,36 476,160 440,160 260,62" fill="#163bd0"/>
-    <rect x="352" y="62" width="34" height="62" fill="#fff" stroke="#111" stroke-width="4"/>
-    <rect x="114" y="200" width="70" height="58" fill="#BFDF32" stroke="#111" stroke-width="4"/>
-    <line x1="149" y1="200" x2="149" y2="258" stroke="#111" stroke-width="3"/>
-    <rect x="336" y="200" width="70" height="58" fill="#BFDF32" stroke="#111" stroke-width="4"/>
-    <line x1="371" y1="200" x2="371" y2="258" stroke="#111" stroke-width="3"/>
-    <rect x="226" y="214" width="68" height="96" fill="#111"/>
-    <circle cx="280" cy="264" r="4" fill="#BFDF32"/>
-    <g font-family="DM Sans,system-ui,sans-serif" font-weight="800" text-anchor="middle">
-      <rect x="34" y="316" width="148" height="112" rx="8" fill="#fff" stroke="#111" stroke-width="4"/>
-      <rect x="186" y="316" width="148" height="112" rx="8" fill="#fff" stroke="#111" stroke-width="4"/>
-      <rect x="338" y="316" width="148" height="112" rx="8" fill="#fff" stroke="#111" stroke-width="4"/>
-      <circle cx="108" cy="352" r="17" fill="#1D4AF5"/><text x="108" y="358" fill="#fff" font-size="17">1</text>
-      <circle cx="260" cy="352" r="17" fill="#1D4AF5"/><text x="260" y="358" fill="#fff" font-size="17">2</text>
-      <circle cx="412" cy="352" r="17" fill="#1D4AF5"/><text x="412" y="358" fill="#fff" font-size="17">3</text>
-      <text x="108" y="398" fill="#111" font-size="19">AI-ready</text>
-      <text x="260" y="398" fill="#111" font-size="19">Consistent</text>
-      <text x="412" y="398" fill="#111" font-size="19">Real</text>
-    </g>
-  </svg>
+  <h1>People love working with you. <span>Your website should feel like you.</span></h1>
+  <p>Right now the site looks AI-made and templated, like every other plumber. The foundational fix makes it AI-ready, consistent and real, so Google and AI tools recommend you and the site sells for you.</p>
+  <ol class="pills">
+    <li><span class="pin">1</span>AI-ready</li>
+    <li><span class="pin">2</span>Consistent</li>
+    <li><span class="pin">3</span>Real</li>
+  </ol>
 </div></section>
 
 <style>
