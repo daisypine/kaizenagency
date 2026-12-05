@@ -54,7 +54,9 @@ h2{font-size:clamp(28px,3.4vw,40px);font-weight:800}
 </div></header>
 
 <style>
-.hero{background:#fff;border-bottom:2px solid var(--line)}
+.hero{position:relative;background:#fff;border-bottom:2px solid var(--line)}
+.hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(color-mix(in srgb,var(--lime) 35%,transparent) 1.4px,transparent 1.6px);background-size:22px 22px;-webkit-mask-image:linear-gradient(90deg,transparent 45%,#000 85%);mask-image:linear-gradient(90deg,transparent 45%,#000 85%);pointer-events:none}
+.hero .wrap{position:relative}
 .hero h1{font-size:clamp(34px,4.6vw,54px);font-weight:800;max-width:18ch}
 .hero h1 span{background:linear-gradient(transparent 62%,var(--lime) 62%)}
 .hero p{font-size:18px;max-width:60ch;margin:18px 0 0;color:var(--mute)}
@@ -62,8 +64,8 @@ h2{font-size:clamp(28px,3.4vw,40px);font-weight:800}
 .pills li{display:flex;align-items:center;gap:10px;padding:10px 16px 10px 10px;border:2px solid var(--line);border-radius:99px;font-weight:700;background:var(--soft)}
 </style>
 <section class="hero band"><div class="wrap">
-  <h1>People love working with you. <span>Your website should feel like you.</span></h1>
-  <p>Right now the site looks AI-made and templated, like every other plumber. The foundational fix makes it AI-ready, consistent and real, so Google and AI tools recommend you and the site sells for you.</p>
+  <h1>People love working with you. <span>The website should feel like you.</span></h1>
+  <p>Right now the site looks AI-made and templated, like every other plumber. The foundational fix makes it AI-ready, consistent and real, so Google and AI tools recommend you and <b style="color:var(--ink)">the site sells for you</b>.</p>
   <ol class="pills">
     <li><span class="pin">1</span>AI-ready</li>
     <li><span class="pin">2</span>Consistent</li>
