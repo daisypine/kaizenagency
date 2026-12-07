@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Add Kaizen to Google Analytics</title>
+<meta name="claude:search" content="A simple visual guide showing a business owner how to give an agency access to their Google Analytics account. Six numbered steps, each with a screenshot of the Google Analytics screen and the spot to click circled in blue. Clean white page with thin borders, a copy button for the email address, and a short help section.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, friendly how-to for a busy business owner
+   IDEA a printed quick-start card: numbered steps, each with a sketch of the screen
+   PICTURE six mini screen sketches with the exact click spot ringed in lime
+   COLOUR white ground, ink #111, Kaizen blue #004BFF, lime #BFDF31
+   TYPE DM Sans 800 titles + DM Sans text
+   LAYOUT title + email chip on top, 3x2 step grid (2 cols at 720, 1 on phone), done + help band */
+:root{color-scheme:light;--bg:#fff;--soft:#FAFAF7;--ink:#111;--mute:#55575c;--blue:#004BFF;--lime:#BFDF31;--line:#e3e3dc}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+h1,h2{font-weight:800;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--bg);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;margin-bottom:28px}
+.brand i{width:28px;height:28px;border-radius:8px;background:var(--blue);display:inline-block;box-shadow:3px 3px 0 var(--lime)}
+h1{font-size:clamp(34px,5vw,52px);max-width:16ch}
+.sub{font-size:19px;color:var(--mute);margin:14px 0 24px;max-width:40ch}
+.sub b{color:var(--ink)}
+.chip{display:inline-flex;flex-wrap:wrap;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 8px 8px 16px}
+.chip span{font-weight:800;font-size:clamp(17px,2.4vw,21px);overflow-wrap:anywhere}
+.btn{font:600 16px "DM Sans",system-ui,sans-serif;min-height:44px;padding:0 18px;border-radius:8px;border:0;background:var(--blue);color:#fff;cursor:pointer}
+.btn:hover{background:#003bd1}.btn:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:22px;font-weight:600}
+.meta span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--blue);margin-right:8px}
+</style>
+<header class="band top">
+  <div class="wrap">
+    <h1>Give Kaizen access to your Google Analytics</h1>
+    <p class="sub">Add this email as an <b>Administrator</b>. Six clicks, about two minutes.</p>
+    <div class="chip"><span id="mail">daisy@kaizenagency.org</span><button class="btn" id="copy" type="button">Copy email</button></div>
+    <div class="meta"><span>Use a computer, not your phone</span><span>Sign in with the account that owns your Analytics</span></div>
+  </div>
+</header>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+@media(max-width:980px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.grid{grid-template-columns:minmax(0,1fr)}}
+.step{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.shot{background:var(--soft);border-bottom:1px solid var(--line);padding:12px;flex:1;display:flex;align-items:center}
+.shot img{display:block;width:100%;height:auto;border-radius:8px;border:1px solid var(--line);background:#fff}
+.shot svg{display:block;width:100%;height:auto}
+.cap{padding:16px 18px 20px;display:flex;gap:14px;align-items:flex-start}
+.n{flex:none;width:40px;height:40px;border-radius:50%;background:var(--blue);color:#fff;font-weight:800;font-size:19px;display:grid;place-items:center}
+.cap h2{font-size:21px;margin-top:8px}
+.cap p{margin:6px 0 0;color:var(--mute);font-size:16px}
+.cap b{color:var(--ink)}
+</style>
+<main class="band">
+  <div class="wrap grid">
+
+    <article class="step">
+      <div class="shot"><img src="shots/1.jpg" alt="Google Analytics logo in the top-left corner" loading="lazy"></div>
+      <div class="cap"><div class="n">1</div><div><h2>Sign in</h2><p>Go to <b>analytics.google.com</b> and sign in.</p></div></div>
+    </article>
+
+    <article class="step">
+      <div class="shot"><img src="shots/2.jpg" alt="Gear icon in the bottom-left corner, circled" loading="lazy"></div>
+      <div class="cap"><div class="n">2</div><div><h2>Click the gear</h2><p>It's <b>Admin</b>, in the bottom-left corner.</p></div></div>
+    </article>
+
+    <article class="step">
+      <div class="shot"><img src="shots/3.jpg" alt="Account access management, circled" loading="lazy"></div>
+      <div class="cap"><div class="n">3</div><div><h2>Open access</h2><p>Click <b>Account access management</b>.</p></div></div>
+    </article>
+
+    <article class="step">
+      <div class="shot"><img src="shots/4.jpg" alt="Blue plus button and Add users, circled" loading="lazy"></div>
+      <div class="cap"><div class="n">4</div><div><h2>Click the blue +</h2><p>Top-right corner. Then pick <b>Add users</b>.</p></div></div>
+    </article>
+
+    <article class="step">
+      <div class="shot"><img src="shots/5.jpg" alt="Email box with daisy@kaizenagency.org" loading="lazy"></div>
+      <div class="cap"><div class="n">5</div><div><h2>Paste the email</h2><p>Paste <b>daisy@kaizenagency.org</b>. Leave "notify" checked.</p></div></div>
+    </article>
+
+    <article class="step">
+      <div class="shot"><img src="shots/6.jpg" alt="Administrator selected and the Add button, circled" loading="lazy"></div>
+      <div class="cap"><div class="n">6</div><div><h2>Pick Administrator</h2><p>Select <b>Administrator</b>, then click <b>Add</b> at the top right.</p></div></div>
+    </article>
+
+  </div>
+</main>
+
+<style>
+.end{background:var(--soft);color:var(--ink);border-top:1px solid var(--line)}
+.end .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:760px){.end .wrap{grid-template-columns:minmax(0,1fr)}}
+.end h2{font-size:clamp(28px,3.6vw,40px)}
+.end p{margin:10px 0 0;font-size:17px}
+.help{background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:20px 22px}
+.help h3{margin:0 0 8px;font-size:19px}
+.help ul{margin:0;padding-left:20px}
+.help li{margin:6px 0}
+.help a{color:var(--blue);font-weight:600}
+.foot{padding:18px max(5vw,16px);font-size:13px;color:var(--mute)}
+</style>
+<section class="band end">
+  <div class="wrap">
+    <div>
+      <h2>Done? Send Daisy a quick text.</h2>
+      <p>You'll see daisy@kaizenagency.org in your user list. Let us know and we'll confirm it on our end.</p>
+    </div>
+    <div class="help">
+      <h3>Stuck?</h3>
+      <ul>
+        <li><b>No blue + button?</b> You're signed in with a different Google account. Switch accounts at the top right.</li>
+        <li><b>Don't see Account access management?</b> Use <b>Property access management</b> instead. Same steps.</li>
+        <li>Rather do it together? <a href="https://cal.com/kaizenagency">Book a quick call</a> (cal.com/kaizenagency).</li>
+      </ul>
+    </div>
+  </div>
+</section>
+<div class="foot">Kaizen Agency · kaizenagency.org</div>
+
+<script>
+{
+  const b = document.getElementById('copy');
+  b.addEventListener('click', async () => {
+    const t = document.getElementById('mail').textContent;
+    try { await navigator.clipboard.writeText(t); b.textContent = 'Copied!'; }
+    catch (e) { const r = document.createRange(); r.selectNodeContents(document.getElementById('mail')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = 'Selected, press copy'; }
+    setTimeout(() => { b.textContent = 'Copy email'; }, 2200);
+  });
+}
+</script>
+</body>
+</html>
