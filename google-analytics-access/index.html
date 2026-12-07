@@ -62,13 +62,17 @@ h1{font-size:clamp(34px,5vw,52px);max-width:16ch}
 .cap h2{font-size:21px;margin-top:8px}
 .cap p{margin:6px 0 0;color:var(--mute);font-size:16px}
 .cap b{color:var(--ink)}
+.cap a.ga{color:var(--blue);font-weight:600}
+.open{display:inline-flex;align-items:center;min-height:44px;margin-top:12px;padding:0 16px;border-radius:8px;background:var(--blue);color:#fff;font-weight:600;text-decoration:none}
+.open:hover{background:#003bd1}
+.open:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 </style>
 <main class="band">
   <div class="wrap grid">
 
     <article class="step">
-      <div class="shot"><img src="shots/1.jpg" alt="Google Analytics logo in the top-left corner" loading="lazy"></div>
-      <div class="cap"><div class="n">1</div><div><h2>Sign in</h2><p>Go to <b>analytics.google.com</b> and sign in.</p></div></div>
+      <div class="shot"><a href="https://analytics.google.com" target="_blank" rel="noopener"><img src="shots/1.jpg" alt="Google Analytics logo in the top-left corner" loading="lazy"></a></div>
+      <div class="cap"><div class="n">1</div><div><h2>Sign in</h2><p>Go to <a class="ga" href="https://analytics.google.com" target="_blank" rel="noopener">analytics.google.com</a> and sign in.</p><a class="open" href="https://analytics.google.com" target="_blank" rel="noopener">Open Google Analytics &rarr;</a></div></div>
     </article>
 
     <article class="step">
