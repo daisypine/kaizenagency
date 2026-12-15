@@ -58,6 +58,14 @@
 .film{display:grid;gap:10px}
 .film .card b{font-family:"Outfit",sans-serif;font-size:19px}
 .film ul{margin:4px 0 0;padding-left:20px;font-size:15px}
+.t-team .chip,.k-team{background:#cfe0ff;color:#1b3a6b}
+.trial{font-style:normal;font-size:10.5px;font-weight:600;color:var(--green)}
+.trial::before{content:"\25B6  "}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,280px));gap:14px;align-items:start}
+.shots figure{margin:0;display:grid;gap:6px}
+.shots img{width:100%;height:auto;border-radius:18px;border:2px solid #1d1d1b;display:block}
+.shots figcaption{font-size:13px;color:var(--grey)}
+.idea{display:grid;gap:8px}
 .tbl-note{font-size:14px;color:var(--grey)}
 </style>
 </head>
@@ -76,7 +84,7 @@
 <section class="band"><div class="wrap in">
   <h2>Two things from you</h2>
   <ol class="ask2">
-    <li><b>Your 2026 numbers for "Adapt Wrapped"</b>Roughly how many patients you helped this year, how many adjustments, and the top 3 reasons people came in. It goes up Dec 30.</li>
+    <li><b>Your top 3 reasons people came in this year</b>For "Adapt Wrapped" on Dec 30. No patient or visit counts go public, just a fun look back.</li>
     <li><b>Should January lean into prenatal care?</b>You and Dr. Kyndra treat prenatal patients, and Ellie and Natalia do prenatal massage. If yes, we'll swap two January posts for it.</li>
   </ol>
 </div></section>
@@ -93,6 +101,7 @@
   <h2>December</h2>
   <div class="key">
     <span><i class="k-reel"></i>Reel (video)</span>
+    <span><i class="k-team"></i>Team intro</span>
     <span><i class="k-car"></i>Carousel (swipe post)</span>
     <span><i class="k-photo"></i>Photo</span>
     <span><i class="k-rep"></i>Repost (a past hit, new caption)</span>
@@ -126,19 +135,19 @@
 <div class="c has t-film"><span class="d"><i>Tue Dec</i> 15</span><span class="chip">Filming</span><b>Filming day at the clinic</b><small>Today, 12:30</small></div>
 <div class="c has t-photo"><span class="d"><i>Wed Dec</i> 16</span><span class="chip">Photo</span><b>Holiday hours</b><small>Closed days, so no one gets surprised</small></div>
 <div class="c"><span class="d">17</span></div>
-<div class="c has t-reel"><span class="d"><i>Fri Dec</i> 18</span><span class="chip">Reel</span><b>Use your benefits before Dec 31</b><small>HSA/FSA reminder</small></div>
-<div class="c has t-rep"><span class="d"><i>Sat Dec</i> 19</span><span class="chip">Repost</span><b>“I didn’t realize how stiff I was”</b><small>Patient story, brought back</small></div>
+<div class="c has t-reel"><span class="d"><i>Fri Dec</i> 18</span><span class="chip">Reel</span><b>What an adjustment looks like</b><small>Dr. Kyndra, filmed Dec 3</small><em class="trial">+ trial versions</em></div>
+<div class="c has t-rep"><span class="d"><i>Sat Dec</i> 19</span><span class="chip">Repost</span><b>“I didn’t realize how stiff I was”</b><small>Patient story from Dec 2025</small></div>
 <div class="c"><span class="d">20</span></div>
-<div class="c has t-reel"><span class="d"><i>Mon Dec</i> 21</span><span class="chip">Reel</span><b>What an adjustment looks like</b><small>Dr. Kyndra, filmed Dec 3</small></div>
+<div class="c has t-reel"><span class="d"><i>Mon Dec</i> 21</span><span class="chip">Reel</span><b>5-minute morning mobility</b><small>From the Nov 5 shoot</small><em class="trial">+ trial versions</em></div>
 <div class="c"><span class="d">22</span></div>
 <div class="c has t-star"><span class="d"><i>Wed Dec</i> 23</span><span class="chip">Holiday</span><b>Happy Holidays from the Adapt team</b><small>Photos from the team holiday dinner</small></div>
 <div class="c has t-closed"><span class="d"><i>Thu Dec</i> 24</span><b>Closed</b><small>Christmas Eve</small></div>
 <div class="c has t-closed"><span class="d"><i>Fri Dec</i> 25</span><b>Closed</b><small>Christmas</small></div>
-<div class="c has t-reel"><span class="d"><i>Sat Dec</i> 26</span><span class="chip">Reel</span><b>Choose your character</b><small>Fun one from the Nov 17 shoot</small></div>
+<div class="c has t-rep"><span class="d"><i>Sat Dec</i> 26</span><span class="chip">Repost</span><b>Holiday food and inflammation</b><small>From Dec 2025</small></div>
 <div class="c"><span class="d">27</span></div>
-<div class="c has t-rep"><span class="d"><i>Mon Dec</i> 28</span><span class="chip">Repost</span><b>Holiday food and inflammation</b><small>Brought back from last December</small></div>
+<div class="c has t-rep"><span class="d"><i>Mon Dec</i> 28</span><span class="chip">Repost</span><b>Don’t skip the warm-up</b><small>From Dec 2025 + FSA last-call Story</small></div>
 <div class="c"><span class="d">29</span></div>
-<div class="c has t-car"><span class="d"><i>Wed Dec</i> 30</span><span class="chip">Carousel</span><b>Adapt Wrapped 2026 + Happy New Year</b><small>Needs your 2026 numbers</small></div>
+<div class="c has t-car"><span class="d"><i>Wed Dec</i> 30</span><span class="chip">Carousel</span><b>Adapt Wrapped 2026</b><small>A fun look back at the year</small></div>
 <div class="c has t-closed"><span class="d"><i>Thu Dec</i> 31</span><b>Closed</b><small>New Year’s Eve</small></div>
 <div class="c blank"></div>
 <div class="c blank"></div>
@@ -149,7 +158,7 @@
 
 <section class="band mint"><div class="wrap in">
   <h2>January</h2>
-  <p class="lede">New year, new routines. January is about getting people moving again, meeting the team, and making it easy to book a first visit.</p>
+  <p class="lede">January opens with two weeks of getting to know the team, so new followers meet the people behind Adapt before they book. After that it's about getting people moving again and making a first visit feel easy.</p>
   <div class="mo">
 <div class="cal" aria-label="January">
 <div class="dow">Sun</div>
@@ -167,32 +176,32 @@
 <div class="c has t-closed"><span class="d"><i>Fri Jan</i> 1</span><b>Closed</b><small>New Year’s Day</small></div>
 <div class="c"><span class="d">2</span></div>
 <div class="c"><span class="d">3</span></div>
-<div class="c has t-reel"><span class="d"><i>Mon Jan</i> 4</span><span class="chip">Reel</span><b>First adjustments of 2027</b><small>Montage, new-year energy</small></div>
+<div class="c has t-team"><span class="d"><i>Mon Jan</i> 4</span><span class="chip">Team</span><b>Meet the Adapt team</b><small>Everyone, one swipe each</small></div>
 <div class="c"><span class="d">5</span></div>
-<div class="c has t-rep"><span class="d"><i>Wed Jan</i> 6</span><span class="chip">Repost</span><b>“Save this for 2027” gym tips</b><small>Brought back with Westca</small></div>
+<div class="c has t-team"><span class="d"><i>Wed Jan</i> 6</span><span class="chip">Team</span><b>Choose your character</b><small>Which Adapt teammate are you?</small></div>
 <div class="c"><span class="d">7</span></div>
-<div class="c has t-reel"><span class="d"><i>Fri Jan</i> 8</span><span class="chip">Reel</span><b>5-minute morning mobility</b><small>From the Nov 5 shoot</small></div>
-<div class="c"><span class="d">9</span></div>
+<div class="c has t-team"><span class="d"><i>Fri Jan</i> 8</span><span class="chip">Team</span><b>Meet Dr. Mike</b><small>His advice before you start lifting</small><em class="trial">+ trial versions</em></div>
+<div class="c has t-rep"><span class="d"><i>Sat Jan</i> 9</span><span class="chip">Repost</span><b>“Save this for 2027” gym tips</b><small>From Jan 2026</small></div>
 <div class="c"><span class="d">10</span></div>
-<div class="c has t-reel"><span class="d"><i>Mon Jan</i> 11</span><span class="chip">Reel</span><b>Dr. Mike: advice before you start lifting</b><small>Filmed today</small></div>
-<div class="c has t-film"><span class="d"><i>Tue Jan</i> 12</span><span class="chip">Filming</span><b>Filming day</b><small>1 PM: a patient story</small></div>
-<div class="c has t-car"><span class="d"><i>Wed Jan</i> 13</span><span class="chip">Carousel</span><b>Meet the team, part 1</b><small>Faces + fun facts</small></div>
-<div class="c"><span class="d">14</span></div>
-<div class="c has t-reel"><span class="d"><i>Fri Jan</i> 15</span><span class="chip">Reel</span><b>What your first visit looks like</b><small>Takes the nerves out of booking</small></div>
+<div class="c has t-team"><span class="d"><i>Mon Jan</i> 11</span><span class="chip">Team</span><b>Meet Dr. Kyndra</b><small>Her fixes for desk neck</small><em class="trial">+ trial versions</em></div>
+<div class="c has t-film"><span class="d"><i>Tue Jan</i> 12</span><span class="chip">Filming</span><b>Filming: chiropractors</b><small>Dr. Mike + Dr. Kyndra</small></div>
+<div class="c has t-team"><span class="d"><i>Wed Jan</i> 13</span><span class="chip">Team</span><b>Fun facts, starring Nori</b><small>Meet the team, part 2</small></div>
+<div class="c has t-film"><span class="d"><i>Thu Jan</i> 14</span><span class="chip">Filming</span><b>Filming: stretching</b><small>Ellie + Dr. Paris</small></div>
+<div class="c has t-team"><span class="d"><i>Fri Jan</i> 15</span><span class="chip">Team</span><b>Meet Ellie + Natalia</b><small>Massage, and what to expect</small></div>
 <div class="c"><span class="d">16</span></div>
 <div class="c"><span class="d">17</span></div>
-<div class="c has t-reel"><span class="d"><i>Mon Jan</i> 18</span><span class="chip">Reel</span><b>Dr. Kyndra: fixes for desk neck</b><small>Filmed today</small></div>
+<div class="c has t-reel"><span class="d"><i>Mon Jan</i> 18</span><span class="chip">Reel</span><b>What your first visit looks like</b><small>Takes the nerves out of booking</small></div>
 <div class="c"><span class="d">19</span></div>
-<div class="c has t-reel"><span class="d"><i>Wed Jan</i> 20</span><span class="chip">Reel</span><b>Shockwave therapy, explained</b><small>Once we confirm the machine details</small></div>
+<div class="c has t-reel"><span class="d"><i>Wed Jan</i> 20</span><span class="chip">Reel</span><b>First adjustments of 2027</b><small>New-year energy</small><em class="trial">+ trial versions</em></div>
 <div class="c"><span class="d">21</span></div>
-<div class="c has t-rep"><span class="d"><i>Fri Jan</i> 22</span><span class="chip">Repost</span><b>Training hard but not getting stronger</b><small>Brought back with Westca</small></div>
+<div class="c has t-rep"><span class="d"><i>Fri Jan</i> 22</span><span class="chip">Repost</span><b>Training hard but not getting stronger</b><small>From Nov 2025</small></div>
 <div class="c"><span class="d">23</span></div>
 <div class="c"><span class="d">24</span></div>
-<div class="c has t-reel"><span class="d"><i>Mon Jan</i> 25</span><span class="chip">Reel</span><b>Team trend reel</b><small>Whatever’s trending that week</small></div>
+<div class="c has t-reel"><span class="d"><i>Mon Jan</i> 25</span><span class="chip">Reel</span><b>Shockwave therapy, explained</b><small>Once we confirm the machine details</small></div>
 <div class="c"><span class="d">26</span></div>
-<div class="c has t-car"><span class="d"><i>Wed Jan</i> 27</span><span class="chip">Carousel</span><b>Fun facts, starring Nori</b><small>Meet the team, part 2</small></div>
+<div class="c has t-reel"><span class="d"><i>Wed Jan</i> 27</span><span class="chip">Reel</span><b>Team trend reel</b><small>Whatever’s trending that week</small></div>
 <div class="c"><span class="d">28</span></div>
-<div class="c has t-rep"><span class="d"><i>Fri Jan</i> 29</span><span class="chip">Repost</span><b>Cracking your own back: is it helping?</b><small>Brought back from 2025</small></div>
+<div class="c has t-rep"><span class="d"><i>Fri Jan</i> 29</span><span class="chip">Repost</span><b>Cracking your own back: is it helping?</b><small>From Jun 2025</small></div>
 <div class="c"><span class="d">30</span></div>
 <div class="c"><span class="d">31</span></div>
 <div class="c blank"></div>
@@ -206,24 +215,50 @@
 </div></section>
 
 <section class="band"><div class="wrap in">
-  <h2>How it's going</h2>
-  <div class="stats">
-    <div class="stat"><span class="n">~3,000</span><span class="l">average views on our November reels</span></div>
-    <div class="stat"><span class="n">4x</span><span class="l">a typical Adapt reel before (around 700)</span></div>
-    <div class="stat"><span class="n">1,742</span><span class="l">views on the Dec 11 mid-back stretch reel</span></div>
-  </div>
-  <p>Reels with a strong first line reach the most new people, so most of the calendar is short video. Carousels are great for saves and for people who already follow you.</p>
-  <p class="src">Instagram, as of Dec 14, 2026.</p>
+  <h2>Trying a few versions of the best videos</h2>
+  <p>Instagram now lets us post <b>trial reels</b>, which are shown to people who don't follow you yet. For the days marked <span class="trial">+ trial versions</span>, we'll post 2 or 3 takes on the same video, each with a different opening line or cover. Whichever one gets watched the most is the one we keep sharing.</p>
 </div></section>
 
 <section class="band sage"><div class="wrap in">
+  <h2>Reposts from last year</h2>
+  <p class="lede">These did well before. They come back with a new cover and a new caption under the Adapt Chiropractic &amp; Wellness name.</p>
+  <div class="tw"><table class="trend">
+    <thead><tr><th>Reel</th><th>Posting on</th><th>First posted</th><th>Views then</th></tr></thead>
+    <tbody>
+      <tr><td><a href="https://www.instagram.com/reel/DSBY0FBFdJV/" target="_blank" rel="noopener">"I didn't realize how stiff I was"</a></td><td>Sat Dec 19</td><td>Dec 2025</td><td>1.8K</td></tr>
+      <tr><td><a href="https://www.instagram.com/reel/DSyIfqVjc4Z/" target="_blank" rel="noopener">Holiday food and inflammation</a></td><td>Sat Dec 26</td><td>Dec 2025</td><td>1.3K</td></tr>
+      <tr><td><a href="https://www.instagram.com/reel/DSnzk1xEjLN/" target="_blank" rel="noopener">Don't skip the warm-up</a></td><td>Mon Dec 28</td><td>Dec 2025</td><td>2.1K</td></tr>
+      <tr><td><a href="https://www.instagram.com/reel/DTBoA1ckism/" target="_blank" rel="noopener">"Save this for 2027" gym tips</a></td><td>Sat Jan 9</td><td>Jan 2026</td><td>2.2K</td></tr>
+      <tr><td><a href="https://www.instagram.com/reel/DR5PeUNDhoD/" target="_blank" rel="noopener">Training hard but not getting stronger</a></td><td>Fri Jan 22</td><td>Nov 2025</td><td>2.7K</td></tr>
+      <tr><td><a href="https://www.instagram.com/reel/DK2iGoyivNE/" target="_blank" rel="noopener">Cracking your own back: is it helping?</a></td><td>Fri Jan 29</td><td>Jun 2025</td><td>1.6K</td></tr>
+    </tbody>
+  </table></div>
+</div></section>
+
+<section class="band"><div class="wrap in">
+  <h2>How it's going</h2>
+  <p class="lede">November, the first full month of the new posts, compared with October.</p>
+  <div class="stats">
+    <div class="stat"><span class="n">18,633</span><span class="l">views in November</span><span class="chg up">+52% vs. October</span></div>
+    <div class="stat"><span class="n">7,967</span><span class="l">people saw a post</span><span class="chg up">4x October</span></div>
+    <div class="stat"><span class="n">12,596</span><span class="l">views from people who don't follow you yet</span><span class="chg up">+83%</span></div>
+  </div>
+  <p>Reels brought in 13K of those views, mostly from new people. That's why most of the calendar is short video.</p>
+  <div class="shots">
+    <figure><img src="img/ig-nov-2026-views.webp" alt="Instagram dashboard, Nov 1 to 30: 18,633 views, 7,967 viewers, views by content type" width="600" height="881"><figcaption>Views, Nov 1 to 30</figcaption></figure>
+    <figure><img src="img/ig-nov-2026-nonfollowers.webp" alt="Instagram dashboard: 6,026 follower views and 12,596 non-follower views in November" width="600" height="490"><figcaption>Followers vs. new people</figcaption></figure>
+  </div>
+  <p class="src">Instagram dashboard, Nov 1 to 30, 2026.</p>
+</div></section>
+
+<section class="band mint"><div class="wrap in">
   <h2>Filming days</h2>
-  <p class="lede">I'll bring the shot list, so all you need is the time blocked.</p>
+  <p class="lede">These keep us about a month ahead. I'll handle the plan, scripts, editing and posting, so all you need is the time blocked. We'll pick what to film closer to each date.</p>
   <div class="film">
-    <div class="card"><b>Tue Dec 15 (today)</b><ul><li>Recap, then about 10 minutes of filming: a quick tip from you and from Dr. Kyndra</li></ul></div>
-    <div class="card"><b>Tue Jan 12, 1pm</b><ul><li>A patient story, like the fighter reel</li></ul></div>
-    <div class="card"><b>Tue Feb 9, 1pm</b><ul><li>Quick gym fixes and a longer Meet Dr. Paris</li></ul></div>
-    <div class="card"><b>Tue Mar 9, 1pm</b><ul><li>A community event recap, if there's one</li></ul></div>
+    <div class="card"><b>Tue Dec 15 (today)</b><ul><li>Recap, then about 10 minutes of filming with you and Dr. Kyndra</li></ul></div>
+    <div class="card"><b>Tue Jan 12 + Thu Jan 14</b><ul><li>As much of the team as we can get. Chiropractors one day, stretching videos with Ellie and Dr. Paris the other</li></ul></div>
+    <div class="card"><b>Week of Feb 8</b><ul><li>One or two short sessions to film March</li></ul></div>
+    <div class="card"><b>Week of Mar 8</b><ul><li>One or two short sessions to film April</li></ul></div>
   </div>
 </div></section>
 
