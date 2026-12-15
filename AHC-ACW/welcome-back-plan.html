@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Welcome back email series</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f1e6,#0f1f1b);--card:light-dark(#fff,#16302a);--ink:light-dark(#1b2422,#eef3f1);--soft:light-dark(#4b5563,#b9c7c2);--deep:#01332b;--green:light-dark(#008066,#3fbf9c);--gold:#e2b56d;--goldd:light-dark(#b7791f,#e2b56d);--line:light-dark(#e5ddcc,#24453d);--mint:light-dark(#e2f3ee,#1c3a33)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Montserrat,Tahoma,Verdana,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,60px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+h1,h2,h3{line-height:1.08;margin:0}
+h1{font-size:clamp(32px,5vw,50px);font-weight:800}
+h2{font-size:clamp(24px,3vw,34px);font-weight:800;margin-bottom:8px}
+h3{font-size:18px;font-weight:700}
+p{margin:.4em 0;max-width:68ch}
+.top{background:var(--card);color:var(--ink);border-bottom:1px solid var(--line)}
+.top .in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.top p{color:var(--soft);font-size:17px}
+.top h1{color:var(--ink)}
+.kick{color:var(--goldd);font-weight:700;font-size:15px;margin-bottom:10px}
+.facts{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:22px}
+.facts b{display:block;font-size:30px;color:var(--green);line-height:1.1}
+.facts span{font-size:14px;color:var(--soft)}
+.note{font-size:13px;color:var(--soft);margin-top:14px}
+/* timeline */
+.tl{display:grid;gap:10px}
+.step{display:grid;grid-template-columns:86px minmax(0,1fr);gap:14px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.step .d{font-weight:800;color:var(--deep);background:var(--gold);border-radius:10px;text-align:center;padding:8px 4px;font-size:14px;line-height:1.2}
+.step .d small{display:block;font-weight:600;font-size:13px}
+.step h3{color:var(--ink)}.step p{color:var(--soft);font-size:14px;margin:2px 0 0}
+.exit{font-size:14px;color:var(--soft);padding:4px 2px}
+.exit b{color:var(--goldd)}
+/* emails */
+.emails{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:22px}
+.mail{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.meta{padding:14px 16px;border-bottom:1px solid var(--line);font-size:14px}
+.meta .when{color:var(--goldd);font-weight:700;font-size:13px}
+.meta .subj{font-weight:700;font-size:16px;margin-top:2px}
+.meta .pre{color:var(--soft);font-size:13px}
+.hero{background:var(--mint);color:var(--ink);border-bottom:1px solid var(--line);padding:22px 18px;text-align:center}
+.hero .k{color:var(--green);font-weight:700;font-size:13px}
+.hero .t{font-size:24px;font-weight:800;margin-top:4px;line-height:1.1}
+.body{padding:16px 18px;font-size:15px;flex:1}
+.body p{margin:.5em 0}
+.body ul{padding-left:18px;margin:.4em 0}.body li{margin:.25em 0}
+.offer{background:light-dark(#fbf6ea,#1f2f2a);border-color:var(--goldd)!important;border:1px dashed var(--green);border-radius:12px;padding:12px;text-align:center;margin:12px 0}
+.offer .k{color:var(--goldd);font-weight:700;font-size:13px}
+.offer .o{font-weight:700}
+.offer .s{font-size:13px;color:var(--soft)}
+.btn{display:block;background:var(--green);color:#fff;text-align:center;border-radius:999px;padding:11px;font-weight:700;font-size:14px;margin:12px 0 4px}
+:root[data-theme=dark] .btn{color:#05211b}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .btn{color:#05211b}}
+.sig{font-size:14px;color:var(--soft)}
+.ph{font-size:13px;color:var(--soft);margin-top:14px}
+/* offers */
+.offers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:22px}
+.opt{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:8px}
+.opt.rec{border:2px solid var(--goldd)}
+.tag{align-self:flex-start;font-size:13px;font-weight:700;border-radius:999px;padding:3px 10px;background:var(--mint);color:var(--green)}
+.opt.rec .tag{background:var(--gold);color:var(--deep)}
+.opt .big{font-size:20px;font-weight:800;line-height:1.2}
+.opt dl{margin:4px 0 0;display:grid;gap:6px;font-size:14px}
+.opt dt{font-weight:700;color:var(--goldd)}
+.opt dd{margin:0}
+/* asks */
+.asks{background:var(--card);color:var(--ink);border-top:1px solid var(--line)}
+.asks ol{margin:16px 0 0;padding-left:22px;display:grid;gap:10px;font-size:17px;max-width:70ch}
+.asks li::marker{color:var(--green);font-weight:800}
+.asks p{color:var(--soft)}
+.foot{font-size:13px;color:var(--soft);text-align:center;padding:18px 16px}
+@media (max-width:900px){.top .in,.emails,.offers{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+
+<section class="band top">
+ <div class="in">
+  <div>
+   <div class="kick">Draft for Dr. Mike · Adapt Chiropractic &amp; Wellness</div>
+   <h1>Three friendly emails to bring past patients back</h1>
+   <p>Three short emails in January to the ~1,600 patients who haven't been in for 3+ months. Each one has a Book button. Anyone who books stops getting them.</p>
+   <div class="facts">
+    <div><b>~1,600</b><span>past patients on the list</span></div>
+    <div><b>3 emails</b><span>Jan 5, Jan 12, Jan 26</span></div>
+    <div><b>~30</b><span>patients back if just 1 in 50 book</span></div>
+   </div>
+   <p class="note">The November newsletter was opened by 39% of patients.</p>
+  </div>
+  <div class="tl">
+   <div class="step"><div class="d">Tue<small>Jan 5</small></div><div><h3>1. We miss you</h3><p>The welcome back offer.</p></div></div>
+   <div class="step"><div class="d">Tue<small>Jan 12</small></div><div><h3>2. What's new + a quick tip</h3><p>Dr. Paris, shockwave and laser, one easy stretch.</p></div></div>
+   <div class="step"><div class="d">Tue<small>Jan 26</small></div><div><h3>3. Offer ends Sunday</h3><p>Last reminder: the offer ends Sun Jan 31.</p></div></div>
+   <div class="exit"><b>Booked?</b> They stop getting the emails. <b>Unsubscribed?</b> Same.</div>
+  </div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="in">
+  <h2>The three emails</h2>
+  <p>Shown with offer A. The offer line changes to whichever option you pick.</p>
+  <div class="emails">
+
+   <article class="mail">
+    <div class="meta"><div class="when">Email 1 · Tue Jan 5</div><div class="subj">We miss you at Adapt</div><div class="pre">Preview: A welcome back offer, just for you.</div></div>
+    <div class="hero"><div class="k">It's been a while</div><div class="t">We miss you!</div></div>
+    <div class="body">
+     <p>If that old ache is back, or you're just due for a tune-up, we'd love to see you.</p>
+     <div class="offer"><div class="k">Welcome back offer</div><div class="o">A free laser or shockwave add-on with your return visit</div><div class="s">Book by Sunday, Jan 31. One per patient.</div></div>
+     <span class="btn">Book your visit</span>
+     <p class="sig">Dr. Mike and the Adapt team</p>
+    </div>
+   </article>
+
+   <article class="mail">
+    <div class="meta"><div class="when">Email 2 · Tue Jan 12</div><div class="subj">What's new at Adapt</div><div class="pre">Preview: Plus one easy stretch for your desk.</div></div>
+    <div class="hero"><div class="k">Since your last visit</div><div class="t">What's new at Adapt</div></div>
+    <div class="body">
+     <ul>
+      <li><b>Dr. Paris joined the team,</b> so more times to book.</li>
+      <li><b>Shockwave and laser</b> for stubborn pain and old injuries.</li>
+      <li><b>Easy online booking,</b> any time of day.</li>
+     </ul>
+     <p><b>Quick stretch: chin tucks.</b> Sit tall and gently slide your chin straight back. Hold 3 seconds, repeat 10 times.</p>
+     <div class="offer"><div class="k">Still yours</div><div class="o">Your welcome back offer, through Sunday, Jan 31</div></div>
+     <span class="btn">Pick a time</span>
+     <p class="sig">The Adapt team</p>
+    </div>
+   </article>
+
+   <article class="mail">
+    <div class="meta"><div class="when">Email 3 · Tue Jan 26</div><div class="subj">Your welcome back offer ends Sunday</div><div class="pre">Preview: Last chance to book by Jan 31.</div></div>
+    <div class="hero"><div class="k">Ends Sunday, Jan 31</div><div class="t">Your welcome back offer ends this Sunday</div></div>
+    <div class="body">
+     <div class="offer"><div class="k">Last chance</div><div class="o">A free laser or shockwave add-on with your return visit</div><div class="s">Book by Sunday, Jan 31.</div></div>
+     <span class="btn">Book your visit</span>
+     <p>Questions? Call or text (408) 673-2432.</p>
+     <p class="sig">Dr. Mike and the Adapt team</p>
+    </div>
+   </article>
+
+  </div>
+  <p class="ph">Every email ends with the clinic address, phone and an unsubscribe link.</p>
+ </div>
+</section>
+
+<section class="band" style="padding-top:0">
+ <div class="in">
+  <h2>Pick the welcome back offer</h2>
+  <p>Only the offer line changes.</p>
+  <div class="offers">
+   <div class="opt rec">
+    <span class="tag">A · Our pick</span>
+    <div class="big">Free laser or shockwave add-on with the return visit</div>
+    <dl>
+     <dt>Why</dt><dd>Shows off what's new at Adapt, feels generous, and costs mostly table time.</dd>
+     <dt>Good to know</dt><dd>Patients who like it may keep adding it on later visits.</dd>
+    </dl>
+   </div>
+   <div class="opt">
+    <span class="tag">B · Strongest pull</span>
+    <div class="big">A set welcome back price on the return visit</div>
+    <dl>
+     <dt>Why</dt><dd>A clear dollar number gets the most people to book. You pick the price.</dd>
+     <dt>Good to know</dt><dd>Usually for self-pay visits; insured patients may need to follow their plan's rules.</dd>
+    </dl>
+   </div>
+   <div class="opt">
+    <span class="tag">C · Simplest</span>
+    <div class="big">No offer, just a warm invite</div>
+    <dl>
+     <dt>Why</dt><dd>Nothing to track at the front desk. Email 3 becomes a simple reminder to book.</dd>
+     <dt>Good to know</dt><dd>Fewer people will book than with an offer.</dd>
+    </dl>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band asks">
+ <div class="in">
+  <h2>What we need from you</h2>
+  <ol>
+   <li>Which offer: A, B or C? (For B, what price?)</li>
+   <li>OK to send in January, with the offer ending Sun Jan 31?</li>
+  </ol>
+  <p style="margin-top:16px">Then we set it up and send you a test copy before it goes out.</p>
+ </div>
+</section>
+
+<div class="foot">Draft by Kaizen Agency for Adapt Chiropractic &amp; Wellness · Nothing is scheduled or sent yet.</div>
+</body>
+</html>
