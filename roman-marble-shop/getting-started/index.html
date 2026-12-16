@@ -1,0 +1,211 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Getting started with Kaizen</title>
+<meta name="claude:search" content="A Kaizen Agency client onboarding page: three steps to start (a short intake form, sending job photos to a shared folder, sorting out the domain), how to give access by invite without sharing passwords, the client's homework checklist and a dated 90-day timeline from first payment to the day-90 check-in. The intake is filled in on the page and copied to send by text or email. Light lime-and-ink design, like a welcome kit or client intake checklist.">
+<style>@font-face{font-family:Unb;src:url(../../assets/brand/Unbounded-SemiBold.ttf);font-weight:600;font-display:swap}
+@font-face{font-family:Unb;src:url(../../assets/brand/Unbounded-Medium.ttf);font-weight:500;font-display:swap}
+@font-face{font-family:Bri;src:url(../../assets/brand/Bricolage-Regular.ttf);font-weight:400;font-display:swap}
+@font-face{font-family:Bri;src:url(../../assets/brand/Bricolage-SemiBold.ttf);font-weight:600;font-display:swap}
+@font-face{font-family:Bri;src:url(../../assets/brand/Bricolage-Bold.ttf);font-weight:700;font-display:swap}
+:root,:root[data-theme=dark],:root[data-theme=light]{color-scheme:light;--ink:#111;--lime:#BFDF31;--paper:#FAFAF7;--soft:#E7F1B2;--line:#11111122;--mut:#55554f;--blue:#1D4AF5}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 Bri,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+h1,h2,h3{font-family:Unb,system-ui,sans-serif;font-weight:600;line-height:1.08;margin:0}
+h2{font-size:clamp(28px,4vw,44px);margin-bottom:12px}
+h3{font-size:19px}
+p{margin:0 0 12px;max-width:62ch}
+ul{margin:0;padding:0;list-style:none}
+.band{padding-block:clamp(44px,6vw,88px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{color:var(--mut);font-size:18px;margin-bottom:32px}
+.btn{font:600 15px Bri,sans-serif;color:var(--ink);background:#fff;border:2px solid var(--ink);border-radius:999px;min-height:44px;padding:0 18px;display:inline-flex;align-items:center;gap:8px;text-decoration:none;box-shadow:0 3px 0 var(--ink);cursor:pointer;transition:transform .12s}
+.btn:hover{transform:translateY(-1px)}
+.btn.lime{background:var(--lime)}
+a:focus-visible,.btn:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+nav{position:sticky;top:0;z-index:20;background:#FAFAF7ee;backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding-inline:max(5vw,16px)}
+nav .wrap{display:flex;align-items:center;gap:16px;min-height:64px}
+nav .logo{width:132px;flex:none}
+nav .scroll{display:flex;gap:2px;overflow-x:auto;flex:1;scrollbar-width:none;justify-content:flex-end}
+nav .scroll a{flex:none;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;padding:10px 12px;border-radius:999px}
+nav .scroll a:hover{background:var(--soft)}
+.hero{position:relative;overflow:hidden;padding-block:clamp(48px,7vw,104px)}
+.hero::after{content:"";position:absolute;width:min(70vw,680px);aspect-ratio:1;border-radius:50%;background:var(--soft);right:-12vw;top:-30%;z-index:0}
+.hero .wrap{position:relative;z-index:1}
+.kick{font-size:15px;color:var(--mut);font-weight:600}
+.hero h1{font-size:clamp(38px,5.6vw,62px);margin:14px 0 18px}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px;align-items:center}
+.card{background:#fff;border:2px solid var(--ink);border-radius:22px;padding:22px}
+.get{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px}
+.dots li{padding:6px 0 6px 22px;position:relative;font-size:16px;border-top:1px solid var(--line)}
+.dots li:first-child{border-top:0}
+.dots li::before{content:"";position:absolute;left:2px;top:14px;width:9px;height:9px;border-radius:50%;background:var(--lime);border:1.5px solid var(--ink)}
+.ticks li{font-size:15px;padding:5px 0 5px 22px;position:relative}
+.ticks li::before{content:"✓";position:absolute;left:0;font-weight:700;color:#4d6a00}
+.tag{display:inline-block;font-size:13px;font-weight:700;border:1.5px solid var(--ink);border-radius:999px;padding:2px 10px;background:#fff}
+.inkband{background:var(--ink);color:var(--paper)}
+.inkband .lede,.inkband .mut{color:#c9c9c2}
+.inkband .btn{box-shadow:0 3px 0 #ffffff55}
+footer{padding:28px max(5vw,16px);font-size:14px;color:var(--mut)}
+footer .wrap{display:grid;gap:10px}
+footer img{width:110px}
+footer .fine{font-size:13px;max-width:none}
+@media(max-width:600px){nav .scroll a:not(.btn){display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+
+.three{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.three .card{display:flex;flex-direction:column;gap:6px;box-shadow:0 4px 0 var(--ink)}
+.three .card b{font-family:Unb,sans-serif;font-weight:600}
+.n{font:600 44px Unb,sans-serif;line-height:1}
+.three .card:nth-child(1){background:var(--lime)}
+form{display:grid;gap:22px}
+fieldset{border:2px solid var(--ink);background:var(--paper);border-radius:22px;padding:18px 20px 22px;margin:0;display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+legend{font:600 16px Unb,sans-serif;padding:4px 14px;background:var(--lime);border:2px solid var(--ink);border-radius:999px}
+label{display:grid;gap:4px;font-weight:600;font-size:15px}
+label.wide{grid-column:1/-1}
+input,textarea,select{font:16px/1.4 Bri,sans-serif;padding:9px 12px;min-height:44px;border:1.5px solid #11111155;border-radius:12px;background:#fff;color:var(--ink);width:100%}
+textarea{min-height:80px;resize:vertical}
+.hint{font-weight:400;font-size:14px;color:var(--mut)}
+.chk{display:flex;gap:10px;align-items:flex-start;font-weight:400}
+.chk input{width:22px;height:22px;min-height:0;flex:none;margin-top:2px;accent-color:#111}
+.confirm{background:var(--soft);border:2px dashed var(--ink);border-radius:14px;padding:10px 14px;font-size:15px;grid-column:1/-1}
+#out{display:none;white-space:pre-wrap;background:var(--paper);border:1.5px solid var(--ink);border-radius:14px;padding:14px;font-size:14px;max-height:340px;overflow:auto}
+.acc{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.acc .card b{font-family:Unb,sans-serif;font-weight:600}
+.acc ol{margin:8px 0 0;padding-left:20px}.acc li{margin:4px 0}
+.hw{display:grid;border:2px solid var(--ink);border-radius:22px;background:#fff;overflow:hidden}
+.hw label{display:flex;gap:14px;align-items:flex-start;padding:14px 18px;border-bottom:1px solid var(--line);font-weight:400}
+.hw label:last-child{border-bottom:0}
+.hw input{width:24px;height:24px;min-height:0;flex:none;accent-color:#111;margin-top:2px}
+.hw b{display:block}
+.warn{border:2px solid var(--ink);border-radius:18px;background:var(--ink);color:var(--paper);padding:16px 20px;box-shadow:0 5px 0 var(--lime)}
+.tl{display:grid}
+.tl div{display:grid;grid-template-columns:130px minmax(0,1fr);gap:16px;padding:14px 0;border-top:1px solid var(--line)}
+.tl b.d{display:inline-block;background:var(--lime);border:1.5px solid var(--ink);border-radius:999px;padding:2px 12px;font-size:14px;height:fit-content;width:fit-content}
+@media(max-width:560px){.tl div{grid-template-columns:minmax(0,1fr);gap:6px}}
+</style></head><body>
+<nav><div class="wrap"><img class="logo" src="../../assets/brand/primary.svg" alt="Kaizen Agency"><div class="scroll"><a href="#intake">Intake</a><a href="#photos">Photos</a><a href="#access">Access</a><a class="btn lime" href="#intake">Start</a></div></div></nav>
+<header class="band hero"><div class="wrap">
+<div class="kick">Prepared for Roman Marble Shop · Redwood City · December 2026</div><h1>Getting started</h1>
+<p class="lede">Three things from you, and we handle the rest. No logins or portal to learn. Fill in what you can, send photos when you have them, and text us if you get stuck.</p>
+<div class="three">
+<div class="card"><span class="n">1</span><b style="font-size:20px">Short intake</b><span>About 10 minutes. Your logo choice, business details and services.</span><a class="btn" href="#intake" style="margin-top:auto;width:fit-content">Start the intake</a></div>
+<div class="card"><span class="n">2</span><b style="font-size:20px">Send job photos</b><span>Drop them in your shared folder, or text them to (408) 710-6718.</span><a class="btn" href="#photos" style="margin-top:auto;width:fit-content">How to send</a></div>
+<div class="card"><span class="n">3</span><b style="font-size:20px">Your domain</b><span>Find who holds romanmarbleshoponline.com. We do the technical part.</span><a class="btn" href="#access" style="margin-top:auto;width:fit-content">Domain steps</a></div>
+</div>
+</div></header>
+
+<section class="band" id="intake" style="background:#fff;border-block:1px solid var(--line)"><div class="wrap">
+<h2>Intake</h2>
+<p class="lede">Skip anything you are not sure about. When you are done, tap "Copy my answers" and paste them into a text or email to Daisy. Your answers stay saved on this device until you send them.</p>
+<form id="f">
+<fieldset><legend>Logo and look</legend>
+<label class="wide">Which logo do you want to use?<span class="hint">Current logo, a cleaned-up version of it, or something new. If you have the file, drop it in the folder.</span>
+<select name="Logo"><option value="">Choose one</option><option>Keep our current logo as is</option><option>Clean up our current logo</option><option>We want a new logo</option><option>Not sure, let's talk</option></select></label>
+<label class="wide">Colors or styles you like or don't like<textarea name="Look" placeholder="e.g. keep it classic, like the homepage design you showed us"></textarea></label>
+</fieldset>
+
+<fieldset><legend>Business details</legend>
+<div class="confirm"><b>Please confirm:</b> we found two phone numbers and two ZIP codes online. Google, Yelp and BBB show (650) 366-4330 and 94063. Your current site shows 474-5341 and 94061. Which are right? Google ranks you better when every listing matches.</div>
+<label>Business name, exactly as you want it shown<input name="Business name" value="Roman Marble Shop"></label>
+<label>Main phone number<input name="Phone" inputmode="tel"></label>
+<label class="wide">Showroom address<input name="Address"></label>
+<label>Hours<input name="Hours" placeholder="Mon–Fri 8–5, Sat by appointment"></label>
+<label>Year the business started<input name="Year started" placeholder="We saw 1964. Is that right?"></label>
+<label>Contractor license number<input name="License"></label>
+<label>Who should leads go to? (email and phone)<input name="Lead contact"></label>
+<label class="wide">Facebook, Instagram, Yelp or other links<textarea name="Social links"></textarea></label>
+</fieldset>
+
+<fieldset><legend>Your work</legend>
+<label class="wide">Services you want more of<span class="hint">Check all that apply.</span></label>
+<div class="wide" style="display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))" id="svc"></div>
+<label class="wide">Other services<input name="Other services"></label>
+<label class="wide">Cities you serve, most important first<textarea name="Cities" placeholder="Redwood City, Atherton, Hillsborough, San Carlos..."></textarea></label>
+<label class="wide">Stone types and brands you work with<input name="Materials" placeholder="Marble, granite, quartz, quartzite..."></label>
+<label class="wide">What makes you different, in your own words<textarea name="Why us" placeholder="Family-owned since..., we fabricate in-house..."></textarea></label>
+</fieldset>
+
+<fieldset><legend>Domain and email</legend>
+<label>Who do you pay for romanmarbleshoponline.com?<span class="hint">We believe it is registered at Register.com. Check old emails or your card statement.</span><input name="Domain held by"></label>
+<label>Do you have the login for it?<select name="Domain login"><option value="">Choose one</option><option>Yes, we have it</option><option>No, our current marketing company has it</option><option>Not sure</option></select></label>
+<label>Do you use an email at that domain?<span class="hint">Like name@romanmarbleshoponline.com. We keep it working during the move.</span><select name="Email on domain"><option value="">Choose one</option><option>Yes</option><option>No</option><option>Not sure</option></select></label>
+<label>Who is your current marketing or hosting company?<input name="Current provider"></label>
+</fieldset>
+
+<fieldset><legend>Anything else</legend>
+<label class="wide">Questions or notes for Daisy<textarea name="Notes"></textarea></label>
+</fieldset>
+<div class="acts"><button class="btn lime" type="submit">Copy my answers</button><span id="msg" role="status" style="align-self:center"></span></div>
+<div id="out"></div>
+<p class="lede" style="margin:0">Send them to daisy@kaizenagency.org or text (408) 710-6718.</p>
+</form>
+</div></section>
+
+<section class="band inkband" id="photos"><div class="wrap" style="display:grid;gap:28px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));align-items:center">
+<div><h2>Job photos</h2><p style="color:#c9c9c2;font-size:18px;margin:0">Your work is what sells you. Every job you finish can become a post on Google and a project on your new site.</p></div>
+<div><ul class="dots">
+<li>Start with 20 or more of your best past jobs</li>
+<li>Then send new jobs as you finish them, even 2 or 3 phone photos</li>
+<li>Before and after shots are gold. Short videos are welcome too</li>
+<li>Add the city if you can, like "Atherton kitchen, quartzite"</li>
+</ul>
+<div class="acts" style="margin-top:18px"><a class="btn lime" href="https://drive.google.com/drive/folders/1qW5DzJrNS-X0jTPCEnTUoWVhv4qnhdQQ">Open your photo folder</a><span style="align-self:center">or text them to (408) 710-6718</span></div></div>
+</div></section>
+
+<section class="band" id="access"><div class="wrap">
+<h2>Access, without sharing passwords</h2>
+<p class="lede">We don't need your old website. We are building a new one. We only need these three, and each one is an invite you send, not a password.</p>
+<div class="acc">
+<div class="card"><b style="font-size:19px">Google Business Profile</b><ol><li>Search "Roman Marble Shop" on Google while signed in</li><li>Tap the three dots, then Business Profile settings</li><li>Tap People and access, then Add</li><li>Enter daisy@kaizenagency.org, choose Manager, tap Invite</li></ol></div>
+<div class="card"><b style="font-size:19px">Your domain</b><ol><li>Find the login for wherever the domain is registered (we think Register.com)</li><li>If your marketing company holds it, ask them for the login or to move it into your name</li><li>Then we get on a 15-minute call and move it together. You keep ownership</li></ol></div>
+<div class="card"><b style="font-size:19px">Yelp</b><ol><li>Sign in at biz.yelp.com</li><li>Go to Account settings, then Users</li><li>Invite daisy@kaizenagency.org</li></ol><p class="hint" style="margin:8px 0 0">No Yelp business login? Tell us and we will help you claim it.</p></div>
+</div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+<h2>Your homework</h2>
+<p class="lede">Check things off as you go. This list saves on this device.</p>
+<div class="hw" id="hw"></div>
+<div class="warn" style="margin-top:24px"><b>Don't cancel your current provider yet.</b> Your current site and domain may be tied to that account. Keep paying until your new site is live and the domain is in your name. We will tell you the exact day it is safe to cancel.</div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+<h2>Your first 90 days, with dates</h2>
+<p class="lede">Based on the Foundation plan, paid today. Every date assumes we have your intake, photos and invites by Dec 31.</p>
+<div class="tl">
+<div><b class="d">Today, Dec 16</b><span><strong>First payment.</strong> You get the intake link and your photo folder. <em>You:</em> pay the first invoice.</span></div>
+<div><b class="d">Dec 16–31</b><span><strong>Your homework, over the holidays.</strong> Fill in the intake, send 20+ job photos, send the Google and Yelp invites, find the domain login. <em>You:</em> about an hour total.</span></div>
+<div><b class="d">Jan 1</b><span><strong>We start.</strong> Logo and colors locked in, listings fixed so every phone and address matches, Google profile cleaned up.</span></div>
+<div><b class="d">By Jan 10</b><span><strong>Your new site is built</strong> on a private preview link: home, services, about, gallery and contact. <em>You:</em> look it over and send changes.</span></div>
+<div><b class="d">By Jan 17</b><span><strong>Site goes live</strong> on romanmarbleshoponline.com, Google is told about it, domain moved into your name. Bing, Apple Maps and ChatGPT listings go up. <em>You:</em> once we say so, cancel the old provider.</span></div>
+<div><b class="d">Jan 17–31</b><span><strong>First 2 targeted pages</strong> from your job photos, like a recent Atherton or Redwood City job.</span></div>
+<div><b class="d">February</b><span><strong>2 more pages</strong>, site kept up to date, and a short note on what was done. <em>You:</em> keep sending new job photos.</span></div>
+<div><b class="d">March</b><span><strong>2 more pages</strong> (6 total), plus a check on where you show up on Google and in AI answers.</span></div>
+<div><b class="d">Mar 31, day 90</b><span><strong>Check-in call.</strong> We go over what changed, what's next, and whether to keep going, step up, or stay as is.</span></div>
+</div>
+<p style="font-size:15px;color:var(--mut);margin-top:14px">If photos or invites come in later, the dates move by the same number of days. Rankings take time and are not guaranteed.</p>
+</div>
+</div></section>
+
+<section class="band inkband"><div class="wrap acts" style="justify-content:space-between;align-items:center">
+<div><h2 style="margin:0">Stuck on anything?</h2><p style="margin:6px 0 0;color:#c9c9c2">Text or call Daisy. A quick text is always fine.</p></div>
+<div style="font-size:20px;font-weight:700">(408) 710-6718</div>
+</div></section>
+<footer><div class="wrap"><img src="../../assets/brand/primary.svg" alt="Kaizen Agency"><div>Kaizen Agency · (408) 710-6718 · daisy@kaizenagency.org · kaizenagency.org</div></div></footer>
+<script>{
+const SV=['Kitchen countertops','Bathroom vanities','Custom fabrication','Repair and restoration','Remnants','Fireplaces','Outdoor kitchens','Commercial work'];
+const HW=[['Fill in the intake','About 10 minutes. Copy and text or email it.'],['Send 20+ job photos','Your best past work, before and afters if you have them.'],['Invite Daisy to your Google Business Profile','Manager access, steps above.'],['Invite Daisy to Yelp','Or tell us you need help claiming it.'],['Find your domain login','Or ask your current provider for it.'],['Keep your current provider for now','Cancel only after we tell you the new site is live.'],['Keep sending new jobs','A few photos after each job, all year.']];
+const K='kz-onboard-roman';let s={};try{s=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
+const sv=s.svc||[],hw=s.hw||[];
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.getElementById('svc').innerHTML=SV.map((x,i)=>`<label class="chk"><input type="checkbox" data-s="${i}" ${sv.includes(i)?'checked':''}>${x}</label>`).join('');
+document.getElementById('hw').innerHTML=HW.map((x,i)=>`<label><input type="checkbox" data-h="${i}" ${hw.includes(i)?'checked':''}><span><b>${x[0]}</b>${x[1]}</span></label>`).join('');
+const f=document.getElementById('f');
+if(s.v)for(const[k,v]of Object.entries(s.v)){const el=f.elements[k];if(el)el.value=v}
+function save(){const v={};for(const el of f.elements)if(el.name)v[el.name]=el.value;s={v,svc:[...document.querySelectorAll('[data-s]:checked')].map(x=>+x.dataset.s),hw:[...document.querySelectorAll('[data-h]:checked')].map(x=>+x.dataset.h)};try{localStorage.setItem(K,JSON.stringify(s))}catch(e){}}
+document.addEventListener('input',save);document.addEventListener('change',save);
+f.addEventListener('submit',async e=>{e.preventDefault();save();const L=['Roman Marble Shop intake'];for(const el of f.elements)if(el.name&&el.value.trim())L.push(el.name+': '+el.value.trim());const c=s.svc.map(i=>SV[i]);if(c.length)L.push('Services: '+c.join(', '));const txt=L.join('\n');const o=document.getElementById('out');o.textContent=txt;o.style.display='block';const m=document.getElementById('msg');try{await navigator.clipboard.writeText(txt);m.textContent='Copied. Paste it into a text or email to Daisy.'}catch(err){m.textContent='Select the answers below and copy them.'}});
+}</script>
+</body></html>
