@@ -187,7 +187,7 @@ const A=[
 {k:'track',n:'Rankings and AI tracking',t:2,q:'Monthly check next to competitors'},
 {k:'email',n:'Past-customer emails',t:2,q:'Recent jobs sent to past clients and partners'},
 {k:'crm',n:'Lead follow-up system (CRM)',t:3,q:'Every lead tracked, estimates chased'}];
-const BLANK=()=>({biz:'',date:new Date().toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}),yrs:'',spend:'',city:'',start:'',logo:'',s:{}});
+const BLANK=()=>({biz:'',date:new Date().toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}),yrs:'',spend:'',city:'',start:'',logo:'',s:Object.fromEntries(A.map(x=>[x.k,['m',x.t==0?'now':'later','']]))});
 const S={s:'Solid',p:'Partial',m:'Missing'};
 const K='kz-audit-pub';let st;
 const $=id=>document.getElementById(id);
