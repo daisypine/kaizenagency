@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>JDH Rain Season Email</title>
-<meta name="claude:search" content="Draft email design for JDH Garden Services about winter rain: standing water, soil washing away, downed branches, leaks and clogged gutters, with an illustrated rainy house at the top. A newsletter-style promotional email in dark green and amber.">
+<meta name="claude:search" content="Draft email design for JDH Garden Services about winter rain: standing water, soil washing away, downed branches, leaks and clogged gutters, with photo cards, hand-drawn style icons and a storm ready panel. A newsletter-style promotional email in dark green and amber.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -13,43 +13,76 @@
 body{margin:0;padding:40px 16px 48px;background:#E9EDE6;color:#1F2A22;color-scheme:light;font:15px/1.65 Poppins,Arial,sans-serif}
 img{display:block;max-width:100%;height:auto}
 p,h1,h2,h3{margin:0}
-h1,h2,h3,.btn{font-family:'Barlow Semi Condensed','Arial Narrow',Arial,sans-serif}
+h1,h2,h3,.btn,.eye{font-family:'Barlow Semi Condensed','Arial Narrow',Arial,sans-serif}
 .mail{max-width:600px;margin:0 auto;background:#fff}
 .pre{background:#F5F5F0;padding:10px 24px;font-size:12px;color:#4A5A4F;text-align:center}
-.logo{background:#F5F5F0;padding:8px 40px 24px}.logo img{width:360px;margin:0 auto}
-.top{background:#1E3A29;color:#fff;padding:36px 48px 40px}
-h1{font-weight:800;font-size:50px;line-height:1.02}
-.top p{margin-top:16px;color:#DDE8DF}
-.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
-.btn{display:inline-block;font-weight:700;font-size:18px;letter-spacing:.5px;padding:14px 26px;text-decoration:none;text-align:center;border:2px solid #F2A93B;background:#F2A93B;color:#1B1405}
-.btn.line{background:none;border-color:#65B886;color:#fff}
+.logo{background:#F5F5F0;padding:8px 40px 24px}
+.logo img{width:360px;margin:0 auto}
+.hero{position:relative}
+.hero img{width:100%}
+.hero .corner{position:absolute;top:10px;left:10px;width:29%}
+.intro{padding:36px 48px 8px}
+.intro p{margin-top:16px}
+.eye{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px;letter-spacing:2px;color:#3A7A1C}
+.eye img{width:46px}
+h1{margin-top:14px;font-weight:800;font-size:46px;line-height:1.02;color:#1E3A29}
+.panel{margin:32px 48px 8px;background:#1E3A29;padding:28px 32px 32px;outline:2px dashed #F2A93B;outline-offset:8px;color:#DDE8DF}
+.ptop{display:flex;align-items:center;gap:20px}
+.ptop img{width:224px;margin:-4px 0 0 -8px}
+.ptop p{font-size:16px;line-height:1.4;color:#fff}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:18px}
+.two div{border-top:2px solid #65B886;padding-top:12px}
+.two h3{font-weight:700;font-size:20px;line-height:1.2;color:#fff}
+.two p{margin-top:6px;font-size:13px;line-height:1.55}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.btn{display:inline-block;font-weight:700;font-size:18px;letter-spacing:.5px;line-height:1.3;padding:12px 22px;text-decoration:none;text-align:center;border:2px solid #65B886;background:#65B886;color:#10261A}
+.btn.line{background:none;color:#fff}
 .btn.dark{background:#1E3A29;border-color:#1E3A29;color:#fff}
-.pad{padding:40px 48px 0}
-h2{font-weight:800;font-size:32px;line-height:1.1;color:#1E3A29}
-.sub{margin-top:8px;font-size:14px;color:#4A5A4F}
-.row{display:flex;gap:24px;align-items:center;padding:24px 0;border-bottom:2px solid #DCE6D6}
-.row:last-child{border:0}
-.ic{width:104px;flex:none}
-h3{font-weight:700;font-size:23px;line-height:1.15;color:#1E3A29}
-.row p{font-size:14px;line-height:1.55;margin-top:6px;color:#3B463E}
-.row .fix{color:#1F2A22}.fix b{font-weight:600;color:#3A7A1C}
-.walk{background:#EFFFE6;padding:30px 48px 32px}
-.walk h2{font-size:26px}
-.walk ul{margin:14px 0 0;padding:0 0 0 20px;font-size:14px;color:#2B3A2F}.walk li{margin-top:8px}.walk li::marker{color:#3A7A1C}
+.pad{padding:44px 48px 0}
+.rule{width:100%;margin-bottom:28px}
+h2{font-weight:800;font-size:30px;line-height:1.15;color:#1E3A29}
+.sub{margin-top:6px;font-size:14px;color:#4A5A4F}
+.grid{padding:20px 48px 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 20px}
+.ph{position:relative;margin-bottom:28px}
+.shot{width:100%;aspect-ratio:242/150;object-fit:cover}
+.dot{position:absolute;right:10px;bottom:-22px;width:68px;height:68px;border-radius:50%;background:#fff;border:2px solid #1E3A29;display:flex;align-items:center;justify-content:center}
+.dot img{width:46px}
+.tx h3{font-weight:700;font-size:20px;line-height:1.2;color:#1E3A29}
+.tx p{margin-top:8px;font-size:13px;line-height:1.55;color:#3B463E}
+.wide{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:center}
+.wide .ph{margin-bottom:22px}
+.walk{margin:26px 48px 0;background:#EFFFE6}
+.walk>img{width:100%}
+.in{padding:26px 30px 30px}
+.in h2{font-size:24px}
+.in ol{list-style:none;margin:12px 0 0;padding:0;font-size:13px;line-height:1.55;color:#2B3A2F}
+.in li{display:flex;gap:10px;margin-top:8px}
+.in li b{font-weight:600;color:#3A7A1C}
 .safe{margin-top:18px;border:2px solid #F2A93B;background:#fff;padding:12px 16px;font-size:13px;line-height:1.55}
-.q{font-size:18px;line-height:1.55;font-style:italic;color:#1E3A29;margin-top:24px}
-.by{font-size:13px;color:#4A5A4F;margin-top:10px}.by b{font-weight:600;color:#1F2A22}
-.end{padding:36px 48px 44px}.end p+p{margin-top:16px}
-.book{display:flex;align-items:flex-end;gap:6px;margin-top:20px}.book img{width:120px;margin-bottom:18px}
+.q{font-size:18px;line-height:1.55;font-style:italic;color:#1E3A29}
+.by{font-size:13px;color:#4A5A4F;margin-top:10px}
+.by b{font-weight:600;color:#1F2A22}
+.end{padding:36px 48px 44px}
+.end p+p{margin-top:16px}
+.book{display:flex;align-items:flex-end;gap:6px;margin-top:20px}
+.book img{width:120px;margin-bottom:18px}
 .foot{background:#1E3A29;color:#DDE8DF;padding:32px 48px;text-align:center;font-size:12px;line-height:1.7}
-.foot img{width:240px;margin:0 auto 12px}.foot a{color:#9FD8B3}.foot p+p{margin-top:12px}.foot .un{font-size:11px;color:#A3B8A9}
+.foot img{width:240px;margin:0 auto 12px}
+.foot a{color:#9FD8B3}
+.foot p+p{margin-top:12px}
+.foot .un{font-size:11px;color:#A3B8A9}
 @media(max-width:520px){
 body{padding:0}
-.pad{padding:32px 24px 0}.top{padding:28px 24px 32px}.walk{padding:28px 24px}.end{padding:32px 24px 36px}.foot{padding:28px 24px}
-h1{font-size:40px}h2{font-size:28px}
-.row{gap:16px;align-items:flex-start}.ic{width:72px}
-.top .btn{width:100%}
-.book img{width:96px}.book .btn{padding:14px 16px}
+.intro{padding:28px 24px 4px}.pad{padding:36px 24px 0}.grid{padding:18px 24px 0}.end{padding:32px 24px 36px}.foot{padding:28px 24px}
+.walk{margin:26px 24px 0}.in{padding:22px 20px 24px}
+h1{font-size:38px}h2{font-size:27px}
+.panel{margin:32px 24px 8px;padding:24px 20px}
+.ptop{gap:12px}.ptop img{width:168px}.ptop p{font-size:15px}
+.panel .btn{width:100%}
+.grid{grid-template-columns:minmax(0,1fr)}.wide{display:block}
+.wide .ph,.ph{margin-bottom:26px}
+.tx h3{font-size:22px}.tx p,.in ol{font-size:14px}
+.book img{width:96px}.book .btn{padding:12px 16px}
 }
 </style>
 </head>
@@ -57,85 +90,73 @@ h1{font-size:40px}h2{font-size:28px}
 <div class="mail">
 <div class="pre">Puddles, mud or broken branches? Here's how we can help.</div>
 <div class="logo"><img src="img/logo.png" alt="JDH Garden Services"></div>
-<img src="img/hero.png" alt="Rain falling on a house and yard, with water running from the gutter to a drain" style="width:100%">
+<div class="hero"><img src="img/yard.jpg" alt="White home with a stone wall and landscaped front yard under tall trees"><img class="corner" src="img/corner.png" alt=""></div>
 
-<div class="top">
+<div class="intro">
+<div class="eye"><img src="img/eyebrow.png" alt=""><span>RAINY SEASON</span></div>
 <h1>More rain is coming.<br>Is your yard ready?</h1>
 <p>Hi [First Name],</p>
-<p>It's an El Niño winter, and forecasters expect more rain than usual in much of California through March. If the last storm left a mess, or you're worried about the next one, we can help.</p>
-<div class="btns">
-<a class="btn" href="https://jdhgardenservices.com/estimate/">Get a Free Estimate</a>
-<a class="btn line" href="tel:+16503624373">Call (650) 362-4373</a>
+<p>It's an El Niño winter, and forecasters expect more rain than usual in much of California through March. If the last storm left a mess, or you're worried about the next one, we'd love to help.</p>
 </div>
+
+<div class="panel">
+<div class="ptop"><img src="img/stick.png" alt="Storm ready"><p>Let's get your yard ready for the next big storm</p></div>
+<div class="two">
+<div><h3>Already have a problem?</h3><p>Reply with a photo and we'll take a look.</p></div>
+<div><h3>Want to get ahead of it?</h3><p>We'll check your yard for trouble spots before the next storm.</p></div>
+</div>
+<div class="btns"><a class="btn" href="https://jdhgardenservices.com/estimate/">Get a Free Estimate</a><a class="btn line" href="tel:+16503624373">Call (650) 362-4373</a></div>
 </div>
 
 <div class="pad">
-<h2>What to look for after a storm</h2>
-<p class="sub">See any of these? Reply with a photo and we'll take a look.</p>
-<div style="margin-top:8px">
-<div class="row">
-<img class="ic" src="img/drain.png" alt="">
-<div>
-<h3>Standing water</h3>
-<p>Puddles still there a day later, a soggy lawn, or water sitting near the house.</p>
-<p class="fix"><b>How we help:</b> We find where the water is getting stuck and give it somewhere to go, like a French drain.</p>
+<img class="rule" src="img/247022cc18.png" alt="">
+<h2>How we can help this winter</h2>
+<p class="sub">See any of these in your yard? Reply to this email or tap a button.</p>
+</div>
+<div class="grid">
+<div class="card">
+<div class="ph"><img class="shot" src="img/c1.jpg" alt="Paver walkway beside a wide bed of river rock"><div class="dot"><img src="img/drain.png" alt=""></div></div>
+<div class="tx"><h3>Standing water</h3><p>Puddles or a soggy lawn a day after the rain? We'll give the water somewhere to go, like a French drain.</p></div>
+</div>
+<div class="card">
+<div class="ph"><img class="shot" src="img/c2.jpg" alt="Curved stone retaining wall holding a planted, mulched bed"><div class="dot"><img src="img/slope.png" alt=""></div></div>
+<div class="tx"><h3>Soil washing away</h3><p>Mud on the walkway or a bare slope? Plants, mulch or a retaining wall will hold the soil in place.</p></div>
+</div>
+<div class="card">
+<div class="ph"><img class="shot" src="img/c3.jpg" alt="Tree in a curved stone planter with leaves on the lawn below"><div class="dot"><img src="img/branch.png" alt=""></div></div>
+<div class="tx"><h3>Downed trees + branches</h3><p>Broken, hanging or already on the ground? We'll clear it, trim what looks weak and haul it all away.</p></div>
+</div>
+<div class="card">
+<div class="ph"><img class="shot" src="img/c4.jpg" alt="Sprinklers running on a green front lawn"><div class="dot"><img src="img/leak.png" alt=""></div></div>
+<div class="tx"><h3>Sprinkler + pipe leaks</h3><p>A wet spot that never dries? We'll track down the broken line or sprinkler head and fix it.</p></div>
+</div>
+<div class="card wide">
+<div class="ph"><img class="shot" src="img/c5.jpg" alt="Home with a shingle roof above a front lawn and garden beds"><div class="dot"><img src="img/ef83dc66fc.png" alt=""></div></div>
+<div class="tx"><h3>Gutter cleaning</h3><p>Full gutters spill water right next to your house. We'll clear out the leaves so the rain runs down the spout like it should.</p></div>
 </div>
 </div>
-<div class="row">
-<img class="ic" src="img/slope.png" alt="">
-<div>
-<h3>Soil washing away</h3>
-<p>Bare slopes, mud on the walkway, or plants with their roots showing.</p>
-<p class="fix"><b>How we help:</b> We hold the soil in place with plants, mulch or a retaining wall.</p>
-</div>
-</div>
-<div class="row">
-<img class="ic" src="img/branch.png" alt="">
-<div>
-<h3>Downed trees and branches</h3>
-<p>Limbs that are cracked, hanging, or already on the ground.</p>
-<p class="fix"><b>How we help:</b> We clear them, trim what looks weak, and haul it all away.</p>
-</div>
-</div>
-<div class="row">
-<img class="ic" src="img/leak.png" alt="">
-<div>
-<h3>Leaks</h3>
-<p>A wet spot that never dries, or water bubbling up by a sprinkler.</p>
-<p class="fix"><b>How we help:</b> We track down the broken line or sprinkler head and fix it.</p>
-</div>
-</div>
-<div class="row">
-<img class="ic" src="img/ef83dc66fc.png" alt="">
-<div>
-<h3>Clogged gutters</h3>
-<p>Water spilling over the side and landing right next to your house.</p>
-<p class="fix"><b>How we help:</b> We clear out the leaves so rain runs down the spout like it should.</p>
-</div>
-</div>
-</div>
-</div>
-
-<img src="img/wall.jpg" alt="Curved stone retaining wall holding a planted, mulched bed above a walkway" style="width:100%">
 
 <div class="walk">
-<h2>Take a quick walk around your yard</h2>
-<ul>
-<li>Look for puddles near the house, patio and driveway.</li>
-<li>Check that water from your downspouts runs away from the house.</li>
-<li>Look up for cracked or hanging branches.</li>
-</ul>
+<img src="img/hero.png" alt="Rain falling on a house and yard, with water running from the gutter to a drain">
+<div class="in">
+<h2>After a storm, take a quick look</h2>
+<ol>
+<li><b>01</b><span>Check for puddles near the house, patio and driveway.</span></li>
+<li><b>02</b><span>Make sure water from your downspouts runs away from the house.</span></li>
+<li><b>03</b><span>Look up for cracked or hanging branches.</span></li>
+</ol>
 <p class="safe"><b>Safety first:</b> if a tree or branch is touching a power line, stay far away and call 911.</p>
+</div>
 </div>
 
 <div class="pad">
-<img src="img/247022cc18.png" alt="">
+<img class="rule" src="img/247022cc18.png" alt="">
 <p class="q">"They are always punctual, and really go above and beyond leaving our yard all taken care of. From trimming trees to weeding flowerbeds to checking the irrigation system."</p>
 <p class="by"><b>Michael H., Belmont</b> via Yelp</p>
 </div>
 
 <div class="end">
-<p>Thank you for being part of the JDH family. Stay safe and dry.</p>
+<p>Thank you for being part of the JDH family. Stay safe and dry, and call us if you need us.</p>
 <p>Warmly,<br><b style="font-weight:600">Jose Henriquez</b> and the JDH crew</p>
 <div class="book"><img src="img/3e5dafee19.png" alt=""><a class="btn dark" href="https://jdhgardenservices.com/estimate/">Get a Free Estimate</a></div>
 </div>
